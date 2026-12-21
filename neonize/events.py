@@ -66,6 +66,7 @@ from .proto.Neonize_pb2 import NewsletterMuteChange as NewsletterMuteChangeEv
 from .proto.Neonize_pb2 import NotifyAccountReachoutTimelock as NotifyAccountReachoutTimelockEv
 from .proto.Neonize_pb2 import OfflineSyncCompleted as OfflineSyncCompletedEv
 from .proto.Neonize_pb2 import OfflineSyncPreview as OfflineSyncPreviewEv
+from .proto.Neonize_pb2 import PairCodeRefresh as PairCodeRefreshEv
 from .proto.Neonize_pb2 import PairPasskeyConfirmation as PairPasskeyConfirmationEv
 from .proto.Neonize_pb2 import PairPasskeyError as PairPasskeyErrorEv
 from .proto.Neonize_pb2 import PairStatus as PairStatusEv
@@ -164,6 +165,7 @@ EVENT_TO_INT: dict[type[Message], int] = {
     NotifyAccountReachoutTimelockEv: 74,
     PairPasskeyConfirmationEv: 75,
     PairPasskeyErrorEv: 76,
+    PairCodeRefreshEv: 77,
 }
 INT_TO_EVENT: dict[int, type[Message]] = {code: ev for ev, code in EVENT_TO_INT.items()}
 

@@ -14,6 +14,7 @@ var MediaType = []whatsmeow.MediaType{
 	whatsmeow.MediaAppState,
 	whatsmeow.MediaLinkThumbnail,
 	whatsmeow.MediaStickerPack,
+	whatsmeow.MediaGroupHistory,
 }
 
 var ChatPresence = []types.ChatPresence{

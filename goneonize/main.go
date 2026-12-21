@@ -1652,6 +1652,13 @@ func Neonize(db *C.char, id *C.char, JIDByte *C.uchar, JIDSize C.int, newDevice 
 				}
 				eventChan <- MessageEvent{eventType: 76, message: &ev}
 			}
+		case *events.PairCodeRefresh:
+			if subscribers[77] {
+				ev := defproto.PairCodeRefresh{
+					ForceManualRefresh: proto.Bool(v.ForceManualRefresh),
+				}
+				eventChan <- MessageEvent{eventType: 77, message: &ev}
+			}
 		}
 
 		// C.free(unsafe.Pointer(CData))

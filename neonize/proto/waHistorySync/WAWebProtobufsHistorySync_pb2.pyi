@@ -124,6 +124,7 @@ class HistorySync(_message.Message):
     FAVORITESTICKERS_FIELD_NUMBER: _builtins.int
     OMITTEDCONVERSATIONMETADATA_FIELD_NUMBER: _builtins.int
     OMITTEDCONVERSATIONMETADATASNAPSHOTID_FIELD_NUMBER: _builtins.int
+    SPIEKEY_FIELD_NUMBER: _builtins.int
     syncType: Global___HistorySync.HistorySyncType.ValueType
     chunkOrder: _builtins.int
     progress: _builtins.int
@@ -135,6 +136,7 @@ class HistorySync(_message.Message):
     nctSalt: _builtins.bytes
     inlineContactsProvided: _builtins.bool
     omittedConversationMetadataSnapshotID: _builtins.str
+    spieKey: _builtins.bytes
     @_builtins.property
     def conversations(self) -> _containers.RepeatedCompositeFieldContainer[Global___Conversation]: ...
     @_builtins.property
@@ -185,10 +187,11 @@ class HistorySync(_message.Message):
         favoriteStickers: _abc.Iterable[Global___StickerMetadata] | None = ...,
         omittedConversationMetadata: Global___OmittedConversationMetadata | None = ...,
         omittedConversationMetadataSnapshotID: _builtins.str | None = ...,
+        spieKey: _builtins.bytes | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["aiWaitListState", b"aiWaitListState", "chunkOrder", b"chunkOrder", "companionMetaNonce", b"companionMetaNonce", "globalSettings", b"globalSettings", "inlineContactsProvided", b"inlineContactsProvided", "nctSalt", b"nctSalt", "omittedConversationMetadata", b"omittedConversationMetadata", "omittedConversationMetadataSnapshotID", b"omittedConversationMetadataSnapshotID", "progress", b"progress", "shareableChatIdentifierEncryptionKey", b"shareableChatIdentifierEncryptionKey", "syncType", b"syncType", "threadDsTimeframeOffset", b"threadDsTimeframeOffset", "threadIDUserSecret", b"threadIDUserSecret"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["aiWaitListState", b"aiWaitListState", "chunkOrder", b"chunkOrder", "companionMetaNonce", b"companionMetaNonce", "globalSettings", b"globalSettings", "inlineContactsProvided", b"inlineContactsProvided", "nctSalt", b"nctSalt", "omittedConversationMetadata", b"omittedConversationMetadata", "omittedConversationMetadataSnapshotID", b"omittedConversationMetadataSnapshotID", "progress", b"progress", "shareableChatIdentifierEncryptionKey", b"shareableChatIdentifierEncryptionKey", "spieKey", b"spieKey", "syncType", b"syncType", "threadDsTimeframeOffset", b"threadDsTimeframeOffset", "threadIDUserSecret", b"threadIDUserSecret"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["accounts", b"accounts", "aiWaitListState", b"aiWaitListState", "callLogRecords", b"callLogRecords", "chunkOrder", b"chunkOrder", "companionMetaNonce", b"companionMetaNonce", "conversations", b"conversations", "favoriteStickers", b"favoriteStickers", "globalSettings", b"globalSettings", "inlineContacts", b"inlineContacts", "inlineContactsProvided", b"inlineContactsProvided", "nctSalt", b"nctSalt", "omittedConversationMetadata", b"omittedConversationMetadata", "omittedConversationMetadataSnapshotID", b"omittedConversationMetadataSnapshotID", "pastParticipants", b"pastParticipants", "phoneNumberToLidMappings", b"phoneNumberToLidMappings", "progress", b"progress", "pushnames", b"pushnames", "recentStickers", b"recentStickers", "shareableChatIdentifierEncryptionKey", b"shareableChatIdentifierEncryptionKey", "statusV3Messages", b"statusV3Messages", "syncType", b"syncType", "threadDsTimeframeOffset", b"threadDsTimeframeOffset", "threadIDUserSecret", b"threadIDUserSecret"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["accounts", b"accounts", "aiWaitListState", b"aiWaitListState", "callLogRecords", b"callLogRecords", "chunkOrder", b"chunkOrder", "companionMetaNonce", b"companionMetaNonce", "conversations", b"conversations", "favoriteStickers", b"favoriteStickers", "globalSettings", b"globalSettings", "inlineContacts", b"inlineContacts", "inlineContactsProvided", b"inlineContactsProvided", "nctSalt", b"nctSalt", "omittedConversationMetadata", b"omittedConversationMetadata", "omittedConversationMetadataSnapshotID", b"omittedConversationMetadataSnapshotID", "pastParticipants", b"pastParticipants", "phoneNumberToLidMappings", b"phoneNumberToLidMappings", "progress", b"progress", "pushnames", b"pushnames", "recentStickers", b"recentStickers", "shareableChatIdentifierEncryptionKey", b"shareableChatIdentifierEncryptionKey", "spieKey", b"spieKey", "statusV3Messages", b"statusV3Messages", "syncType", b"syncType", "threadDsTimeframeOffset", b"threadDsTimeframeOffset", "threadIDUserSecret", b"threadIDUserSecret"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -301,6 +304,8 @@ class Conversation(_message.Message):
     ISWORKGROUP_FIELD_NUMBER: _builtins.int
     NONE2EETYPE_FIELD_NUMBER: _builtins.int
     CONTACTACCOUNTENCRYPTIONATTESTATIONTYPE_FIELD_NUMBER: _builtins.int
+    UNREADREPLYTOMYMESSAGECOUNT_FIELD_NUMBER: _builtins.int
+    DRAFT_FIELD_NUMBER: _builtins.int
     ID: _builtins.str
     newJID: _builtins.str
     oldJID: _builtins.str
@@ -363,6 +368,7 @@ class Conversation(_message.Message):
     isWorkGroup: _builtins.bool
     nonE2EeType: _builtins.int
     contactAccountEncryptionAttestationType: _WAWebProtobufsAea_pb2.NonE2EEAttestation.AccountType.ValueType
+    unreadReplyToMyMessageCount: _builtins.int
     @_builtins.property
     def messages(self) -> _containers.RepeatedCompositeFieldContainer[Global___HistorySyncMsg]: ...
     @_builtins.property
@@ -377,6 +383,8 @@ class Conversation(_message.Message):
     def acp2Setting(self) -> _WACommon_pb2.ACP2Setting: ...
     @_builtins.property
     def groupRootKeys(self) -> _containers.RepeatedCompositeFieldContainer[Global___GroupRootKey]: ...
+    @_builtins.property
+    def draft(self) -> Global___ConversationDraft: ...
     def __init__(
         self,
         *,
@@ -449,14 +457,62 @@ class Conversation(_message.Message):
         isWorkGroup: _builtins.bool | None = ...,
         nonE2EeType: _builtins.int | None = ...,
         contactAccountEncryptionAttestationType: _WAWebProtobufsAea_pb2.NonE2EEAttestation.AccountType.ValueType | None = ...,
+        unreadReplyToMyMessageCount: _builtins.int | None = ...,
+        draft: Global___ConversationDraft | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["ID", b"ID", "accountLid", b"accountLid", "acp2HistoryWithheld", b"acp2HistoryWithheld", "acp2Setting", b"acp2Setting", "afterReadDuration", b"afterReadDuration", "appealStatus", b"appealStatus", "appealUpdateTime", b"appealUpdateTime", "archived", b"archived", "authAgentObaPhoneNumber", b"authAgentObaPhoneNumber", "authAgentParentCompanyName", b"authAgentParentCompanyName", "capiCreatedGroup", b"capiCreatedGroup", "commentsCount", b"commentsCount", "contactAccountEncryptionAttestationType", b"contactAccountEncryptionAttestationType", "contactPrimaryIdentityKey", b"contactPrimaryIdentityKey", "conversationTimestamp", b"conversationTimestamp", "createdAt", b"createdAt", "createdBy", b"createdBy", "description", b"description", "disappearingMode", b"disappearingMode", "displayName", b"displayName", "endOfHistoryTransfer", b"endOfHistoryTransfer", "endOfHistoryTransferType", b"endOfHistoryTransferType", "ephemeralExpiration", b"ephemeralExpiration", "ephemeralSettingTimestamp", b"ephemeralSettingTimestamp", "identityVerification", b"identityVerification", "isDefaultSubgroup", b"isDefaultSubgroup", "isMarketingMessageThread", b"isMarketingMessageThread", "isParentGroup", b"isParentGroup", "isSenderNewAccount", b"isSenderNewAccount", "isSenderSuspicious", b"isSenderSuspicious", "isWorkGroup", b"isWorkGroup", "lastMsgTimestamp", b"lastMsgTimestamp", "lidJID", b"lidJID", "lidOriginType", b"lidOriginType", "limitSharing", b"limitSharing", "limitSharingInitiatedByMe", b"limitSharingInitiatedByMe", "limitSharingSettingTimestamp", b"limitSharingSettingTimestamp", "limitSharingTrigger", b"limitSharingTrigger", "locked", b"locked", "maibaAiThreadEnabled", b"maibaAiThreadEnabled", "markedAsUnread", b"markedAsUnread", "mediaVisibility", b"mediaVisibility", "muteEndTime", b"muteEndTime", "name", b"name", "newJID", b"newJID", "nonE2EeType", b"nonE2EeType", "notSpam", b"notSpam", "oldJID", b"oldJID", "pHash", b"pHash", "parentGroupID", b"parentGroupID", "pinned", b"pinned", "pnJID", b"pnJID", "pnhDuplicateLidThread", b"pnhDuplicateLidThread", "readOnly", b"readOnly", "shareOwnPn", b"shareOwnPn", "support", b"support", "suspended", b"suspended", "systemMessageToInsert", b"systemMessageToInsert", "tcToken", b"tcToken", "tcTokenSenderTimestamp", b"tcTokenSenderTimestamp", "tcTokenTimestamp", b"tcTokenTimestamp", "terminated", b"terminated", "unreadCount", b"unreadCount", "unreadMentionCount", b"unreadMentionCount", "username", b"username", "wallpaper", b"wallpaper"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["ID", b"ID", "accountLid", b"accountLid", "acp2HistoryWithheld", b"acp2HistoryWithheld", "acp2Setting", b"acp2Setting", "afterReadDuration", b"afterReadDuration", "appealStatus", b"appealStatus", "appealUpdateTime", b"appealUpdateTime", "archived", b"archived", "authAgentObaPhoneNumber", b"authAgentObaPhoneNumber", "authAgentParentCompanyName", b"authAgentParentCompanyName", "capiCreatedGroup", b"capiCreatedGroup", "commentsCount", b"commentsCount", "contactAccountEncryptionAttestationType", b"contactAccountEncryptionAttestationType", "contactPrimaryIdentityKey", b"contactPrimaryIdentityKey", "conversationTimestamp", b"conversationTimestamp", "createdAt", b"createdAt", "createdBy", b"createdBy", "description", b"description", "disappearingMode", b"disappearingMode", "displayName", b"displayName", "draft", b"draft", "endOfHistoryTransfer", b"endOfHistoryTransfer", "endOfHistoryTransferType", b"endOfHistoryTransferType", "ephemeralExpiration", b"ephemeralExpiration", "ephemeralSettingTimestamp", b"ephemeralSettingTimestamp", "identityVerification", b"identityVerification", "isDefaultSubgroup", b"isDefaultSubgroup", "isMarketingMessageThread", b"isMarketingMessageThread", "isParentGroup", b"isParentGroup", "isSenderNewAccount", b"isSenderNewAccount", "isSenderSuspicious", b"isSenderSuspicious", "isWorkGroup", b"isWorkGroup", "lastMsgTimestamp", b"lastMsgTimestamp", "lidJID", b"lidJID", "lidOriginType", b"lidOriginType", "limitSharing", b"limitSharing", "limitSharingInitiatedByMe", b"limitSharingInitiatedByMe", "limitSharingSettingTimestamp", b"limitSharingSettingTimestamp", "limitSharingTrigger", b"limitSharingTrigger", "locked", b"locked", "maibaAiThreadEnabled", b"maibaAiThreadEnabled", "markedAsUnread", b"markedAsUnread", "mediaVisibility", b"mediaVisibility", "muteEndTime", b"muteEndTime", "name", b"name", "newJID", b"newJID", "nonE2EeType", b"nonE2EeType", "notSpam", b"notSpam", "oldJID", b"oldJID", "pHash", b"pHash", "parentGroupID", b"parentGroupID", "pinned", b"pinned", "pnJID", b"pnJID", "pnhDuplicateLidThread", b"pnhDuplicateLidThread", "readOnly", b"readOnly", "shareOwnPn", b"shareOwnPn", "support", b"support", "suspended", b"suspended", "systemMessageToInsert", b"systemMessageToInsert", "tcToken", b"tcToken", "tcTokenSenderTimestamp", b"tcTokenSenderTimestamp", "tcTokenTimestamp", b"tcTokenTimestamp", "terminated", b"terminated", "unreadCount", b"unreadCount", "unreadMentionCount", b"unreadMentionCount", "unreadReplyToMyMessageCount", b"unreadReplyToMyMessageCount", "username", b"username", "wallpaper", b"wallpaper"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["ID", b"ID", "accountLid", b"accountLid", "acp2HistoryWithheld", b"acp2HistoryWithheld", "acp2Setting", b"acp2Setting", "afterReadDuration", b"afterReadDuration", "appealStatus", b"appealStatus", "appealUpdateTime", b"appealUpdateTime", "archived", b"archived", "authAgentObaPhoneNumber", b"authAgentObaPhoneNumber", "authAgentParentCompanyName", b"authAgentParentCompanyName", "capiCreatedGroup", b"capiCreatedGroup", "commentsCount", b"commentsCount", "contactAccountEncryptionAttestationType", b"contactAccountEncryptionAttestationType", "contactPrimaryIdentityKey", b"contactPrimaryIdentityKey", "conversationTimestamp", b"conversationTimestamp", "createdAt", b"createdAt", "createdBy", b"createdBy", "description", b"description", "disappearingMode", b"disappearingMode", "displayName", b"displayName", "endOfHistoryTransfer", b"endOfHistoryTransfer", "endOfHistoryTransferType", b"endOfHistoryTransferType", "ephemeralExpiration", b"ephemeralExpiration", "ephemeralSettingTimestamp", b"ephemeralSettingTimestamp", "groupRootKeys", b"groupRootKeys", "identityVerification", b"identityVerification", "isDefaultSubgroup", b"isDefaultSubgroup", "isMarketingMessageThread", b"isMarketingMessageThread", "isParentGroup", b"isParentGroup", "isSenderNewAccount", b"isSenderNewAccount", "isSenderSuspicious", b"isSenderSuspicious", "isWorkGroup", b"isWorkGroup", "lastMsgTimestamp", b"lastMsgTimestamp", "lidJID", b"lidJID", "lidOriginType", b"lidOriginType", "limitSharing", b"limitSharing", "limitSharingInitiatedByMe", b"limitSharingInitiatedByMe", "limitSharingSettingTimestamp", b"limitSharingSettingTimestamp", "limitSharingTrigger", b"limitSharingTrigger", "locked", b"locked", "maibaAiThreadEnabled", b"maibaAiThreadEnabled", "markedAsUnread", b"markedAsUnread", "mediaVisibility", b"mediaVisibility", "messages", b"messages", "muteEndTime", b"muteEndTime", "name", b"name", "newJID", b"newJID", "nonE2EeType", b"nonE2EeType", "notSpam", b"notSpam", "oldJID", b"oldJID", "pHash", b"pHash", "parentGroupID", b"parentGroupID", "participant", b"participant", "pinned", b"pinned", "pnJID", b"pnJID", "pnhDuplicateLidThread", b"pnhDuplicateLidThread", "readOnly", b"readOnly", "shareOwnPn", b"shareOwnPn", "support", b"support", "suspended", b"suspended", "systemMessageToInsert", b"systemMessageToInsert", "tcToken", b"tcToken", "tcTokenSenderTimestamp", b"tcTokenSenderTimestamp", "tcTokenTimestamp", b"tcTokenTimestamp", "terminated", b"terminated", "unreadCount", b"unreadCount", "unreadMentionCount", b"unreadMentionCount", "username", b"username", "wallpaper", b"wallpaper"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["ID", b"ID", "accountLid", b"accountLid", "acp2HistoryWithheld", b"acp2HistoryWithheld", "acp2Setting", b"acp2Setting", "afterReadDuration", b"afterReadDuration", "appealStatus", b"appealStatus", "appealUpdateTime", b"appealUpdateTime", "archived", b"archived", "authAgentObaPhoneNumber", b"authAgentObaPhoneNumber", "authAgentParentCompanyName", b"authAgentParentCompanyName", "capiCreatedGroup", b"capiCreatedGroup", "commentsCount", b"commentsCount", "contactAccountEncryptionAttestationType", b"contactAccountEncryptionAttestationType", "contactPrimaryIdentityKey", b"contactPrimaryIdentityKey", "conversationTimestamp", b"conversationTimestamp", "createdAt", b"createdAt", "createdBy", b"createdBy", "description", b"description", "disappearingMode", b"disappearingMode", "displayName", b"displayName", "draft", b"draft", "endOfHistoryTransfer", b"endOfHistoryTransfer", "endOfHistoryTransferType", b"endOfHistoryTransferType", "ephemeralExpiration", b"ephemeralExpiration", "ephemeralSettingTimestamp", b"ephemeralSettingTimestamp", "groupRootKeys", b"groupRootKeys", "identityVerification", b"identityVerification", "isDefaultSubgroup", b"isDefaultSubgroup", "isMarketingMessageThread", b"isMarketingMessageThread", "isParentGroup", b"isParentGroup", "isSenderNewAccount", b"isSenderNewAccount", "isSenderSuspicious", b"isSenderSuspicious", "isWorkGroup", b"isWorkGroup", "lastMsgTimestamp", b"lastMsgTimestamp", "lidJID", b"lidJID", "lidOriginType", b"lidOriginType", "limitSharing", b"limitSharing", "limitSharingInitiatedByMe", b"limitSharingInitiatedByMe", "limitSharingSettingTimestamp", b"limitSharingSettingTimestamp", "limitSharingTrigger", b"limitSharingTrigger", "locked", b"locked", "maibaAiThreadEnabled", b"maibaAiThreadEnabled", "markedAsUnread", b"markedAsUnread", "mediaVisibility", b"mediaVisibility", "messages", b"messages", "muteEndTime", b"muteEndTime", "name", b"name", "newJID", b"newJID", "nonE2EeType", b"nonE2EeType", "notSpam", b"notSpam", "oldJID", b"oldJID", "pHash", b"pHash", "parentGroupID", b"parentGroupID", "participant", b"participant", "pinned", b"pinned", "pnJID", b"pnJID", "pnhDuplicateLidThread", b"pnhDuplicateLidThread", "readOnly", b"readOnly", "shareOwnPn", b"shareOwnPn", "support", b"support", "suspended", b"suspended", "systemMessageToInsert", b"systemMessageToInsert", "tcToken", b"tcToken", "tcTokenSenderTimestamp", b"tcTokenSenderTimestamp", "tcTokenTimestamp", b"tcTokenTimestamp", "terminated", b"terminated", "unreadCount", b"unreadCount", "unreadMentionCount", b"unreadMentionCount", "unreadReplyToMyMessageCount", b"unreadReplyToMyMessageCount", "username", b"username", "wallpaper", b"wallpaper"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
 Global___Conversation: _TypeAlias = Conversation  # noqa: Y015
+
+@_typing.final
+class GroupRootKey(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    class _KeySource:
+        ValueType = _typing.NewType("ValueType", _builtins.int)
+        V: _TypeAlias = ValueType  # noqa: Y015
+
+    class _KeySourceEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[GroupRootKey._KeySource.ValueType], _builtins.type):
+        DESCRIPTOR: _descriptor.EnumDescriptor
+        UNKNOWN: GroupRootKey._KeySource.ValueType  # 0
+        TRUSTED: GroupRootKey._KeySource.ValueType  # 1
+        MEMBER: GroupRootKey._KeySource.ValueType  # 2
+
+    class KeySource(_KeySource, metaclass=_KeySourceEnumTypeWrapper): ...
+    UNKNOWN: GroupRootKey.KeySource.ValueType  # 0
+    TRUSTED: GroupRootKey.KeySource.ValueType  # 1
+    MEMBER: GroupRootKey.KeySource.ValueType  # 2
+
+    KEYID_FIELD_NUMBER: _builtins.int
+    ROOTKEY_FIELD_NUMBER: _builtins.int
+    ISCURRENT_FIELD_NUMBER: _builtins.int
+    CREATEDTIMESTAMPMS_FIELD_NUMBER: _builtins.int
+    KEYSOURCE_FIELD_NUMBER: _builtins.int
+    keyID: _builtins.str
+    rootKey: _builtins.bytes
+    isCurrent: _builtins.bool
+    createdTimestampMS: _builtins.int
+    keySource: Global___GroupRootKey.KeySource.ValueType
+    def __init__(
+        self,
+        *,
+        keyID: _builtins.str | None = ...,
+        rootKey: _builtins.bytes | None = ...,
+        isCurrent: _builtins.bool | None = ...,
+        createdTimestampMS: _builtins.int | None = ...,
+        keySource: Global___GroupRootKey.KeySource.ValueType | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["createdTimestampMS", b"createdTimestampMS", "isCurrent", b"isCurrent", "keyID", b"keyID", "keySource", b"keySource", "rootKey", b"rootKey"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["createdTimestampMS", b"createdTimestampMS", "isCurrent", b"isCurrent", "keyID", b"keyID", "keySource", b"keySource", "rootKey", b"rootKey"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___GroupRootKey: _TypeAlias = GroupRootKey  # noqa: Y015
 
 @_typing.final
 class Account(_message.Message):
@@ -641,29 +697,30 @@ class IdentityVerificationState(_message.Message):
 Global___IdentityVerificationState: _TypeAlias = IdentityVerificationState  # noqa: Y015
 
 @_typing.final
-class GroupRootKey(_message.Message):
+class ConversationDraft(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
-    KEYID_FIELD_NUMBER: _builtins.int
-    ROOTKEY_FIELD_NUMBER: _builtins.int
-    ISCURRENT_FIELD_NUMBER: _builtins.int
-    keyID: _builtins.str
-    rootKey: _builtins.bytes
-    isCurrent: _builtins.bool
+    CONTENT_FIELD_NUMBER: _builtins.int
+    EDITTIMESTAMPMS_FIELD_NUMBER: _builtins.int
+    EDITORDEVICEID_FIELD_NUMBER: _builtins.int
+    editTimestampMS: _builtins.int
+    editorDeviceID: _builtins.int
+    @_builtins.property
+    def content(self) -> _WAWebProtobufsE2E_pb2.Message: ...
     def __init__(
         self,
         *,
-        keyID: _builtins.str | None = ...,
-        rootKey: _builtins.bytes | None = ...,
-        isCurrent: _builtins.bool | None = ...,
+        content: _WAWebProtobufsE2E_pb2.Message | None = ...,
+        editTimestampMS: _builtins.int | None = ...,
+        editorDeviceID: _builtins.int | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["isCurrent", b"isCurrent", "keyID", b"keyID", "rootKey", b"rootKey"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["content", b"content", "editTimestampMS", b"editTimestampMS", "editorDeviceID", b"editorDeviceID"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["isCurrent", b"isCurrent", "keyID", b"keyID", "rootKey", b"rootKey"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["content", b"content", "editTimestampMS", b"editTimestampMS", "editorDeviceID", b"editorDeviceID"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
-Global___GroupRootKey: _TypeAlias = GroupRootKey  # noqa: Y015
+Global___ConversationDraft: _TypeAlias = ConversationDraft  # noqa: Y015
 
 @_typing.final
 class PhoneNumberToLIDMapping(_message.Message):
@@ -919,6 +976,7 @@ class StickerMetadata(_message.Message):
     ISLOTTIE_FIELD_NUMBER: _builtins.int
     IMAGEHASH_FIELD_NUMBER: _builtins.int
     ISAVATARSTICKER_FIELD_NUMBER: _builtins.int
+    AUDIO_FIELD_NUMBER: _builtins.int
     URL: _builtins.str
     fileSHA256: _builtins.bytes
     fileEncSHA256: _builtins.bytes
@@ -933,6 +991,8 @@ class StickerMetadata(_message.Message):
     isLottie: _builtins.bool
     imageHash: _builtins.str
     isAvatarSticker: _builtins.bool
+    @_builtins.property
+    def audio(self) -> _WAWebProtobufSyncAction_pb2.StickerAudio: ...
     def __init__(
         self,
         *,
@@ -950,10 +1010,11 @@ class StickerMetadata(_message.Message):
         isLottie: _builtins.bool | None = ...,
         imageHash: _builtins.str | None = ...,
         isAvatarSticker: _builtins.bool | None = ...,
+        audio: _WAWebProtobufSyncAction_pb2.StickerAudio | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["URL", b"URL", "directPath", b"directPath", "fileEncSHA256", b"fileEncSHA256", "fileLength", b"fileLength", "fileSHA256", b"fileSHA256", "height", b"height", "imageHash", b"imageHash", "isAvatarSticker", b"isAvatarSticker", "isLottie", b"isLottie", "lastStickerSentTS", b"lastStickerSentTS", "mediaKey", b"mediaKey", "mimetype", b"mimetype", "weight", b"weight", "width", b"width"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["URL", b"URL", "audio", b"audio", "directPath", b"directPath", "fileEncSHA256", b"fileEncSHA256", "fileLength", b"fileLength", "fileSHA256", b"fileSHA256", "height", b"height", "imageHash", b"imageHash", "isAvatarSticker", b"isAvatarSticker", "isLottie", b"isLottie", "lastStickerSentTS", b"lastStickerSentTS", "mediaKey", b"mediaKey", "mimetype", b"mimetype", "weight", b"weight", "width", b"width"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["URL", b"URL", "directPath", b"directPath", "fileEncSHA256", b"fileEncSHA256", "fileLength", b"fileLength", "fileSHA256", b"fileSHA256", "height", b"height", "imageHash", b"imageHash", "isAvatarSticker", b"isAvatarSticker", "isLottie", b"isLottie", "lastStickerSentTS", b"lastStickerSentTS", "mediaKey", b"mediaKey", "mimetype", b"mimetype", "weight", b"weight", "width", b"width"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["URL", b"URL", "audio", b"audio", "directPath", b"directPath", "fileEncSHA256", b"fileEncSHA256", "fileLength", b"fileLength", "fileSHA256", b"fileSHA256", "height", b"height", "imageHash", b"imageHash", "isAvatarSticker", b"isAvatarSticker", "isLottie", b"isLottie", "lastStickerSentTS", b"lastStickerSentTS", "mediaKey", b"mediaKey", "mimetype", b"mimetype", "weight", b"weight", "width", b"width"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 

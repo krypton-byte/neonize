@@ -315,7 +315,9 @@ class WebMessageInfo(_message.Message):
         SPLIT_PAYMENT_MARKED_AS_PAID: WebMessageInfo._StubType.ValueType  # 289
         POLL_OPTIONS_REMOVED: WebMessageInfo._StubType.ValueType  # 290
         POLL_ADDED_OPTION_REMOVED: WebMessageInfo._StubType.ValueType  # 291
+        POLL_OPTION_ADDED: WebMessageInfo._StubType.ValueType  # 292
         GROUP_CUSTOM_REACTIONS: WebMessageInfo._StubType.ValueType  # 293
+        SCHEDULED_MESSAGE_DELETED: WebMessageInfo._StubType.ValueType  # 294
 
     class StubType(_StubType, metaclass=_StubTypeEnumTypeWrapper): ...
     UNKNOWN: WebMessageInfo.StubType.ValueType  # 0
@@ -585,7 +587,9 @@ class WebMessageInfo(_message.Message):
     SPLIT_PAYMENT_MARKED_AS_PAID: WebMessageInfo.StubType.ValueType  # 289
     POLL_OPTIONS_REMOVED: WebMessageInfo.StubType.ValueType  # 290
     POLL_ADDED_OPTION_REMOVED: WebMessageInfo.StubType.ValueType  # 291
+    POLL_OPTION_ADDED: WebMessageInfo.StubType.ValueType  # 292
     GROUP_CUSTOM_REACTIONS: WebMessageInfo.StubType.ValueType  # 293
+    SCHEDULED_MESSAGE_DELETED: WebMessageInfo.StubType.ValueType  # 294
 
     class _Status:
         ValueType = _typing.NewType("ValueType", _builtins.int)

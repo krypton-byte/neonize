@@ -3978,14 +3978,15 @@ func (x *GetJoinedGroupsReturnFunction) GetError() string {
 }
 
 type ReqCreateGroup struct {
-	state             protoimpl.MessageState `protogen:"open.v1"`
-	Name              *string                `protobuf:"bytes,1,req,name=name" json:"name,omitempty"`
-	Participants      []*JID                 `protobuf:"bytes,2,rep,name=Participants" json:"Participants,omitempty"`
-	CreateKey         *string                `protobuf:"bytes,3,req,name=CreateKey" json:"CreateKey,omitempty"`
-	GroupParent       *GroupParent           `protobuf:"bytes,4,opt,name=GroupParent" json:"GroupParent,omitempty"`
-	GroupLinkedParent *GroupLinkedParent     `protobuf:"bytes,5,opt,name=GroupLinkedParent" json:"GroupLinkedParent,omitempty"`
-	unknownFields     protoimpl.UnknownFields
-	sizeCache         protoimpl.SizeCache
+	state                       protoimpl.MessageState `protogen:"open.v1"`
+	Name                        *string                `protobuf:"bytes,1,req,name=name" json:"name,omitempty"`
+	Participants                []*JID                 `protobuf:"bytes,2,rep,name=Participants" json:"Participants,omitempty"`
+	CreateKey                   *string                `protobuf:"bytes,3,req,name=CreateKey" json:"CreateKey,omitempty"`
+	GroupParent                 *GroupParent           `protobuf:"bytes,4,opt,name=GroupParent" json:"GroupParent,omitempty"`
+	GroupLinkedParent           *GroupLinkedParent     `protobuf:"bytes,5,opt,name=GroupLinkedParent" json:"GroupLinkedParent,omitempty"`
+	MemberShareGroupHistoryMode *string                `protobuf:"bytes,6,opt,name=MemberShareGroupHistoryMode" json:"MemberShareGroupHistoryMode,omitempty"`
+	unknownFields               protoimpl.UnknownFields
+	sizeCache                   protoimpl.SizeCache
 }
 
 func (x *ReqCreateGroup) Reset() {
@@ -4051,6 +4052,13 @@ func (x *ReqCreateGroup) GetGroupLinkedParent() *GroupLinkedParent {
 		return x.GroupLinkedParent
 	}
 	return nil
+}
+
+func (x *ReqCreateGroup) GetMemberShareGroupHistoryMode() string {
+	if x != nil && x.MemberShareGroupHistoryMode != nil {
+		return *x.MemberShareGroupHistoryMode
+	}
+	return ""
 }
 
 type JIDArray struct {
@@ -13751,6 +13759,50 @@ func (x *PairPasskeyError) GetContinuation() bool {
 	return false
 }
 
+type PairCodeRefresh struct {
+	state              protoimpl.MessageState `protogen:"open.v1"`
+	ForceManualRefresh *bool                  `protobuf:"varint,1,req,name=ForceManualRefresh" json:"ForceManualRefresh,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
+}
+
+func (x *PairCodeRefresh) Reset() {
+	*x = PairCodeRefresh{}
+	mi := &file_Neonize_proto_msgTypes[194]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *PairCodeRefresh) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*PairCodeRefresh) ProtoMessage() {}
+
+func (x *PairCodeRefresh) ProtoReflect() protoreflect.Message {
+	mi := &file_Neonize_proto_msgTypes[194]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use PairCodeRefresh.ProtoReflect.Descriptor instead.
+func (*PairCodeRefresh) Descriptor() ([]byte, []int) {
+	return file_Neonize_proto_rawDescGZIP(), []int{194}
+}
+
+func (x *PairCodeRefresh) GetForceManualRefresh() bool {
+	if x != nil && x.ForceManualRefresh != nil {
+		return *x.ForceManualRefresh
+	}
+	return false
+}
+
 var File_Neonize_proto protoreflect.FileDescriptor
 
 const file_Neonize_proto_rawDesc = "" +
@@ -13977,13 +14029,14 @@ const file_Neonize_proto_rawDesc = "" +
 	"\x05Error\x18\x02 \x01(\tR\x05Error\"_\n" +
 	"\x1dGetJoinedGroupsReturnFunction\x12(\n" +
 	"\x05Group\x18\x01 \x03(\v2\x12.neonize.GroupInfoR\x05Group\x12\x14\n" +
-	"\x05Error\x18\x02 \x01(\tR\x05Error\"\xf6\x01\n" +
+	"\x05Error\x18\x02 \x01(\tR\x05Error\"\xb8\x02\n" +
 	"\x0eReqCreateGroup\x12\x12\n" +
 	"\x04name\x18\x01 \x02(\tR\x04name\x120\n" +
 	"\fParticipants\x18\x02 \x03(\v2\f.neonize.JIDR\fParticipants\x12\x1c\n" +
 	"\tCreateKey\x18\x03 \x02(\tR\tCreateKey\x126\n" +
 	"\vGroupParent\x18\x04 \x01(\v2\x14.neonize.GroupParentR\vGroupParent\x12H\n" +
-	"\x11GroupLinkedParent\x18\x05 \x01(\v2\x1a.neonize.GroupLinkedParentR\x11GroupLinkedParent\",\n" +
+	"\x11GroupLinkedParent\x18\x05 \x01(\v2\x1a.neonize.GroupLinkedParentR\x11GroupLinkedParent\x12@\n" +
+	"\x1bMemberShareGroupHistoryMode\x18\x06 \x01(\tR\x1bMemberShareGroupHistoryMode\",\n" +
 	"\bJIDArray\x12 \n" +
 	"\x04JIDS\x18\x01 \x03(\v2\f.neonize.JIDR\x04JIDS\"!\n" +
 	"\vArrayString\x12\x12\n" +
@@ -14791,7 +14844,9 @@ const file_Neonize_proto_rawDesc = "" +
 	"\rSkipHandoffUX\x18\x02 \x02(\bR\rSkipHandoffUX\"L\n" +
 	"\x10PairPasskeyError\x12\x14\n" +
 	"\x05Error\x18\x01 \x02(\tR\x05Error\x12\"\n" +
-	"\fContinuation\x18\x02 \x02(\bR\fContinuation*!\n" +
+	"\fContinuation\x18\x02 \x02(\bR\fContinuation\"A\n" +
+	"\x0fPairCodeRefresh\x12.\n" +
+	"\x12ForceManualRefresh\x18\x01 \x02(\bR\x12ForceManualRefresh*!\n" +
 	"\x0eAddressingMode\x12\x06\n" +
 	"\x02PN\x10\x01\x12\a\n" +
 	"\x03LID\x10\x02*A\n" +
@@ -14832,7 +14887,7 @@ func file_Neonize_proto_rawDescGZIP() []byte {
 }
 
 var file_Neonize_proto_enumTypes = make([]protoimpl.EnumInfo, 20)
-var file_Neonize_proto_msgTypes = make([]protoimpl.MessageInfo, 195)
+var file_Neonize_proto_msgTypes = make([]protoimpl.MessageInfo, 196)
 var file_Neonize_proto_goTypes = []any{
 	(AddressingMode)(0),                                       // 0: neonize.AddressingMode
 	(NewsletterRole)(0),                                       // 1: neonize.NewsletterRole
@@ -15048,31 +15103,32 @@ var file_Neonize_proto_goTypes = []any{
 	(*NotifyAccountReachoutTimelock)(nil),               // 211: neonize.NotifyAccountReachoutTimelock
 	(*PairPasskeyConfirmation)(nil),                     // 212: neonize.PairPasskeyConfirmation
 	(*PairPasskeyError)(nil),                            // 213: neonize.PairPasskeyError
-	nil,                                                 // 214: neonize.BusinessProfile.ProfileOptionsEntry
-	(*waVnameCert.VerifiedNameCertificate)(nil),         // 215: WAWebProtobufsVnameCert.VerifiedNameCertificate
-	(*waVnameCert.VerifiedNameCertificate_Details)(nil), // 216: WAWebProtobufsVnameCert.VerifiedNameCertificate.Details
-	(*waE2E.Message)(nil),                               // 217: WAWebProtobufsE2E.Message
-	(*waWeb.WebMessageInfo)(nil),                        // 218: WAWebProtobufsWeb.WebMessageInfo
-	(*waSyncAction.SyncActionValue)(nil),                // 219: WAWebProtobufSyncAction.SyncActionValue
-	(*waHistorySync.HistorySync)(nil),                   // 220: WAWebProtobufsHistorySync.HistorySync
-	(*waSyncAction.ArchiveChatAction)(nil),              // 221: WAWebProtobufSyncAction.ArchiveChatAction
-	(*waSyncAction.PinAction)(nil),                      // 222: WAWebProtobufSyncAction.PinAction
-	(*waSyncAction.MuteAction)(nil),                     // 223: WAWebProtobufSyncAction.MuteAction
-	(*waSyncAction.MarkChatAsReadAction)(nil),           // 224: WAWebProtobufSyncAction.MarkChatAsReadAction
-	(*waSyncAction.DeleteChatAction)(nil),               // 225: WAWebProtobufSyncAction.DeleteChatAction
-	(*waSyncAction.DeleteMessageForMeAction)(nil),       // 226: WAWebProtobufSyncAction.DeleteMessageForMeAction
-	(*waSyncAction.StarAction)(nil),                     // 227: WAWebProtobufSyncAction.StarAction
-	(*waSyncAction.ClearChatAction)(nil),                // 228: WAWebProtobufSyncAction.ClearChatAction
-	(*waE2E.PollVoteMessage)(nil),                       // 229: WAWebProtobufsE2E.PollVoteMessage
-	(*waE2E.ReactionMessage)(nil),                       // 230: WAWebProtobufsE2E.ReactionMessage
-	(*waE2E.EncReactionMessage)(nil),                    // 231: WAWebProtobufsE2E.EncReactionMessage
-	(*waE2E.PollUpdateMessage)(nil),                     // 232: WAWebProtobufsE2E.PollUpdateMessage
-	(*waSyncAction.ContactAction)(nil),                  // 233: WAWebProtobufSyncAction.ContactAction
-	(*waSyncAction.PushNameSetting)(nil),                // 234: WAWebProtobufSyncAction.PushNameSetting
-	(*waSyncAction.UserStatusMuteAction)(nil),           // 235: WAWebProtobufSyncAction.UserStatusMuteAction
-	(*waSyncAction.UnarchiveChatsSetting)(nil),          // 236: WAWebProtobufSyncAction.UnarchiveChatsSetting
-	(*waSyncAction.LabelEditAction)(nil),                // 237: WAWebProtobufSyncAction.LabelEditAction
-	(*waSyncAction.LabelAssociationAction)(nil),         // 238: WAWebProtobufSyncAction.LabelAssociationAction
+	(*PairCodeRefresh)(nil),                             // 214: neonize.PairCodeRefresh
+	nil,                                                 // 215: neonize.BusinessProfile.ProfileOptionsEntry
+	(*waVnameCert.VerifiedNameCertificate)(nil),         // 216: WAWebProtobufsVnameCert.VerifiedNameCertificate
+	(*waVnameCert.VerifiedNameCertificate_Details)(nil), // 217: WAWebProtobufsVnameCert.VerifiedNameCertificate.Details
+	(*waE2E.Message)(nil),                               // 218: WAWebProtobufsE2E.Message
+	(*waWeb.WebMessageInfo)(nil),                        // 219: WAWebProtobufsWeb.WebMessageInfo
+	(*waSyncAction.SyncActionValue)(nil),                // 220: WAWebProtobufSyncAction.SyncActionValue
+	(*waHistorySync.HistorySync)(nil),                   // 221: WAWebProtobufsHistorySync.HistorySync
+	(*waSyncAction.ArchiveChatAction)(nil),              // 222: WAWebProtobufSyncAction.ArchiveChatAction
+	(*waSyncAction.PinAction)(nil),                      // 223: WAWebProtobufSyncAction.PinAction
+	(*waSyncAction.MuteAction)(nil),                     // 224: WAWebProtobufSyncAction.MuteAction
+	(*waSyncAction.MarkChatAsReadAction)(nil),           // 225: WAWebProtobufSyncAction.MarkChatAsReadAction
+	(*waSyncAction.DeleteChatAction)(nil),               // 226: WAWebProtobufSyncAction.DeleteChatAction
+	(*waSyncAction.DeleteMessageForMeAction)(nil),       // 227: WAWebProtobufSyncAction.DeleteMessageForMeAction
+	(*waSyncAction.StarAction)(nil),                     // 228: WAWebProtobufSyncAction.StarAction
+	(*waSyncAction.ClearChatAction)(nil),                // 229: WAWebProtobufSyncAction.ClearChatAction
+	(*waE2E.PollVoteMessage)(nil),                       // 230: WAWebProtobufsE2E.PollVoteMessage
+	(*waE2E.ReactionMessage)(nil),                       // 231: WAWebProtobufsE2E.ReactionMessage
+	(*waE2E.EncReactionMessage)(nil),                    // 232: WAWebProtobufsE2E.EncReactionMessage
+	(*waE2E.PollUpdateMessage)(nil),                     // 233: WAWebProtobufsE2E.PollUpdateMessage
+	(*waSyncAction.ContactAction)(nil),                  // 234: WAWebProtobufSyncAction.ContactAction
+	(*waSyncAction.PushNameSetting)(nil),                // 235: WAWebProtobufSyncAction.PushNameSetting
+	(*waSyncAction.UserStatusMuteAction)(nil),           // 236: WAWebProtobufSyncAction.UserStatusMuteAction
+	(*waSyncAction.UnarchiveChatsSetting)(nil),          // 237: WAWebProtobufSyncAction.UnarchiveChatsSetting
+	(*waSyncAction.LabelEditAction)(nil),                // 238: WAWebProtobufSyncAction.LabelEditAction
+	(*waSyncAction.LabelAssociationAction)(nil),         // 239: WAWebProtobufSyncAction.LabelAssociationAction
 }
 var file_Neonize_proto_depIdxs = []int32{
 	24,  // 0: neonize.MessageInfo.MessageSource:type_name -> neonize.MessageSource
@@ -15087,8 +15143,8 @@ var file_Neonize_proto_depIdxs = []int32{
 	20,  // 9: neonize.MessageSource.RecipientAlt:type_name -> neonize.JID
 	20,  // 10: neonize.MessageSource.BroadcastListOwner:type_name -> neonize.JID
 	23,  // 11: neonize.MessageSource.BroadcastRecipients:type_name -> neonize.BroadcastRecipient
-	215, // 12: neonize.VerifiedName.Certificate:type_name -> WAWebProtobufsVnameCert.VerifiedNameCertificate
-	216, // 13: neonize.VerifiedName.Details:type_name -> WAWebProtobufsVnameCert.VerifiedNameCertificate.Details
+	216, // 12: neonize.VerifiedName.Certificate:type_name -> WAWebProtobufsVnameCert.VerifiedNameCertificate
+	217, // 13: neonize.VerifiedName.Details:type_name -> WAWebProtobufsVnameCert.VerifiedNameCertificate.Details
 	20,  // 14: neonize.IsOnWhatsAppResponse.JID:type_name -> neonize.JID
 	26,  // 15: neonize.IsOnWhatsAppResponse.VerifiedName:type_name -> neonize.VerifiedName
 	26,  // 16: neonize.UserInfo.VerifiedName:type_name -> neonize.VerifiedName
@@ -15117,7 +15173,7 @@ var file_Neonize_proto_depIdxs = []int32{
 	38,  // 39: neonize.GroupInfo.GroupIsDefaultSub:type_name -> neonize.GroupIsDefaultSub
 	40,  // 40: neonize.GroupInfo.Participants:type_name -> neonize.GroupParticipant
 	42,  // 41: neonize.SendResponse.DebugTimings:type_name -> neonize.MessageDebugTimings
-	217, // 42: neonize.SendResponse.Message:type_name -> WAWebProtobufsE2E.Message
+	218, // 42: neonize.SendResponse.Message:type_name -> WAWebProtobufsE2E.Message
 	20,  // 43: neonize.SendResponse.Sender:type_name -> neonize.JID
 	20,  // 44: neonize.SendResponse.Chat:type_name -> neonize.JID
 	43,  // 45: neonize.SendMessageReturnFunction.SendResponse:type_name -> neonize.SendResponse
@@ -15129,7 +15185,7 @@ var file_Neonize_proto_depIdxs = []int32{
 	20,  // 51: neonize.GetUserInfoSingleReturnFunction.JID:type_name -> neonize.JID
 	28,  // 52: neonize.GetUserInfoSingleReturnFunction.UserInfo:type_name -> neonize.UserInfo
 	53,  // 53: neonize.GetUserInfoReturnFunction.UsersInfo:type_name -> neonize.GetUserInfoSingleReturnFunction
-	217, // 54: neonize.BuildPollVoteReturnFunction.PollVote:type_name -> WAWebProtobufsE2E.Message
+	218, // 54: neonize.BuildPollVoteReturnFunction.PollVote:type_name -> WAWebProtobufsE2E.Message
 	76,  // 55: neonize.CreateNewsLetterReturnFunction.NewsletterMetadata:type_name -> neonize.NewsletterMetadata
 	78,  // 56: neonize.GetBlocklistReturnFunction.Blocklist:type_name -> neonize.Blocklist
 	20,  // 57: neonize.GroupParticipantRequest.Participant:type_name -> neonize.JID
@@ -15140,10 +15196,10 @@ var file_Neonize_proto_depIdxs = []int32{
 	37,  // 62: neonize.ReqCreateGroup.GroupLinkedParent:type_name -> neonize.GroupLinkedParent
 	20,  // 63: neonize.JIDArray.JIDS:type_name -> neonize.JID
 	21,  // 64: neonize.Message.Info:type_name -> neonize.MessageInfo
-	217, // 65: neonize.Message.Message:type_name -> WAWebProtobufsE2E.Message
-	218, // 66: neonize.Message.SourceWebMsg:type_name -> WAWebProtobufsWeb.WebMessageInfo
+	218, // 65: neonize.Message.Message:type_name -> WAWebProtobufsE2E.Message
+	219, // 66: neonize.Message.SourceWebMsg:type_name -> WAWebProtobufsWeb.WebMessageInfo
 	65,  // 67: neonize.Message.NewsLetterMeta:type_name -> neonize.NewsLetterMessageMeta
-	217, // 68: neonize.Message.Raw:type_name -> WAWebProtobufsE2E.Message
+	218, // 68: neonize.Message.Raw:type_name -> WAWebProtobufsE2E.Message
 	5,   // 69: neonize.WrappedNewsletterState.Type:type_name -> neonize.WrappedNewsletterState.NewsletterState
 	6,   // 70: neonize.NewsletterReactionSettings.Value:type_name -> neonize.NewsletterReactionSettings.NewsletterReactionsMode
 	72,  // 71: neonize.NewsletterSetting.ReactionCodes:type_name -> neonize.NewsletterReactionSettings
@@ -15165,7 +15221,7 @@ var file_Neonize_proto_depIdxs = []int32{
 	0,   // 87: neonize.Blocklist.AddressingMode:type_name -> neonize.AddressingMode
 	77,  // 88: neonize.Blocklist.Items:type_name -> neonize.BlocklistItem
 	79,  // 89: neonize.NewsletterMessage.ReactionCounts:type_name -> neonize.Reaction
-	217, // 90: neonize.NewsletterMessage.Message:type_name -> WAWebProtobufsE2E.Message
+	218, // 90: neonize.NewsletterMessage.Message:type_name -> WAWebProtobufsE2E.Message
 	80,  // 91: neonize.GetNewsletterMessageUpdateReturnFunction.NewsletterMessage:type_name -> neonize.NewsletterMessage
 	8,   // 92: neonize.PrivacySettings.GroupAdd:type_name -> neonize.PrivacySettings.PrivacySetting
 	8,   // 93: neonize.PrivacySettings.LastSeen:type_name -> neonize.PrivacySettings.PrivacySetting
@@ -15194,7 +15250,7 @@ var file_Neonize_proto_depIdxs = []int32{
 	98,  // 116: neonize.ResolveContactQRLinkReturnFunction.ContactQrLink:type_name -> neonize.ContactQRLinkTarget
 	20,  // 117: neonize.BusinessMessageLinkTarget.JID:type_name -> neonize.JID
 	100, // 118: neonize.ResolveBusinessMessageLinkReturnFunction.MessageLinkTarget:type_name -> neonize.BusinessMessageLinkTarget
-	219, // 119: neonize.MutationInfo.Value:type_name -> WAWebProtobufSyncAction.SyncActionValue
+	220, // 119: neonize.MutationInfo.Value:type_name -> WAWebProtobufSyncAction.SyncActionValue
 	11,  // 120: neonize.PatchInfo.Type:type_name -> neonize.PatchInfo.WAPatchName
 	102, // 121: neonize.PatchInfo.Mutations:type_name -> neonize.MutationInfo
 	20,  // 122: neonize.ContactEntry.JID:type_name -> neonize.JID
@@ -15211,7 +15267,7 @@ var file_Neonize_proto_depIdxs = []int32{
 	3,   // 133: neonize.ConnectFailure.Reason:type_name -> neonize.ConnectFailureReason
 	84,  // 134: neonize.ConnectFailure.Raw:type_name -> neonize.Node
 	84,  // 135: neonize.StreamError.Raw:type_name -> neonize.Node
-	220, // 136: neonize.HistorySync.Data:type_name -> WAWebProtobufsHistorySync.HistorySync
+	221, // 136: neonize.HistorySync.Data:type_name -> WAWebProtobufsHistorySync.HistorySync
 	24,  // 137: neonize.Receipt.MessageSource:type_name -> neonize.MessageSource
 	14,  // 138: neonize.Receipt.Type:type_name -> neonize.Receipt.ReceiptType
 	24,  // 139: neonize.ChatPresence.MessageSource:type_name -> neonize.MessageSource
@@ -15279,33 +15335,33 @@ var file_Neonize_proto_depIdxs = []int32{
 	21,  // 201: neonize.UndecryptableMessage.Info:type_name -> neonize.MessageInfo
 	19,  // 202: neonize.UndecryptableMessage.DecryptFailMode:type_name -> neonize.UndecryptableMessage.DecryptFailModeT
 	20,  // 203: neonize.ChatArchive.JID:type_name -> neonize.JID
-	221, // 204: neonize.ChatArchive.Action:type_name -> WAWebProtobufSyncAction.ArchiveChatAction
+	222, // 204: neonize.ChatArchive.Action:type_name -> WAWebProtobufSyncAction.ArchiveChatAction
 	20,  // 205: neonize.ChatPin.JID:type_name -> neonize.JID
-	222, // 206: neonize.ChatPin.Action:type_name -> WAWebProtobufSyncAction.PinAction
+	223, // 206: neonize.ChatPin.Action:type_name -> WAWebProtobufSyncAction.PinAction
 	20,  // 207: neonize.ChatMute.JID:type_name -> neonize.JID
-	223, // 208: neonize.ChatMute.Action:type_name -> WAWebProtobufSyncAction.MuteAction
+	224, // 208: neonize.ChatMute.Action:type_name -> WAWebProtobufSyncAction.MuteAction
 	20,  // 209: neonize.ChatMarkAsRead.JID:type_name -> neonize.JID
-	224, // 210: neonize.ChatMarkAsRead.Action:type_name -> WAWebProtobufSyncAction.MarkChatAsReadAction
+	225, // 210: neonize.ChatMarkAsRead.Action:type_name -> WAWebProtobufSyncAction.MarkChatAsReadAction
 	20,  // 211: neonize.ChatDelete.JID:type_name -> neonize.JID
-	225, // 212: neonize.ChatDelete.Action:type_name -> WAWebProtobufSyncAction.DeleteChatAction
+	226, // 212: neonize.ChatDelete.Action:type_name -> WAWebProtobufSyncAction.DeleteChatAction
 	20,  // 213: neonize.MessageDeleteForMe.ChatJID:type_name -> neonize.JID
 	20,  // 214: neonize.MessageDeleteForMe.SenderJID:type_name -> neonize.JID
-	226, // 215: neonize.MessageDeleteForMe.Action:type_name -> WAWebProtobufSyncAction.DeleteMessageForMeAction
+	227, // 215: neonize.MessageDeleteForMe.Action:type_name -> WAWebProtobufSyncAction.DeleteMessageForMeAction
 	20,  // 216: neonize.MessageStar.ChatJID:type_name -> neonize.JID
 	20,  // 217: neonize.MessageStar.SenderJID:type_name -> neonize.JID
-	227, // 218: neonize.MessageStar.Action:type_name -> WAWebProtobufSyncAction.StarAction
+	228, // 218: neonize.MessageStar.Action:type_name -> WAWebProtobufSyncAction.StarAction
 	20,  // 219: neonize.ChatClear.JID:type_name -> neonize.JID
-	228, // 220: neonize.ChatClear.Action:type_name -> WAWebProtobufSyncAction.ClearChatAction
+	229, // 220: neonize.ChatClear.Action:type_name -> WAWebProtobufSyncAction.ClearChatAction
 	40,  // 221: neonize.UpdateGroupParticipantsReturnFunction.participants:type_name -> neonize.GroupParticipant
-	217, // 222: neonize.GetMessageForRetryReturnFunction.Message:type_name -> WAWebProtobufsE2E.Message
+	218, // 222: neonize.GetMessageForRetryReturnFunction.Message:type_name -> WAWebProtobufsE2E.Message
 	165, // 223: neonize.ReturnFunctionWithError.LocalChatSettings:type_name -> neonize.LocalChatSettings
-	229, // 224: neonize.ReturnFunctionWithError.PollVoteMessage:type_name -> WAWebProtobufsE2E.PollVoteMessage
+	230, // 224: neonize.ReturnFunctionWithError.PollVoteMessage:type_name -> WAWebProtobufsE2E.PollVoteMessage
 	63,  // 225: neonize.ReturnFunctionWithError.GetLinkedGroupsParticipants:type_name -> neonize.JIDArray
 	20,  // 226: neonize.SendRequestExtra.InlineBotJID:type_name -> neonize.JID
-	217, // 227: neonize.BuildMessageReturnFunction.Message:type_name -> WAWebProtobufsE2E.Message
+	218, // 227: neonize.BuildMessageReturnFunction.Message:type_name -> WAWebProtobufsE2E.Message
 	20,  // 228: neonize.BusinessProfile.JID:type_name -> neonize.JID
 	172, // 229: neonize.BusinessProfile.Categories:type_name -> neonize.Category
-	214, // 230: neonize.BusinessProfile.ProfileOptions:type_name -> neonize.BusinessProfile.ProfileOptionsEntry
+	215, // 230: neonize.BusinessProfile.ProfileOptions:type_name -> neonize.BusinessProfile.ProfileOptionsEntry
 	171, // 231: neonize.BusinessProfile.BusinessHours:type_name -> neonize.BusinessHoursConfig
 	173, // 232: neonize.GetBusinessProfileReturnFunction.Profile:type_name -> neonize.BusinessProfile
 	175, // 233: neonize.StickerPack.Stickers:type_name -> neonize.StickerPackItem
@@ -15319,28 +15375,28 @@ var file_Neonize_proto_depIdxs = []int32{
 	184, // 241: neonize.OrderDetails.Price:type_name -> neonize.OrderPrice
 	185, // 242: neonize.OrderDetails.Products:type_name -> neonize.OrderProduct
 	186, // 243: neonize.GetOrderDetailsReturnFunction.OrderDetails:type_name -> neonize.OrderDetails
-	230, // 244: neonize.DecryptReactionReturnFunction.Reaction:type_name -> WAWebProtobufsE2E.ReactionMessage
-	231, // 245: neonize.EncryptReactionReturnFunction.EncReaction:type_name -> WAWebProtobufsE2E.EncReactionMessage
-	232, // 246: neonize.EncryptPollVoteReturnFunction.PollUpdate:type_name -> WAWebProtobufsE2E.PollUpdateMessage
+	231, // 244: neonize.DecryptReactionReturnFunction.Reaction:type_name -> WAWebProtobufsE2E.ReactionMessage
+	232, // 245: neonize.EncryptReactionReturnFunction.EncReaction:type_name -> WAWebProtobufsE2E.EncReactionMessage
+	233, // 246: neonize.EncryptPollVoteReturnFunction.PollUpdate:type_name -> WAWebProtobufsE2E.PollUpdateMessage
 	82,  // 247: neonize.TryFetchPrivacySettingsReturnFunction.Settings:type_name -> neonize.PrivacySettings
-	219, // 248: neonize.AppState.Action:type_name -> WAWebProtobufSyncAction.SyncActionValue
+	220, // 248: neonize.AppState.Action:type_name -> WAWebProtobufSyncAction.SyncActionValue
 	20,  // 249: neonize.ContactSync.JID:type_name -> neonize.JID
-	233, // 250: neonize.ContactSync.Action:type_name -> WAWebProtobufSyncAction.ContactAction
+	234, // 250: neonize.ContactSync.Action:type_name -> WAWebProtobufSyncAction.ContactAction
 	20,  // 251: neonize.PushName.JID:type_name -> neonize.JID
 	20,  // 252: neonize.PushName.JIDAlt:type_name -> neonize.JID
 	21,  // 253: neonize.PushName.Message:type_name -> neonize.MessageInfo
-	234, // 254: neonize.PushNameSetting.Action:type_name -> WAWebProtobufSyncAction.PushNameSetting
+	235, // 254: neonize.PushNameSetting.Action:type_name -> WAWebProtobufSyncAction.PushNameSetting
 	20,  // 255: neonize.BusinessName.JID:type_name -> neonize.JID
 	21,  // 256: neonize.BusinessName.Message:type_name -> neonize.MessageInfo
 	20,  // 257: neonize.UserAbout.JID:type_name -> neonize.JID
 	20,  // 258: neonize.UserStatusMute.JID:type_name -> neonize.JID
-	235, // 259: neonize.UserStatusMute.Action:type_name -> WAWebProtobufSyncAction.UserStatusMuteAction
-	236, // 260: neonize.UnarchiveChatsSetting.Action:type_name -> WAWebProtobufSyncAction.UnarchiveChatsSetting
-	237, // 261: neonize.LabelEdit.Action:type_name -> WAWebProtobufSyncAction.LabelEditAction
+	236, // 259: neonize.UserStatusMute.Action:type_name -> WAWebProtobufSyncAction.UserStatusMuteAction
+	237, // 260: neonize.UnarchiveChatsSetting.Action:type_name -> WAWebProtobufSyncAction.UnarchiveChatsSetting
+	238, // 261: neonize.LabelEdit.Action:type_name -> WAWebProtobufSyncAction.LabelEditAction
 	20,  // 262: neonize.LabelAssociationChat.JID:type_name -> neonize.JID
-	238, // 263: neonize.LabelAssociationChat.Action:type_name -> WAWebProtobufSyncAction.LabelAssociationAction
+	239, // 263: neonize.LabelAssociationChat.Action:type_name -> WAWebProtobufSyncAction.LabelAssociationAction
 	20,  // 264: neonize.LabelAssociationMessage.JID:type_name -> neonize.JID
-	238, // 265: neonize.LabelAssociationMessage.Action:type_name -> WAWebProtobufSyncAction.LabelAssociationAction
+	239, // 265: neonize.LabelAssociationMessage.Action:type_name -> WAWebProtobufSyncAction.LabelAssociationAction
 	143, // 266: neonize.CallReject.CallMeta:type_name -> neonize.BasicCallMeta
 	20,  // 267: neonize.FBCallEvent.From:type_name -> neonize.JID
 	20,  // 268: neonize.FBCallEvent.Chat:type_name -> neonize.JID
@@ -15375,7 +15431,7 @@ func file_Neonize_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_Neonize_proto_rawDesc), len(file_Neonize_proto_rawDesc)),
 			NumEnums:      20,
-			NumMessages:   195,
+			NumMessages:   196,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

@@ -905,6 +905,16 @@ class BotCapabilityMetadata(_message.Message):
         AI_RICH_RESPONSE_READ_ALOUD_ENABLED: BotCapabilityMetadata._BotCapabilityType.ValueType  # 87
         AI_RICH_RESPONSE_ITEM_LISTS_ENABLED: BotCapabilityMetadata._BotCapabilityType.ValueType  # 88
         RICH_RESPONSE_SIDE_BY_SIDE_BUFFER_BOTH: BotCapabilityMetadata._BotCapabilityType.ValueType  # 89
+        AI_MUSE_JARVIS_ENVELOPE_GZIP_ENABLED: BotCapabilityMetadata._BotCapabilityType.ValueType  # 90
+        AI_RICH_RESPONSE_INLINE_MEDIA_LIGHTBOX_ENABLED: BotCapabilityMetadata._BotCapabilityType.ValueType  # 91
+        HATCH_DEVICE_NODE_HOST: BotCapabilityMetadata._BotCapabilityType.ValueType  # 92
+        AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED: BotCapabilityMetadata._BotCapabilityType.ValueType  # 93
+        AI_RICH_RESPONSE_A2UI_CARDS_ENABLED: BotCapabilityMetadata._BotCapabilityType.ValueType  # 94
+        AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED: BotCapabilityMetadata._BotCapabilityType.ValueType  # 95
+        AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED: BotCapabilityMetadata._BotCapabilityType.ValueType  # 96
+        RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING: BotCapabilityMetadata._BotCapabilityType.ValueType  # 97
+        AI_MUSE_WALLET_SETUP_UR_ENABLED: BotCapabilityMetadata._BotCapabilityType.ValueType  # 98
+        AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED: BotCapabilityMetadata._BotCapabilityType.ValueType  # 99
 
     class BotCapabilityType(_BotCapabilityType, metaclass=_BotCapabilityTypeEnumTypeWrapper): ...
     UNKNOWN: BotCapabilityMetadata.BotCapabilityType.ValueType  # 0
@@ -997,6 +1007,16 @@ class BotCapabilityMetadata(_message.Message):
     AI_RICH_RESPONSE_READ_ALOUD_ENABLED: BotCapabilityMetadata.BotCapabilityType.ValueType  # 87
     AI_RICH_RESPONSE_ITEM_LISTS_ENABLED: BotCapabilityMetadata.BotCapabilityType.ValueType  # 88
     RICH_RESPONSE_SIDE_BY_SIDE_BUFFER_BOTH: BotCapabilityMetadata.BotCapabilityType.ValueType  # 89
+    AI_MUSE_JARVIS_ENVELOPE_GZIP_ENABLED: BotCapabilityMetadata.BotCapabilityType.ValueType  # 90
+    AI_RICH_RESPONSE_INLINE_MEDIA_LIGHTBOX_ENABLED: BotCapabilityMetadata.BotCapabilityType.ValueType  # 91
+    HATCH_DEVICE_NODE_HOST: BotCapabilityMetadata.BotCapabilityType.ValueType  # 92
+    AI_MUSE_JARVIS_PAYLOAD_GZIP_ENABLED: BotCapabilityMetadata.BotCapabilityType.ValueType  # 93
+    AI_RICH_RESPONSE_A2UI_CARDS_ENABLED: BotCapabilityMetadata.BotCapabilityType.ValueType  # 94
+    AI_RICH_RESPONSE_READ_ALOUD_LENGTH_APPROXIMATION_ENABLED: BotCapabilityMetadata.BotCapabilityType.ValueType  # 95
+    AI_RICH_RESPONSE_READ_ALOUD_ACTION_TRAY_ENABLED: BotCapabilityMetadata.BotCapabilityType.ValueType  # 96
+    RICH_RESPONSE_SIDE_BY_SIDE_PARALLEL_STREAMING: BotCapabilityMetadata.BotCapabilityType.ValueType  # 97
+    AI_MUSE_WALLET_SETUP_UR_ENABLED: BotCapabilityMetadata.BotCapabilityType.ValueType  # 98
+    AI_MUSE_WALLET_SETUP_ADD_CARD_ENABLED: BotCapabilityMetadata.BotCapabilityType.ValueType  # 99
 
     CAPABILITIES_FIELD_NUMBER: _builtins.int
     @_builtins.property
@@ -2624,6 +2644,44 @@ class BotInterjectionMetadata(_message.Message):
 Global___BotInterjectionMetadata: _TypeAlias = BotInterjectionMetadata  # noqa: Y015
 
 @_typing.final
+class BotResponsePartMetadata(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    MOREPARTSEXPECTED_FIELD_NUMBER: _builtins.int
+    morePartsExpected: _builtins.bool
+    def __init__(
+        self,
+        *,
+        morePartsExpected: _builtins.bool | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["morePartsExpected", b"morePartsExpected"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["morePartsExpected", b"morePartsExpected"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___BotResponsePartMetadata: _TypeAlias = BotResponsePartMetadata  # noqa: Y015
+
+@_typing.final
+class BotPromptTemplateMetadata(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    PROMPTKEY_FIELD_NUMBER: _builtins.int
+    promptKey: _builtins.str
+    def __init__(
+        self,
+        *,
+        promptKey: _builtins.str | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["promptKey", b"promptKey"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["promptKey", b"promptKey"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___BotPromptTemplateMetadata: _TypeAlias = BotPromptTemplateMetadata  # noqa: Y015
+
+@_typing.final
 class BotMetadata(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
@@ -2671,6 +2729,8 @@ class BotMetadata(_message.Message):
     BOTHISTORYSHAREMETADATA_FIELD_NUMBER: _builtins.int
     RESPONSESTOPPEDBYUSER_FIELD_NUMBER: _builtins.int
     INTERJECTIONMETADATA_FIELD_NUMBER: _builtins.int
+    RESPONSEPARTMETADATA_FIELD_NUMBER: _builtins.int
+    PROMPTTEMPLATEMETADATA_FIELD_NUMBER: _builtins.int
     INTERNALMETADATA_FIELD_NUMBER: _builtins.int
     personaID: _builtins.str
     invokerJID: _builtins.str
@@ -2753,6 +2813,10 @@ class BotMetadata(_message.Message):
     def botHistoryShareMetadata(self) -> Global___BotHistoryShareMetadata: ...
     @_builtins.property
     def interjectionMetadata(self) -> Global___BotInterjectionMetadata: ...
+    @_builtins.property
+    def responsePartMetadata(self) -> Global___BotResponsePartMetadata: ...
+    @_builtins.property
+    def promptTemplateMetadata(self) -> Global___BotPromptTemplateMetadata: ...
     def __init__(
         self,
         *,
@@ -2800,11 +2864,13 @@ class BotMetadata(_message.Message):
         botHistoryShareMetadata: Global___BotHistoryShareMetadata | None = ...,
         responseStoppedByUser: _builtins.bool | None = ...,
         interjectionMetadata: Global___BotInterjectionMetadata | None = ...,
+        responsePartMetadata: Global___BotResponsePartMetadata | None = ...,
+        promptTemplateMetadata: Global___BotPromptTemplateMetadata | None = ...,
         internalMetadata: _builtins.bytes | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["aiConversationContext", b"aiConversationContext", "aiMediaCollectionMetadata", b"aiMediaCollectionMetadata", "botAgeCollectionMetadata", b"botAgeCollectionMetadata", "botDocumentMessageMetadata", b"botDocumentMessageMetadata", "botGroupMetadata", b"botGroupMetadata", "botHistoryShareMetadata", b"botHistoryShareMetadata", "botInfrastructureDiagnostics", b"botInfrastructureDiagnostics", "botLinkedAccountsMetadata", b"botLinkedAccountsMetadata", "botMessageOriginMetadata", b"botMessageOriginMetadata", "botMetricsMetadata", b"botMetricsMetadata", "botModeSelectionMetadata", b"botModeSelectionMetadata", "botPromotionMessageMetadata", b"botPromotionMessageMetadata", "botQuotaMetadata", b"botQuotaMetadata", "botRenderingConfigMetadata", b"botRenderingConfigMetadata", "botResponseID", b"botResponseID", "botThreadInfo", b"botThreadInfo", "capabilityMetadata", b"capabilityMetadata", "commandMetadata", b"commandMetadata", "conversationStarterPromptID", b"conversationStarterPromptID", "imagineMetadata", b"imagineMetadata", "inThreadSurveyMetadata", b"inThreadSurveyMetadata", "interjectionMetadata", b"interjectionMetadata", "internalMetadata", b"internalMetadata", "invokerJID", b"invokerJID", "memoryMetadata", b"memoryMetadata", "memuMetadata", b"memuMetadata", "messageDisclaimerText", b"messageDisclaimerText", "modelMetadata", b"modelMetadata", "personaID", b"personaID", "pluginMetadata", b"pluginMetadata", "progressIndicatorMetadata", b"progressIndicatorMetadata", "pttPromptMetadata", b"pttPromptMetadata", "regenerateMetadata", b"regenerateMetadata", "reminderMetadata", b"reminderMetadata", "renderingMetadata", b"renderingMetadata", "resolvedToolCallMetadata", b"resolvedToolCallMetadata", "responseStoppedByUser", b"responseStoppedByUser", "richResponseSourcesMetadata", b"richResponseSourcesMetadata", "sessionMetadata", b"sessionMetadata", "sessionTransparencyMetadata", b"sessionTransparencyMetadata", "subscriptionUpsellMetadata", b"subscriptionUpsellMetadata", "suggestedPromptMetadata", b"suggestedPromptMetadata", "timezone", b"timezone", "unifiedResponseMutation", b"unifiedResponseMutation", "verificationMetadata", b"verificationMetadata"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["aiConversationContext", b"aiConversationContext", "aiMediaCollectionMetadata", b"aiMediaCollectionMetadata", "botAgeCollectionMetadata", b"botAgeCollectionMetadata", "botDocumentMessageMetadata", b"botDocumentMessageMetadata", "botGroupMetadata", b"botGroupMetadata", "botHistoryShareMetadata", b"botHistoryShareMetadata", "botInfrastructureDiagnostics", b"botInfrastructureDiagnostics", "botLinkedAccountsMetadata", b"botLinkedAccountsMetadata", "botMessageOriginMetadata", b"botMessageOriginMetadata", "botMetricsMetadata", b"botMetricsMetadata", "botModeSelectionMetadata", b"botModeSelectionMetadata", "botPromotionMessageMetadata", b"botPromotionMessageMetadata", "botQuotaMetadata", b"botQuotaMetadata", "botRenderingConfigMetadata", b"botRenderingConfigMetadata", "botResponseID", b"botResponseID", "botThreadInfo", b"botThreadInfo", "capabilityMetadata", b"capabilityMetadata", "commandMetadata", b"commandMetadata", "conversationStarterPromptID", b"conversationStarterPromptID", "imagineMetadata", b"imagineMetadata", "inThreadSurveyMetadata", b"inThreadSurveyMetadata", "interjectionMetadata", b"interjectionMetadata", "internalMetadata", b"internalMetadata", "invokerJID", b"invokerJID", "memoryMetadata", b"memoryMetadata", "memuMetadata", b"memuMetadata", "messageDisclaimerText", b"messageDisclaimerText", "modelMetadata", b"modelMetadata", "personaID", b"personaID", "pluginMetadata", b"pluginMetadata", "progressIndicatorMetadata", b"progressIndicatorMetadata", "promptTemplateMetadata", b"promptTemplateMetadata", "pttPromptMetadata", b"pttPromptMetadata", "regenerateMetadata", b"regenerateMetadata", "reminderMetadata", b"reminderMetadata", "renderingMetadata", b"renderingMetadata", "resolvedToolCallMetadata", b"resolvedToolCallMetadata", "responsePartMetadata", b"responsePartMetadata", "responseStoppedByUser", b"responseStoppedByUser", "richResponseSourcesMetadata", b"richResponseSourcesMetadata", "sessionMetadata", b"sessionMetadata", "sessionTransparencyMetadata", b"sessionTransparencyMetadata", "subscriptionUpsellMetadata", b"subscriptionUpsellMetadata", "suggestedPromptMetadata", b"suggestedPromptMetadata", "timezone", b"timezone", "unifiedResponseMutation", b"unifiedResponseMutation", "verificationMetadata", b"verificationMetadata"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["aiConversationContext", b"aiConversationContext", "aiMediaCollectionMetadata", b"aiMediaCollectionMetadata", "botAgeCollectionMetadata", b"botAgeCollectionMetadata", "botDocumentMessageMetadata", b"botDocumentMessageMetadata", "botGroupMetadata", b"botGroupMetadata", "botHistoryShareMetadata", b"botHistoryShareMetadata", "botInfrastructureDiagnostics", b"botInfrastructureDiagnostics", "botLinkedAccountsMetadata", b"botLinkedAccountsMetadata", "botMessageOriginMetadata", b"botMessageOriginMetadata", "botMetricsMetadata", b"botMetricsMetadata", "botModeSelectionMetadata", b"botModeSelectionMetadata", "botPromotionMessageMetadata", b"botPromotionMessageMetadata", "botQuotaMetadata", b"botQuotaMetadata", "botRenderingConfigMetadata", b"botRenderingConfigMetadata", "botResponseID", b"botResponseID", "botThreadInfo", b"botThreadInfo", "capabilityMetadata", b"capabilityMetadata", "commandMetadata", b"commandMetadata", "conversationStarterPromptID", b"conversationStarterPromptID", "imagineMetadata", b"imagineMetadata", "inThreadSurveyMetadata", b"inThreadSurveyMetadata", "interjectionMetadata", b"interjectionMetadata", "internalMetadata", b"internalMetadata", "invokerJID", b"invokerJID", "memoryMetadata", b"memoryMetadata", "memuMetadata", b"memuMetadata", "messageDisclaimerText", b"messageDisclaimerText", "modelMetadata", b"modelMetadata", "personaID", b"personaID", "pluginMetadata", b"pluginMetadata", "progressIndicatorMetadata", b"progressIndicatorMetadata", "pttPromptMetadata", b"pttPromptMetadata", "regenerateMetadata", b"regenerateMetadata", "reminderMetadata", b"reminderMetadata", "renderingMetadata", b"renderingMetadata", "resolvedToolCallMetadata", b"resolvedToolCallMetadata", "responseStoppedByUser", b"responseStoppedByUser", "richResponseSourcesMetadata", b"richResponseSourcesMetadata", "sessionMetadata", b"sessionMetadata", "sessionTransparencyMetadata", b"sessionTransparencyMetadata", "subscriptionUpsellMetadata", b"subscriptionUpsellMetadata", "suggestedPromptMetadata", b"suggestedPromptMetadata", "timezone", b"timezone", "unifiedResponseMutation", b"unifiedResponseMutation", "verificationMetadata", b"verificationMetadata"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["aiConversationContext", b"aiConversationContext", "aiMediaCollectionMetadata", b"aiMediaCollectionMetadata", "botAgeCollectionMetadata", b"botAgeCollectionMetadata", "botDocumentMessageMetadata", b"botDocumentMessageMetadata", "botGroupMetadata", b"botGroupMetadata", "botHistoryShareMetadata", b"botHistoryShareMetadata", "botInfrastructureDiagnostics", b"botInfrastructureDiagnostics", "botLinkedAccountsMetadata", b"botLinkedAccountsMetadata", "botMessageOriginMetadata", b"botMessageOriginMetadata", "botMetricsMetadata", b"botMetricsMetadata", "botModeSelectionMetadata", b"botModeSelectionMetadata", "botPromotionMessageMetadata", b"botPromotionMessageMetadata", "botQuotaMetadata", b"botQuotaMetadata", "botRenderingConfigMetadata", b"botRenderingConfigMetadata", "botResponseID", b"botResponseID", "botThreadInfo", b"botThreadInfo", "capabilityMetadata", b"capabilityMetadata", "commandMetadata", b"commandMetadata", "conversationStarterPromptID", b"conversationStarterPromptID", "imagineMetadata", b"imagineMetadata", "inThreadSurveyMetadata", b"inThreadSurveyMetadata", "interjectionMetadata", b"interjectionMetadata", "internalMetadata", b"internalMetadata", "invokerJID", b"invokerJID", "memoryMetadata", b"memoryMetadata", "memuMetadata", b"memuMetadata", "messageDisclaimerText", b"messageDisclaimerText", "modelMetadata", b"modelMetadata", "personaID", b"personaID", "pluginMetadata", b"pluginMetadata", "progressIndicatorMetadata", b"progressIndicatorMetadata", "promptTemplateMetadata", b"promptTemplateMetadata", "pttPromptMetadata", b"pttPromptMetadata", "regenerateMetadata", b"regenerateMetadata", "reminderMetadata", b"reminderMetadata", "renderingMetadata", b"renderingMetadata", "resolvedToolCallMetadata", b"resolvedToolCallMetadata", "responsePartMetadata", b"responsePartMetadata", "responseStoppedByUser", b"responseStoppedByUser", "richResponseSourcesMetadata", b"richResponseSourcesMetadata", "sessionMetadata", b"sessionMetadata", "sessionTransparencyMetadata", b"sessionTransparencyMetadata", "subscriptionUpsellMetadata", b"subscriptionUpsellMetadata", "suggestedPromptMetadata", b"suggestedPromptMetadata", "timezone", b"timezone", "unifiedResponseMutation", b"unifiedResponseMutation", "verificationMetadata", b"verificationMetadata"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -2962,15 +3028,18 @@ class AIRichResponseUnifiedResponse(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
     DATA_FIELD_NUMBER: _builtins.int
+    GZIPDATA_FIELD_NUMBER: _builtins.int
     data: _builtins.bytes
+    gzipData: _builtins.bytes
     def __init__(
         self,
         *,
         data: _builtins.bytes | None = ...,
+        gzipData: _builtins.bytes | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["data", b"data"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["data", b"data", "gzipData", b"gzipData"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["data", b"data"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["data", b"data", "gzipData", b"gzipData"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 

@@ -146,6 +146,10 @@ class _MutationPropsEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[_Mutatio
     COMMUNITY_NESTING_STATE_ACTION: _MutationProps.ValueType  # 99
     SHARED_DEVICE_SECRET_ACTION: _MutationProps.ValueType  # 100
     HATCH_CVM_SECRET_ACTION: _MutationProps.ValueType  # 101
+    BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION: _MutationProps.ValueType  # 102
+    TEE_CLUSTER_ASSIGNMENT_ACTION: _MutationProps.ValueType  # 103
+    CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION: _MutationProps.ValueType  # 104
+    LABEL_SCHEDULE_ACTION: _MutationProps.ValueType  # 105
     SHARE_OWN_PN: _MutationProps.ValueType  # 10001
     BUSINESS_BROADCAST_ACTION: _MutationProps.ValueType  # 10002
     AI_THREAD_DELETE_ACTION: _MutationProps.ValueType  # 10003
@@ -247,6 +251,10 @@ BB_PRO_PENDING_CUSTOMER_BASE_ACTION: MutationProps.ValueType  # 98
 COMMUNITY_NESTING_STATE_ACTION: MutationProps.ValueType  # 99
 SHARED_DEVICE_SECRET_ACTION: MutationProps.ValueType  # 100
 HATCH_CVM_SECRET_ACTION: MutationProps.ValueType  # 101
+BUSINESS_FOLDER_CHAT_PREFERENCE_ACTION: MutationProps.ValueType  # 102
+TEE_CLUSTER_ASSIGNMENT_ACTION: MutationProps.ValueType  # 103
+CHANNELS_FOLDER_CHAT_PREFERENCE_ACTION: MutationProps.ValueType  # 104
+LABEL_SCHEDULE_ACTION: MutationProps.ValueType  # 105
 SHARE_OWN_PN: MutationProps.ValueType  # 10001
 BUSINESS_BROADCAST_ACTION: MutationProps.ValueType  # 10002
 AI_THREAD_DELETE_ACTION: MutationProps.ValueType  # 10003
@@ -503,6 +511,76 @@ class CommunityNestingStateAction(_message.Message):
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
 Global___CommunityNestingStateAction: _TypeAlias = CommunityNestingStateAction  # noqa: Y015
+
+@_typing.final
+class ChannelsFolderChatPreferenceAction(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    class _ChannelsFolderChatPreference:
+        ValueType = _typing.NewType("ValueType", _builtins.int)
+        V: _TypeAlias = ValueType  # noqa: Y015
+
+    class _ChannelsFolderChatPreferenceEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[ChannelsFolderChatPreferenceAction._ChannelsFolderChatPreference.ValueType], _builtins.type):
+        DESCRIPTOR: _descriptor.EnumDescriptor
+        CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN: ChannelsFolderChatPreferenceAction._ChannelsFolderChatPreference.ValueType  # 0
+        CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY: ChannelsFolderChatPreferenceAction._ChannelsFolderChatPreference.ValueType  # 1
+        CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS: ChannelsFolderChatPreferenceAction._ChannelsFolderChatPreference.ValueType  # 2
+
+    class ChannelsFolderChatPreference(_ChannelsFolderChatPreference, metaclass=_ChannelsFolderChatPreferenceEnumTypeWrapper): ...
+    CHANNELS_FOLDER_CHAT_PREFERENCE_UNKNOWN: ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference.ValueType  # 0
+    CHANNELS_FOLDER_CHAT_PREFERENCE_FOLDER_ONLY: ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference.ValueType  # 1
+    CHANNELS_FOLDER_CHAT_PREFERENCE_ALL_CHATS: ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference.ValueType  # 2
+
+    PREFERENCE_FIELD_NUMBER: _builtins.int
+    preference: Global___ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference.ValueType
+    def __init__(
+        self,
+        *,
+        preference: Global___ChannelsFolderChatPreferenceAction.ChannelsFolderChatPreference.ValueType | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["preference", b"preference"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["preference", b"preference"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___ChannelsFolderChatPreferenceAction: _TypeAlias = ChannelsFolderChatPreferenceAction  # noqa: Y015
+
+@_typing.final
+class BusinessFolderChatPreferenceAction(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    class _BusinessFolderChatPreference:
+        ValueType = _typing.NewType("ValueType", _builtins.int)
+        V: _TypeAlias = ValueType  # noqa: Y015
+
+    class _BusinessFolderChatPreferenceEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[BusinessFolderChatPreferenceAction._BusinessFolderChatPreference.ValueType], _builtins.type):
+        DESCRIPTOR: _descriptor.EnumDescriptor
+        BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN: BusinessFolderChatPreferenceAction._BusinessFolderChatPreference.ValueType  # 0
+        BUSINESS_FOLDER_CHAT_PREFERENCE_NONE: BusinessFolderChatPreferenceAction._BusinessFolderChatPreference.ValueType  # 1
+        BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX: BusinessFolderChatPreferenceAction._BusinessFolderChatPreference.ValueType  # 2
+        BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS: BusinessFolderChatPreferenceAction._BusinessFolderChatPreference.ValueType  # 3
+
+    class BusinessFolderChatPreference(_BusinessFolderChatPreference, metaclass=_BusinessFolderChatPreferenceEnumTypeWrapper): ...
+    BUSINESS_FOLDER_CHAT_PREFERENCE_UNKNOWN: BusinessFolderChatPreferenceAction.BusinessFolderChatPreference.ValueType  # 0
+    BUSINESS_FOLDER_CHAT_PREFERENCE_NONE: BusinessFolderChatPreferenceAction.BusinessFolderChatPreference.ValueType  # 1
+    BUSINESS_FOLDER_CHAT_PREFERENCE_INBOX: BusinessFolderChatPreferenceAction.BusinessFolderChatPreference.ValueType  # 2
+    BUSINESS_FOLDER_CHAT_PREFERENCE_BUSINESS: BusinessFolderChatPreferenceAction.BusinessFolderChatPreference.ValueType  # 3
+
+    PREFERENCE_FIELD_NUMBER: _builtins.int
+    preference: Global___BusinessFolderChatPreferenceAction.BusinessFolderChatPreference.ValueType
+    def __init__(
+        self,
+        *,
+        preference: Global___BusinessFolderChatPreferenceAction.BusinessFolderChatPreference.ValueType | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["preference", b"preference"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["preference", b"preference"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___BusinessFolderChatPreferenceAction: _TypeAlias = BusinessFolderChatPreferenceAction  # noqa: Y015
 
 @_typing.final
 class GroupHistoryToggleAction(_message.Message):
@@ -1635,6 +1713,52 @@ class RecentEmojiWeight(_message.Message):
 Global___RecentEmojiWeight: _TypeAlias = RecentEmojiWeight  # noqa: Y015
 
 @_typing.final
+class StickerAudio(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    URL_FIELD_NUMBER: _builtins.int
+    MIMETYPE_FIELD_NUMBER: _builtins.int
+    FILESHA256_FIELD_NUMBER: _builtins.int
+    FILELENGTH_FIELD_NUMBER: _builtins.int
+    SECONDS_FIELD_NUMBER: _builtins.int
+    MEDIAKEY_FIELD_NUMBER: _builtins.int
+    FILEENCSHA256_FIELD_NUMBER: _builtins.int
+    DIRECTPATH_FIELD_NUMBER: _builtins.int
+    MEDIAKEYTIMESTAMP_FIELD_NUMBER: _builtins.int
+    WAVEFORM_FIELD_NUMBER: _builtins.int
+    URL: _builtins.str
+    mimetype: _builtins.str
+    fileSHA256: _builtins.bytes
+    fileLength: _builtins.int
+    seconds: _builtins.int
+    mediaKey: _builtins.bytes
+    fileEncSHA256: _builtins.bytes
+    directPath: _builtins.str
+    mediaKeyTimestamp: _builtins.int
+    waveform: _builtins.bytes
+    def __init__(
+        self,
+        *,
+        URL: _builtins.str | None = ...,
+        mimetype: _builtins.str | None = ...,
+        fileSHA256: _builtins.bytes | None = ...,
+        fileLength: _builtins.int | None = ...,
+        seconds: _builtins.int | None = ...,
+        mediaKey: _builtins.bytes | None = ...,
+        fileEncSHA256: _builtins.bytes | None = ...,
+        directPath: _builtins.str | None = ...,
+        mediaKeyTimestamp: _builtins.int | None = ...,
+        waveform: _builtins.bytes | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["URL", b"URL", "directPath", b"directPath", "fileEncSHA256", b"fileEncSHA256", "fileLength", b"fileLength", "fileSHA256", b"fileSHA256", "mediaKey", b"mediaKey", "mediaKeyTimestamp", b"mediaKeyTimestamp", "mimetype", b"mimetype", "seconds", b"seconds", "waveform", b"waveform"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["URL", b"URL", "directPath", b"directPath", "fileEncSHA256", b"fileEncSHA256", "fileLength", b"fileLength", "fileSHA256", b"fileSHA256", "mediaKey", b"mediaKey", "mediaKeyTimestamp", b"mediaKeyTimestamp", "mimetype", b"mimetype", "seconds", b"seconds", "waveform", b"waveform"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___StickerAudio: _TypeAlias = StickerAudio  # noqa: Y015
+
+@_typing.final
 class SyncActionValue(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
@@ -1730,6 +1854,10 @@ class SyncActionValue(_message.Message):
     COMMUNITYNESTINGSTATEACTION_FIELD_NUMBER: _builtins.int
     SHAREDDEVICESECRETACTION_FIELD_NUMBER: _builtins.int
     HATCHCVMSECRETACTION_FIELD_NUMBER: _builtins.int
+    BUSINESSFOLDERCHATPREFERENCEACTION_FIELD_NUMBER: _builtins.int
+    TEECLUSTERASSIGNMENTACTION_FIELD_NUMBER: _builtins.int
+    CHANNELSFOLDERCHATPREFERENCEACTION_FIELD_NUMBER: _builtins.int
+    LABELSCHEDULEACTION_FIELD_NUMBER: _builtins.int
     timestamp: _builtins.int
     @_builtins.property
     def starAction(self) -> Global___StarAction: ...
@@ -1913,6 +2041,14 @@ class SyncActionValue(_message.Message):
     def sharedDeviceSecretAction(self) -> Global___SharedDeviceSecretAction: ...
     @_builtins.property
     def hatchCvmSecretAction(self) -> Global___HatchCVMSecretAction: ...
+    @_builtins.property
+    def businessFolderChatPreferenceAction(self) -> Global___BusinessFolderChatPreferenceAction: ...
+    @_builtins.property
+    def teeClusterAssignmentAction(self) -> Global___TeeClusterAssignmentAction: ...
+    @_builtins.property
+    def channelsFolderChatPreferenceAction(self) -> Global___ChannelsFolderChatPreferenceAction: ...
+    @_builtins.property
+    def labelScheduleAction(self) -> Global___LabelScheduleAction: ...
     def __init__(
         self,
         *,
@@ -2008,10 +2144,14 @@ class SyncActionValue(_message.Message):
         communityNestingStateAction: Global___CommunityNestingStateAction | None = ...,
         sharedDeviceSecretAction: Global___SharedDeviceSecretAction | None = ...,
         hatchCvmSecretAction: Global___HatchCVMSecretAction | None = ...,
+        businessFolderChatPreferenceAction: Global___BusinessFolderChatPreferenceAction | None = ...,
+        teeClusterAssignmentAction: Global___TeeClusterAssignmentAction | None = ...,
+        channelsFolderChatPreferenceAction: Global___ChannelsFolderChatPreferenceAction | None = ...,
+        labelScheduleAction: Global___LabelScheduleAction | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["agentAction", b"agentAction", "aiThreadRenameAction", b"aiThreadRenameAction", "androidUnsupportedActions", b"androidUnsupportedActions", "archiveChatAction", b"archiveChatAction", "autoOrganizeBusinessChatSetting", b"autoOrganizeBusinessChatSetting", "avatarUpdatedAction", b"avatarUpdatedAction", "bbProPendingCustomerBaseAction", b"bbProPendingCustomerBaseAction", "bizAiSettingsNudgeAction", b"bizAiSettingsNudgeAction", "botWelcomeRequestAction", b"botWelcomeRequestAction", "bubbleLockMessageAction", b"bubbleLockMessageAction", "businessBroadcastCampaignAction", b"businessBroadcastCampaignAction", "businessBroadcastInsightsAction", b"businessBroadcastInsightsAction", "businessBroadcastListAction", b"businessBroadcastListAction", "businessFolderActivationAction", b"businessFolderActivationAction", "callLogAction", b"callLogAction", "chatAssignment", b"chatAssignment", "chatAssignmentOpenedStatus", b"chatAssignmentOpenedStatus", "chatLockSettings", b"chatLockSettings", "clearChatAction", b"clearChatAction", "coexV2VersionAction", b"coexV2VersionAction", "communityNestingStateAction", b"communityNestingStateAction", "contactAction", b"contactAction", "contactManagerMetadataAction", b"contactManagerMetadataAction", "ctwaMessageReceivedAction", b"ctwaMessageReceivedAction", "ctwaPerCustomerDataSharingAction", b"ctwaPerCustomerDataSharingAction", "customPaymentMethodsAction", b"customPaymentMethodsAction", "customerDataAction", b"customerDataAction", "deleteChatAction", b"deleteChatAction", "deleteIndividualCallLog", b"deleteIndividualCallLog", "deleteMessageForMeAction", b"deleteMessageForMeAction", "detectedOutcomesStatusAction", b"detectedOutcomesStatusAction", "deviceCapabilities", b"deviceCapabilities", "deviceCapabilitiesV2", b"deviceCapabilitiesV2", "externalWebBetaAction", b"externalWebBetaAction", "favoritesAction", b"favoritesAction", "groupHistoryToggleAction", b"groupHistoryToggleAction", "hatchCvmSecretAction", b"hatchCvmSecretAction", "interactiveMessageAction", b"interactiveMessageAction", "keyExpiration", b"keyExpiration", "labelAssociationAction", b"labelAssociationAction", "labelEditAction", b"labelEditAction", "labelReorderingAction", b"labelReorderingAction", "labelSublistAction", b"labelSublistAction", "lidContactAction", b"lidContactAction", "localeSetting", b"localeSetting", "lockChatAction", b"lockChatAction", "maibaAiFeaturesControlAction", b"maibaAiFeaturesControlAction", "markChatAsReadAction", b"markChatAsReadAction", "marketingMessageAction", b"marketingMessageAction", "marketingMessageBroadcastAction", b"marketingMessageBroadcastAction", "merchantPaymentPartnerAction", b"merchantPaymentPartnerAction", "musicUserIDAction", b"musicUserIDAction", "muteAction", b"muteAction", "nctSaltSyncAction", b"nctSaltSyncAction", "newsletterSavedInterestsAction", b"newsletterSavedInterestsAction", "noteEditAction", b"noteEditAction", "notificationActivitySettingAction", b"notificationActivitySettingAction", "nuxAction", b"nuxAction", "outContactAction", b"outContactAction", "paymentInfoAction", b"paymentInfoAction", "paymentTosAction", b"paymentTosAction", "pinAction", b"pinAction", "pnForLidChatAction", b"pnForLidChatAction", "primaryFeature", b"primaryFeature", "primaryVersionAction", b"primaryVersionAction", "privacySettingChannelsPersonalisedRecommendationAction", b"privacySettingChannelsPersonalisedRecommendationAction", "privacySettingDisableLinkPreviewsAction", b"privacySettingDisableLinkPreviewsAction", "privacySettingRelayAllCalls", b"privacySettingRelayAllCalls", "privateProcessingSettingAction", b"privateProcessingSettingAction", "pushNameSetting", b"pushNameSetting", "quickReplyAction", b"quickReplyAction", "recentEmojiWeightsAction", b"recentEmojiWeightsAction", "removeRecentStickerAction", b"removeRecentStickerAction", "settingsSyncAction", b"settingsSyncAction", "sharedDeviceAllowlistAction", b"sharedDeviceAllowlistAction", "sharedDeviceSecretAction", b"sharedDeviceSecretAction", "starAction", b"starAction", "statusPostOptInNotificationPreferencesAction", b"statusPostOptInNotificationPreferencesAction", "statusPrivacy", b"statusPrivacy", "stickerAction", b"stickerAction", "subscriptionAction", b"subscriptionAction", "subscriptionsSyncV2Action", b"subscriptionsSyncV2Action", "threadPinAction", b"threadPinAction", "timeFormatAction", b"timeFormatAction", "timestamp", b"timestamp", "ugcBot", b"ugcBot", "unarchiveChatsSetting", b"unarchiveChatsSetting", "userStatusMuteAction", b"userStatusMuteAction", "usernameChatStartMode", b"usernameChatStartMode", "waffleAccountLinkStateAction", b"waffleAccountLinkStateAction", "wamoUserIdentifierAction", b"wamoUserIdentifierAction", "wasaRootSecretAction", b"wasaRootSecretAction"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["agentAction", b"agentAction", "aiThreadRenameAction", b"aiThreadRenameAction", "androidUnsupportedActions", b"androidUnsupportedActions", "archiveChatAction", b"archiveChatAction", "autoOrganizeBusinessChatSetting", b"autoOrganizeBusinessChatSetting", "avatarUpdatedAction", b"avatarUpdatedAction", "bbProPendingCustomerBaseAction", b"bbProPendingCustomerBaseAction", "bizAiSettingsNudgeAction", b"bizAiSettingsNudgeAction", "botWelcomeRequestAction", b"botWelcomeRequestAction", "bubbleLockMessageAction", b"bubbleLockMessageAction", "businessBroadcastCampaignAction", b"businessBroadcastCampaignAction", "businessBroadcastInsightsAction", b"businessBroadcastInsightsAction", "businessBroadcastListAction", b"businessBroadcastListAction", "businessFolderActivationAction", b"businessFolderActivationAction", "businessFolderChatPreferenceAction", b"businessFolderChatPreferenceAction", "callLogAction", b"callLogAction", "channelsFolderChatPreferenceAction", b"channelsFolderChatPreferenceAction", "chatAssignment", b"chatAssignment", "chatAssignmentOpenedStatus", b"chatAssignmentOpenedStatus", "chatLockSettings", b"chatLockSettings", "clearChatAction", b"clearChatAction", "coexV2VersionAction", b"coexV2VersionAction", "communityNestingStateAction", b"communityNestingStateAction", "contactAction", b"contactAction", "contactManagerMetadataAction", b"contactManagerMetadataAction", "ctwaMessageReceivedAction", b"ctwaMessageReceivedAction", "ctwaPerCustomerDataSharingAction", b"ctwaPerCustomerDataSharingAction", "customPaymentMethodsAction", b"customPaymentMethodsAction", "customerDataAction", b"customerDataAction", "deleteChatAction", b"deleteChatAction", "deleteIndividualCallLog", b"deleteIndividualCallLog", "deleteMessageForMeAction", b"deleteMessageForMeAction", "detectedOutcomesStatusAction", b"detectedOutcomesStatusAction", "deviceCapabilities", b"deviceCapabilities", "deviceCapabilitiesV2", b"deviceCapabilitiesV2", "externalWebBetaAction", b"externalWebBetaAction", "favoritesAction", b"favoritesAction", "groupHistoryToggleAction", b"groupHistoryToggleAction", "hatchCvmSecretAction", b"hatchCvmSecretAction", "interactiveMessageAction", b"interactiveMessageAction", "keyExpiration", b"keyExpiration", "labelAssociationAction", b"labelAssociationAction", "labelEditAction", b"labelEditAction", "labelReorderingAction", b"labelReorderingAction", "labelScheduleAction", b"labelScheduleAction", "labelSublistAction", b"labelSublistAction", "lidContactAction", b"lidContactAction", "localeSetting", b"localeSetting", "lockChatAction", b"lockChatAction", "maibaAiFeaturesControlAction", b"maibaAiFeaturesControlAction", "markChatAsReadAction", b"markChatAsReadAction", "marketingMessageAction", b"marketingMessageAction", "marketingMessageBroadcastAction", b"marketingMessageBroadcastAction", "merchantPaymentPartnerAction", b"merchantPaymentPartnerAction", "musicUserIDAction", b"musicUserIDAction", "muteAction", b"muteAction", "nctSaltSyncAction", b"nctSaltSyncAction", "newsletterSavedInterestsAction", b"newsletterSavedInterestsAction", "noteEditAction", b"noteEditAction", "notificationActivitySettingAction", b"notificationActivitySettingAction", "nuxAction", b"nuxAction", "outContactAction", b"outContactAction", "paymentInfoAction", b"paymentInfoAction", "paymentTosAction", b"paymentTosAction", "pinAction", b"pinAction", "pnForLidChatAction", b"pnForLidChatAction", "primaryFeature", b"primaryFeature", "primaryVersionAction", b"primaryVersionAction", "privacySettingChannelsPersonalisedRecommendationAction", b"privacySettingChannelsPersonalisedRecommendationAction", "privacySettingDisableLinkPreviewsAction", b"privacySettingDisableLinkPreviewsAction", "privacySettingRelayAllCalls", b"privacySettingRelayAllCalls", "privateProcessingSettingAction", b"privateProcessingSettingAction", "pushNameSetting", b"pushNameSetting", "quickReplyAction", b"quickReplyAction", "recentEmojiWeightsAction", b"recentEmojiWeightsAction", "removeRecentStickerAction", b"removeRecentStickerAction", "settingsSyncAction", b"settingsSyncAction", "sharedDeviceAllowlistAction", b"sharedDeviceAllowlistAction", "sharedDeviceSecretAction", b"sharedDeviceSecretAction", "starAction", b"starAction", "statusPostOptInNotificationPreferencesAction", b"statusPostOptInNotificationPreferencesAction", "statusPrivacy", b"statusPrivacy", "stickerAction", b"stickerAction", "subscriptionAction", b"subscriptionAction", "subscriptionsSyncV2Action", b"subscriptionsSyncV2Action", "teeClusterAssignmentAction", b"teeClusterAssignmentAction", "threadPinAction", b"threadPinAction", "timeFormatAction", b"timeFormatAction", "timestamp", b"timestamp", "ugcBot", b"ugcBot", "unarchiveChatsSetting", b"unarchiveChatsSetting", "userStatusMuteAction", b"userStatusMuteAction", "usernameChatStartMode", b"usernameChatStartMode", "waffleAccountLinkStateAction", b"waffleAccountLinkStateAction", "wamoUserIdentifierAction", b"wamoUserIdentifierAction", "wasaRootSecretAction", b"wasaRootSecretAction"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["agentAction", b"agentAction", "aiThreadRenameAction", b"aiThreadRenameAction", "androidUnsupportedActions", b"androidUnsupportedActions", "archiveChatAction", b"archiveChatAction", "autoOrganizeBusinessChatSetting", b"autoOrganizeBusinessChatSetting", "avatarUpdatedAction", b"avatarUpdatedAction", "bbProPendingCustomerBaseAction", b"bbProPendingCustomerBaseAction", "bizAiSettingsNudgeAction", b"bizAiSettingsNudgeAction", "botWelcomeRequestAction", b"botWelcomeRequestAction", "bubbleLockMessageAction", b"bubbleLockMessageAction", "businessBroadcastCampaignAction", b"businessBroadcastCampaignAction", "businessBroadcastInsightsAction", b"businessBroadcastInsightsAction", "businessBroadcastListAction", b"businessBroadcastListAction", "businessFolderActivationAction", b"businessFolderActivationAction", "callLogAction", b"callLogAction", "chatAssignment", b"chatAssignment", "chatAssignmentOpenedStatus", b"chatAssignmentOpenedStatus", "chatLockSettings", b"chatLockSettings", "clearChatAction", b"clearChatAction", "coexV2VersionAction", b"coexV2VersionAction", "communityNestingStateAction", b"communityNestingStateAction", "contactAction", b"contactAction", "contactManagerMetadataAction", b"contactManagerMetadataAction", "ctwaMessageReceivedAction", b"ctwaMessageReceivedAction", "ctwaPerCustomerDataSharingAction", b"ctwaPerCustomerDataSharingAction", "customPaymentMethodsAction", b"customPaymentMethodsAction", "customerDataAction", b"customerDataAction", "deleteChatAction", b"deleteChatAction", "deleteIndividualCallLog", b"deleteIndividualCallLog", "deleteMessageForMeAction", b"deleteMessageForMeAction", "detectedOutcomesStatusAction", b"detectedOutcomesStatusAction", "deviceCapabilities", b"deviceCapabilities", "deviceCapabilitiesV2", b"deviceCapabilitiesV2", "externalWebBetaAction", b"externalWebBetaAction", "favoritesAction", b"favoritesAction", "groupHistoryToggleAction", b"groupHistoryToggleAction", "hatchCvmSecretAction", b"hatchCvmSecretAction", "interactiveMessageAction", b"interactiveMessageAction", "keyExpiration", b"keyExpiration", "labelAssociationAction", b"labelAssociationAction", "labelEditAction", b"labelEditAction", "labelReorderingAction", b"labelReorderingAction", "labelSublistAction", b"labelSublistAction", "lidContactAction", b"lidContactAction", "localeSetting", b"localeSetting", "lockChatAction", b"lockChatAction", "maibaAiFeaturesControlAction", b"maibaAiFeaturesControlAction", "markChatAsReadAction", b"markChatAsReadAction", "marketingMessageAction", b"marketingMessageAction", "marketingMessageBroadcastAction", b"marketingMessageBroadcastAction", "merchantPaymentPartnerAction", b"merchantPaymentPartnerAction", "musicUserIDAction", b"musicUserIDAction", "muteAction", b"muteAction", "nctSaltSyncAction", b"nctSaltSyncAction", "newsletterSavedInterestsAction", b"newsletterSavedInterestsAction", "noteEditAction", b"noteEditAction", "notificationActivitySettingAction", b"notificationActivitySettingAction", "nuxAction", b"nuxAction", "outContactAction", b"outContactAction", "paymentInfoAction", b"paymentInfoAction", "paymentTosAction", b"paymentTosAction", "pinAction", b"pinAction", "pnForLidChatAction", b"pnForLidChatAction", "primaryFeature", b"primaryFeature", "primaryVersionAction", b"primaryVersionAction", "privacySettingChannelsPersonalisedRecommendationAction", b"privacySettingChannelsPersonalisedRecommendationAction", "privacySettingDisableLinkPreviewsAction", b"privacySettingDisableLinkPreviewsAction", "privacySettingRelayAllCalls", b"privacySettingRelayAllCalls", "privateProcessingSettingAction", b"privateProcessingSettingAction", "pushNameSetting", b"pushNameSetting", "quickReplyAction", b"quickReplyAction", "recentEmojiWeightsAction", b"recentEmojiWeightsAction", "removeRecentStickerAction", b"removeRecentStickerAction", "settingsSyncAction", b"settingsSyncAction", "sharedDeviceAllowlistAction", b"sharedDeviceAllowlistAction", "sharedDeviceSecretAction", b"sharedDeviceSecretAction", "starAction", b"starAction", "statusPostOptInNotificationPreferencesAction", b"statusPostOptInNotificationPreferencesAction", "statusPrivacy", b"statusPrivacy", "stickerAction", b"stickerAction", "subscriptionAction", b"subscriptionAction", "subscriptionsSyncV2Action", b"subscriptionsSyncV2Action", "threadPinAction", b"threadPinAction", "timeFormatAction", b"timeFormatAction", "timestamp", b"timestamp", "ugcBot", b"ugcBot", "unarchiveChatsSetting", b"unarchiveChatsSetting", "userStatusMuteAction", b"userStatusMuteAction", "usernameChatStartMode", b"usernameChatStartMode", "waffleAccountLinkStateAction", b"waffleAccountLinkStateAction", "wamoUserIdentifierAction", b"wamoUserIdentifierAction", "wasaRootSecretAction", b"wasaRootSecretAction"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["agentAction", b"agentAction", "aiThreadRenameAction", b"aiThreadRenameAction", "androidUnsupportedActions", b"androidUnsupportedActions", "archiveChatAction", b"archiveChatAction", "autoOrganizeBusinessChatSetting", b"autoOrganizeBusinessChatSetting", "avatarUpdatedAction", b"avatarUpdatedAction", "bbProPendingCustomerBaseAction", b"bbProPendingCustomerBaseAction", "bizAiSettingsNudgeAction", b"bizAiSettingsNudgeAction", "botWelcomeRequestAction", b"botWelcomeRequestAction", "bubbleLockMessageAction", b"bubbleLockMessageAction", "businessBroadcastCampaignAction", b"businessBroadcastCampaignAction", "businessBroadcastInsightsAction", b"businessBroadcastInsightsAction", "businessBroadcastListAction", b"businessBroadcastListAction", "businessFolderActivationAction", b"businessFolderActivationAction", "businessFolderChatPreferenceAction", b"businessFolderChatPreferenceAction", "callLogAction", b"callLogAction", "channelsFolderChatPreferenceAction", b"channelsFolderChatPreferenceAction", "chatAssignment", b"chatAssignment", "chatAssignmentOpenedStatus", b"chatAssignmentOpenedStatus", "chatLockSettings", b"chatLockSettings", "clearChatAction", b"clearChatAction", "coexV2VersionAction", b"coexV2VersionAction", "communityNestingStateAction", b"communityNestingStateAction", "contactAction", b"contactAction", "contactManagerMetadataAction", b"contactManagerMetadataAction", "ctwaMessageReceivedAction", b"ctwaMessageReceivedAction", "ctwaPerCustomerDataSharingAction", b"ctwaPerCustomerDataSharingAction", "customPaymentMethodsAction", b"customPaymentMethodsAction", "customerDataAction", b"customerDataAction", "deleteChatAction", b"deleteChatAction", "deleteIndividualCallLog", b"deleteIndividualCallLog", "deleteMessageForMeAction", b"deleteMessageForMeAction", "detectedOutcomesStatusAction", b"detectedOutcomesStatusAction", "deviceCapabilities", b"deviceCapabilities", "deviceCapabilitiesV2", b"deviceCapabilitiesV2", "externalWebBetaAction", b"externalWebBetaAction", "favoritesAction", b"favoritesAction", "groupHistoryToggleAction", b"groupHistoryToggleAction", "hatchCvmSecretAction", b"hatchCvmSecretAction", "interactiveMessageAction", b"interactiveMessageAction", "keyExpiration", b"keyExpiration", "labelAssociationAction", b"labelAssociationAction", "labelEditAction", b"labelEditAction", "labelReorderingAction", b"labelReorderingAction", "labelScheduleAction", b"labelScheduleAction", "labelSublistAction", b"labelSublistAction", "lidContactAction", b"lidContactAction", "localeSetting", b"localeSetting", "lockChatAction", b"lockChatAction", "maibaAiFeaturesControlAction", b"maibaAiFeaturesControlAction", "markChatAsReadAction", b"markChatAsReadAction", "marketingMessageAction", b"marketingMessageAction", "marketingMessageBroadcastAction", b"marketingMessageBroadcastAction", "merchantPaymentPartnerAction", b"merchantPaymentPartnerAction", "musicUserIDAction", b"musicUserIDAction", "muteAction", b"muteAction", "nctSaltSyncAction", b"nctSaltSyncAction", "newsletterSavedInterestsAction", b"newsletterSavedInterestsAction", "noteEditAction", b"noteEditAction", "notificationActivitySettingAction", b"notificationActivitySettingAction", "nuxAction", b"nuxAction", "outContactAction", b"outContactAction", "paymentInfoAction", b"paymentInfoAction", "paymentTosAction", b"paymentTosAction", "pinAction", b"pinAction", "pnForLidChatAction", b"pnForLidChatAction", "primaryFeature", b"primaryFeature", "primaryVersionAction", b"primaryVersionAction", "privacySettingChannelsPersonalisedRecommendationAction", b"privacySettingChannelsPersonalisedRecommendationAction", "privacySettingDisableLinkPreviewsAction", b"privacySettingDisableLinkPreviewsAction", "privacySettingRelayAllCalls", b"privacySettingRelayAllCalls", "privateProcessingSettingAction", b"privateProcessingSettingAction", "pushNameSetting", b"pushNameSetting", "quickReplyAction", b"quickReplyAction", "recentEmojiWeightsAction", b"recentEmojiWeightsAction", "removeRecentStickerAction", b"removeRecentStickerAction", "settingsSyncAction", b"settingsSyncAction", "sharedDeviceAllowlistAction", b"sharedDeviceAllowlistAction", "sharedDeviceSecretAction", b"sharedDeviceSecretAction", "starAction", b"starAction", "statusPostOptInNotificationPreferencesAction", b"statusPostOptInNotificationPreferencesAction", "statusPrivacy", b"statusPrivacy", "stickerAction", b"stickerAction", "subscriptionAction", b"subscriptionAction", "subscriptionsSyncV2Action", b"subscriptionsSyncV2Action", "teeClusterAssignmentAction", b"teeClusterAssignmentAction", "threadPinAction", b"threadPinAction", "timeFormatAction", b"timeFormatAction", "timestamp", b"timestamp", "ugcBot", b"ugcBot", "unarchiveChatsSetting", b"unarchiveChatsSetting", "userStatusMuteAction", b"userStatusMuteAction", "usernameChatStartMode", b"usernameChatStartMode", "waffleAccountLinkStateAction", b"waffleAccountLinkStateAction", "wamoUserIdentifierAction", b"wamoUserIdentifierAction", "wasaRootSecretAction", b"wasaRootSecretAction"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -2035,6 +2175,31 @@ class BBProPendingCustomerBaseAction(_message.Message):
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
 Global___BBProPendingCustomerBaseAction: _TypeAlias = BBProPendingCustomerBaseAction  # noqa: Y015
+
+@_typing.final
+class TeeClusterAssignmentAction(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    CLUSTERID_FIELD_NUMBER: _builtins.int
+    MEMBERSHIPPUBLICKEY_FIELD_NUMBER: _builtins.int
+    TIER_FIELD_NUMBER: _builtins.int
+    clusterID: _builtins.bytes
+    membershipPublicKey: _builtins.bytes
+    tier: _builtins.str
+    def __init__(
+        self,
+        *,
+        clusterID: _builtins.bytes | None = ...,
+        membershipPublicKey: _builtins.bytes | None = ...,
+        tier: _builtins.str | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["clusterID", b"clusterID", "membershipPublicKey", b"membershipPublicKey", "tier", b"tier"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["clusterID", b"clusterID", "membershipPublicKey", b"membershipPublicKey", "tier", b"tier"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___TeeClusterAssignmentAction: _TypeAlias = TeeClusterAssignmentAction  # noqa: Y015
 
 @_typing.final
 class BusinessFolderActivationAction(_message.Message):
@@ -2572,10 +2737,12 @@ class LidContactAction(_message.Message):
     FIRSTNAME_FIELD_NUMBER: _builtins.int
     USERNAME_FIELD_NUMBER: _builtins.int
     BIRTHDAY_FIELD_NUMBER: _builtins.int
+    NONE2EETYPE_FIELD_NUMBER: _builtins.int
     fullName: _builtins.str
     firstName: _builtins.str
     username: _builtins.str
     birthday: _builtins.str
+    nonE2EeType: _builtins.int
     def __init__(
         self,
         *,
@@ -2583,10 +2750,11 @@ class LidContactAction(_message.Message):
         firstName: _builtins.str | None = ...,
         username: _builtins.str | None = ...,
         birthday: _builtins.str | None = ...,
+        nonE2EeType: _builtins.int | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["birthday", b"birthday", "firstName", b"firstName", "fullName", b"fullName", "username", b"username"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["birthday", b"birthday", "firstName", b"firstName", "fullName", b"fullName", "nonE2EeType", b"nonE2EeType", "username", b"username"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["birthday", b"birthday", "firstName", b"firstName", "fullName", b"fullName", "username", b"username"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["birthday", b"birthday", "firstName", b"firstName", "fullName", b"fullName", "nonE2EeType", b"nonE2EeType", "username", b"username"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -2901,7 +3069,7 @@ class MusicUserIdAction(_message.Message):
     MUSICUSERID_FIELD_NUMBER: _builtins.int
     musicUserID: _builtins.str
     """TODO switch to proto3 and enable this
-    optional map<string, string> music_user_id_map = 2;
+    optional map<string, string> musicUserIDMap = 2;
     """
     def __init__(
         self,
@@ -3105,6 +3273,7 @@ class StickerAction(_message.Message):
     ISLOTTIE_FIELD_NUMBER: _builtins.int
     IMAGEHASH_FIELD_NUMBER: _builtins.int
     ISAVATARSTICKER_FIELD_NUMBER: _builtins.int
+    AUDIO_FIELD_NUMBER: _builtins.int
     URL: _builtins.str
     fileEncSHA256: _builtins.bytes
     mediaKey: _builtins.bytes
@@ -3118,6 +3287,8 @@ class StickerAction(_message.Message):
     isLottie: _builtins.bool
     imageHash: _builtins.str
     isAvatarSticker: _builtins.bool
+    @_builtins.property
+    def audio(self) -> Global___StickerAudio: ...
     def __init__(
         self,
         *,
@@ -3134,10 +3305,11 @@ class StickerAction(_message.Message):
         isLottie: _builtins.bool | None = ...,
         imageHash: _builtins.str | None = ...,
         isAvatarSticker: _builtins.bool | None = ...,
+        audio: Global___StickerAudio | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["URL", b"URL", "deviceIDHint", b"deviceIDHint", "directPath", b"directPath", "fileEncSHA256", b"fileEncSHA256", "fileLength", b"fileLength", "height", b"height", "imageHash", b"imageHash", "isAvatarSticker", b"isAvatarSticker", "isFavorite", b"isFavorite", "isLottie", b"isLottie", "mediaKey", b"mediaKey", "mimetype", b"mimetype", "width", b"width"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["URL", b"URL", "audio", b"audio", "deviceIDHint", b"deviceIDHint", "directPath", b"directPath", "fileEncSHA256", b"fileEncSHA256", "fileLength", b"fileLength", "height", b"height", "imageHash", b"imageHash", "isAvatarSticker", b"isAvatarSticker", "isFavorite", b"isFavorite", "isLottie", b"isLottie", "mediaKey", b"mediaKey", "mimetype", b"mimetype", "width", b"width"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["URL", b"URL", "deviceIDHint", b"deviceIDHint", "directPath", b"directPath", "fileEncSHA256", b"fileEncSHA256", "fileLength", b"fileLength", "height", b"height", "imageHash", b"imageHash", "isAvatarSticker", b"isAvatarSticker", "isFavorite", b"isFavorite", "isLottie", b"isLottie", "mediaKey", b"mediaKey", "mimetype", b"mimetype", "width", b"width"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["URL", b"URL", "audio", b"audio", "deviceIDHint", b"deviceIDHint", "directPath", b"directPath", "fileEncSHA256", b"fileEncSHA256", "fileLength", b"fileLength", "height", b"height", "imageHash", b"imageHash", "isAvatarSticker", b"isAvatarSticker", "isFavorite", b"isFavorite", "isLottie", b"isLottie", "mediaKey", b"mediaKey", "mimetype", b"mimetype", "width", b"width"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -3400,15 +3572,18 @@ class UnarchiveChatsSetting(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
     UNARCHIVECHATS_FIELD_NUMBER: _builtins.int
+    UNARCHIVECHANNELS_FIELD_NUMBER: _builtins.int
     unarchiveChats: _builtins.bool
+    unarchiveChannels: _builtins.bool
     def __init__(
         self,
         *,
         unarchiveChats: _builtins.bool | None = ...,
+        unarchiveChannels: _builtins.bool | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["unarchiveChats", b"unarchiveChats"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["unarchiveChannels", b"unarchiveChannels", "unarchiveChats", b"unarchiveChats"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["unarchiveChats", b"unarchiveChats"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["unarchiveChannels", b"unarchiveChannels", "unarchiveChats", b"unarchiveChats"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -3705,6 +3880,64 @@ class MuteAction(_message.Message):
 Global___MuteAction: _TypeAlias = MuteAction  # noqa: Y015
 
 @_typing.final
+class LabelScheduleAction(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    @_typing.final
+    class ScheduleWindow(_message.Message):
+        DESCRIPTOR: _descriptor.Descriptor
+
+        DAYS_FIELD_NUMBER: _builtins.int
+        STARTMINUTES_FIELD_NUMBER: _builtins.int
+        ENDMINUTES_FIELD_NUMBER: _builtins.int
+        days: _builtins.int
+        startMinutes: _builtins.int
+        endMinutes: _builtins.int
+        def __init__(
+            self,
+            *,
+            days: _builtins.int | None = ...,
+            startMinutes: _builtins.int | None = ...,
+            endMinutes: _builtins.int | None = ...,
+        ) -> None: ...
+        _HasFieldArgType: _TypeAlias = _typing.Literal["days", b"days", "endMinutes", b"endMinutes", "startMinutes", b"startMinutes"]  # noqa: Y015
+        def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["days", b"days", "endMinutes", b"endMinutes", "startMinutes", b"startMinutes"]  # noqa: Y015
+        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+    NOTIFICATIONSCHEDULEENABLED_FIELD_NUMBER: _builtins.int
+    WINDOWS_FIELD_NUMBER: _builtins.int
+    MUTEOUTSIDE_FIELD_NUMBER: _builtins.int
+    HIDEOUTSIDE_FIELD_NUMBER: _builtins.int
+    UNMUTEDUNTILMS_FIELD_NUMBER: _builtins.int
+    UNHIDDENUNTILMS_FIELD_NUMBER: _builtins.int
+    notificationScheduleEnabled: _builtins.bool
+    muteOutside: _builtins.bool
+    hideOutside: _builtins.bool
+    unmutedUntilMS: _builtins.int
+    unhiddenUntilMS: _builtins.int
+    @_builtins.property
+    def windows(self) -> _containers.RepeatedCompositeFieldContainer[Global___LabelScheduleAction.ScheduleWindow]: ...
+    def __init__(
+        self,
+        *,
+        notificationScheduleEnabled: _builtins.bool | None = ...,
+        windows: _abc.Iterable[Global___LabelScheduleAction.ScheduleWindow] | None = ...,
+        muteOutside: _builtins.bool | None = ...,
+        hideOutside: _builtins.bool | None = ...,
+        unmutedUntilMS: _builtins.int | None = ...,
+        unhiddenUntilMS: _builtins.int | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["hideOutside", b"hideOutside", "muteOutside", b"muteOutside", "notificationScheduleEnabled", b"notificationScheduleEnabled", "unhiddenUntilMS", b"unhiddenUntilMS", "unmutedUntilMS", b"unmutedUntilMS"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["hideOutside", b"hideOutside", "muteOutside", b"muteOutside", "notificationScheduleEnabled", b"notificationScheduleEnabled", "unhiddenUntilMS", b"unhiddenUntilMS", "unmutedUntilMS", b"unmutedUntilMS", "windows", b"windows"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___LabelScheduleAction: _TypeAlias = LabelScheduleAction  # noqa: Y015
+
+@_typing.final
 class SharedDeviceSecretAction(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
@@ -3756,6 +3989,7 @@ class ContactAction(_message.Message):
     PNJID_FIELD_NUMBER: _builtins.int
     USERNAME_FIELD_NUMBER: _builtins.int
     BIRTHDAY_FIELD_NUMBER: _builtins.int
+    NONE2EETYPE_FIELD_NUMBER: _builtins.int
     fullName: _builtins.str
     firstName: _builtins.str
     lidJID: _builtins.str
@@ -3763,6 +3997,7 @@ class ContactAction(_message.Message):
     pnJID: _builtins.str
     username: _builtins.str
     birthday: _builtins.str
+    nonE2EeType: _builtins.int
     def __init__(
         self,
         *,
@@ -3773,10 +4008,11 @@ class ContactAction(_message.Message):
         pnJID: _builtins.str | None = ...,
         username: _builtins.str | None = ...,
         birthday: _builtins.str | None = ...,
+        nonE2EeType: _builtins.int | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["birthday", b"birthday", "firstName", b"firstName", "fullName", b"fullName", "lidJID", b"lidJID", "pnJID", b"pnJID", "saveOnPrimaryAddressbook", b"saveOnPrimaryAddressbook", "username", b"username"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["birthday", b"birthday", "firstName", b"firstName", "fullName", b"fullName", "lidJID", b"lidJID", "nonE2EeType", b"nonE2EeType", "pnJID", b"pnJID", "saveOnPrimaryAddressbook", b"saveOnPrimaryAddressbook", "username", b"username"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["birthday", b"birthday", "firstName", b"firstName", "fullName", b"fullName", "lidJID", b"lidJID", "pnJID", b"pnJID", "saveOnPrimaryAddressbook", b"saveOnPrimaryAddressbook", "username", b"username"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["birthday", b"birthday", "firstName", b"firstName", "fullName", b"fullName", "lidJID", b"lidJID", "nonE2EeType", b"nonE2EeType", "pnJID", b"pnJID", "saveOnPrimaryAddressbook", b"saveOnPrimaryAddressbook", "username", b"username"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 

@@ -1424,8 +1424,14 @@ class PrepareAddPeerDeviceSuccess(_message.Message):
     ENROLMENT_FIELD_NUMBER: _builtins.int
     SERVERDATAID_FIELD_NUMBER: _builtins.int
     COMPANIONDEVICEBINDING_FIELD_NUMBER: _builtins.int
+    HISTORYSTARTTIME_FIELD_NUMBER: _builtins.int
+    IDENTITYBINDINGBLOB_FIELD_NUMBER: _builtins.int
+    BINDINGSIGBYLABYRINTHDEVICE_FIELD_NUMBER: _builtins.int
     serverDataID: _builtins.int
     companionDeviceBinding: _builtins.bytes
+    historyStartTime: _builtins.int
+    identityBindingBlob: _builtins.bytes
+    bindingSigByLabyrinthDevice: _builtins.bytes
     @_builtins.property
     def enrolment(self) -> Global___PrepareAddDeviceSuccess: ...
     def __init__(
@@ -1434,10 +1440,13 @@ class PrepareAddPeerDeviceSuccess(_message.Message):
         enrolment: Global___PrepareAddDeviceSuccess | None = ...,
         serverDataID: _builtins.int | None = ...,
         companionDeviceBinding: _builtins.bytes | None = ...,
+        historyStartTime: _builtins.int | None = ...,
+        identityBindingBlob: _builtins.bytes | None = ...,
+        bindingSigByLabyrinthDevice: _builtins.bytes | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["companionDeviceBinding", b"companionDeviceBinding", "enrolment", b"enrolment", "serverDataID", b"serverDataID"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["bindingSigByLabyrinthDevice", b"bindingSigByLabyrinthDevice", "companionDeviceBinding", b"companionDeviceBinding", "enrolment", b"enrolment", "historyStartTime", b"historyStartTime", "identityBindingBlob", b"identityBindingBlob", "serverDataID", b"serverDataID"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["companionDeviceBinding", b"companionDeviceBinding", "enrolment", b"enrolment", "serverDataID", b"serverDataID"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["bindingSigByLabyrinthDevice", b"bindingSigByLabyrinthDevice", "companionDeviceBinding", b"companionDeviceBinding", "enrolment", b"enrolment", "historyStartTime", b"historyStartTime", "identityBindingBlob", b"identityBindingBlob", "serverDataID", b"serverDataID"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 

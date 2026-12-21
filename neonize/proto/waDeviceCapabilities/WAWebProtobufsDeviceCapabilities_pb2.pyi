@@ -117,6 +117,57 @@ class DeviceCapabilities(_message.Message):
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
     @_typing.final
+    class DraftSync(_message.Message):
+        DESCRIPTOR: _descriptor.Descriptor
+
+        VERSION_FIELD_NUMBER: _builtins.int
+        version: _builtins.int
+        def __init__(
+            self,
+            *,
+            version: _builtins.int | None = ...,
+        ) -> None: ...
+        _HasFieldArgType: _TypeAlias = _typing.Literal["version", b"version"]  # noqa: Y015
+        def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["version", b"version"]  # noqa: Y015
+        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+    @_typing.final
+    class AiMuseJarvisGzip(_message.Message):
+        DESCRIPTOR: _descriptor.Descriptor
+
+        SUPPORTVERSION_FIELD_NUMBER: _builtins.int
+        supportVersion: _builtins.int
+        def __init__(
+            self,
+            *,
+            supportVersion: _builtins.int | None = ...,
+        ) -> None: ...
+        _HasFieldArgType: _TypeAlias = _typing.Literal["supportVersion", b"supportVersion"]  # noqa: Y015
+        def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["supportVersion", b"supportVersion"]  # noqa: Y015
+        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+    @_typing.final
+    class RecentConversationsOnDemand(_message.Message):
+        DESCRIPTOR: _descriptor.Descriptor
+
+        SUPPORTED_FIELD_NUMBER: _builtins.int
+        supported: _builtins.bool
+        def __init__(
+            self,
+            *,
+            supported: _builtins.bool | None = ...,
+        ) -> None: ...
+        _HasFieldArgType: _TypeAlias = _typing.Literal["supported", b"supported"]  # noqa: Y015
+        def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["supported", b"supported"]  # noqa: Y015
+        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+    @_typing.final
     class PhoneNumberSharing(_message.Message):
         DESCRIPTOR: _descriptor.Descriptor
 
@@ -175,19 +226,22 @@ class DeviceCapabilities(_message.Message):
         EFFECTIVEMIGRATED_FIELD_NUMBER: _builtins.int
         COUNTDOWNENDSAT_FIELD_NUMBER: _builtins.int
         ROLLEDBACK_FIELD_NUMBER: _builtins.int
+        CHANNELSFOLDER_FIELD_NUMBER: _builtins.int
         effectiveMigrated: _builtins.bool
         countdownEndsAt: _builtins.int
         rolledBack: _builtins.bool
+        channelsFolder: _builtins.bool
         def __init__(
             self,
             *,
             effectiveMigrated: _builtins.bool | None = ...,
             countdownEndsAt: _builtins.int | None = ...,
             rolledBack: _builtins.bool | None = ...,
+            channelsFolder: _builtins.bool | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["countdownEndsAt", b"countdownEndsAt", "effectiveMigrated", b"effectiveMigrated", "rolledBack", b"rolledBack"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["channelsFolder", b"channelsFolder", "countdownEndsAt", b"countdownEndsAt", "effectiveMigrated", b"effectiveMigrated", "rolledBack", b"rolledBack"]  # noqa: Y015
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["countdownEndsAt", b"countdownEndsAt", "effectiveMigrated", b"effectiveMigrated", "rolledBack", b"rolledBack"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["channelsFolder", b"channelsFolder", "countdownEndsAt", b"countdownEndsAt", "effectiveMigrated", b"effectiveMigrated", "rolledBack", b"rolledBack"]  # noqa: Y015
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -325,6 +379,9 @@ class DeviceCapabilities(_message.Message):
     HOSTWRITEMUTATIONSUPPORT_FIELD_NUMBER: _builtins.int
     BIZAIWEBONBOARDING_FIELD_NUMBER: _builtins.int
     PHONENUMBERSHARING_FIELD_NUMBER: _builtins.int
+    RECENTCONVERSATIONSONDEMAND_FIELD_NUMBER: _builtins.int
+    AIMUSEJARVISGZIP_FIELD_NUMBER: _builtins.int
+    DRAFTSYNC_FIELD_NUMBER: _builtins.int
     chatLockSupportLevel: Global___DeviceCapabilities.ChatLockSupportLevel.ValueType
     memberNameTagPrimarySupport: Global___DeviceCapabilities.MemberNameTagPrimarySupport.ValueType
     @_builtins.property
@@ -351,6 +408,12 @@ class DeviceCapabilities(_message.Message):
     def bizAiWebOnboarding(self) -> Global___DeviceCapabilities.BizAiWebOnboarding: ...
     @_builtins.property
     def phoneNumberSharing(self) -> Global___DeviceCapabilities.PhoneNumberSharing: ...
+    @_builtins.property
+    def recentConversationsOnDemand(self) -> Global___DeviceCapabilities.RecentConversationsOnDemand: ...
+    @_builtins.property
+    def aiMuseJarvisGzip(self) -> Global___DeviceCapabilities.AiMuseJarvisGzip: ...
+    @_builtins.property
+    def draftSync(self) -> Global___DeviceCapabilities.DraftSync: ...
     def __init__(
         self,
         *,
@@ -368,10 +431,13 @@ class DeviceCapabilities(_message.Message):
         hostWriteMutationSupport: Global___DeviceCapabilities.HostWriteMutationSupport | None = ...,
         bizAiWebOnboarding: Global___DeviceCapabilities.BizAiWebOnboarding | None = ...,
         phoneNumberSharing: Global___DeviceCapabilities.PhoneNumberSharing | None = ...,
+        recentConversationsOnDemand: Global___DeviceCapabilities.RecentConversationsOnDemand | None = ...,
+        aiMuseJarvisGzip: Global___DeviceCapabilities.AiMuseJarvisGzip | None = ...,
+        draftSync: Global___DeviceCapabilities.DraftSync | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["aiFbidMigration", b"aiFbidMigration", "aiThread", b"aiThread", "bizAiSettingsSync", b"bizAiSettingsSync", "bizAiWebOnboarding", b"bizAiWebOnboarding", "businessBroadcast", b"businessBroadcast", "chatLockSupportLevel", b"chatLockSupportLevel", "contactRefresh", b"contactRefresh", "hostWriteMutationSupport", b"hostWriteMutationSupport", "lidMigration", b"lidMigration", "memberNameTagPrimarySupport", b"memberNameTagPrimarySupport", "newsletterChatsMigration", b"newsletterChatsMigration", "phoneNumberSharing", b"phoneNumberSharing", "reverseHistorySync", b"reverseHistorySync", "userHasAvatar", b"userHasAvatar"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["aiFbidMigration", b"aiFbidMigration", "aiMuseJarvisGzip", b"aiMuseJarvisGzip", "aiThread", b"aiThread", "bizAiSettingsSync", b"bizAiSettingsSync", "bizAiWebOnboarding", b"bizAiWebOnboarding", "businessBroadcast", b"businessBroadcast", "chatLockSupportLevel", b"chatLockSupportLevel", "contactRefresh", b"contactRefresh", "draftSync", b"draftSync", "hostWriteMutationSupport", b"hostWriteMutationSupport", "lidMigration", b"lidMigration", "memberNameTagPrimarySupport", b"memberNameTagPrimarySupport", "newsletterChatsMigration", b"newsletterChatsMigration", "phoneNumberSharing", b"phoneNumberSharing", "recentConversationsOnDemand", b"recentConversationsOnDemand", "reverseHistorySync", b"reverseHistorySync", "userHasAvatar", b"userHasAvatar"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["aiFbidMigration", b"aiFbidMigration", "aiThread", b"aiThread", "bizAiSettingsSync", b"bizAiSettingsSync", "bizAiWebOnboarding", b"bizAiWebOnboarding", "businessBroadcast", b"businessBroadcast", "chatLockSupportLevel", b"chatLockSupportLevel", "contactRefresh", b"contactRefresh", "hostWriteMutationSupport", b"hostWriteMutationSupport", "lidMigration", b"lidMigration", "memberNameTagPrimarySupport", b"memberNameTagPrimarySupport", "newsletterChatsMigration", b"newsletterChatsMigration", "phoneNumberSharing", b"phoneNumberSharing", "reverseHistorySync", b"reverseHistorySync", "userHasAvatar", b"userHasAvatar"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["aiFbidMigration", b"aiFbidMigration", "aiMuseJarvisGzip", b"aiMuseJarvisGzip", "aiThread", b"aiThread", "bizAiSettingsSync", b"bizAiSettingsSync", "bizAiWebOnboarding", b"bizAiWebOnboarding", "businessBroadcast", b"businessBroadcast", "chatLockSupportLevel", b"chatLockSupportLevel", "contactRefresh", b"contactRefresh", "draftSync", b"draftSync", "hostWriteMutationSupport", b"hostWriteMutationSupport", "lidMigration", b"lidMigration", "memberNameTagPrimarySupport", b"memberNameTagPrimarySupport", "newsletterChatsMigration", b"newsletterChatsMigration", "phoneNumberSharing", b"phoneNumberSharing", "recentConversationsOnDemand", b"recentConversationsOnDemand", "reverseHistorySync", b"reverseHistorySync", "userHasAvatar", b"userHasAvatar"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 

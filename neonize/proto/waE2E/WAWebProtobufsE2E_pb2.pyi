@@ -263,6 +263,32 @@ class StickerPackMessage(_message.Message):
     class Sticker(_message.Message):
         DESCRIPTOR: _descriptor.Descriptor
 
+        @_typing.final
+        class Audio(_message.Message):
+            DESCRIPTOR: _descriptor.Descriptor
+
+            FILENAME_FIELD_NUMBER: _builtins.int
+            FILESHA256_FIELD_NUMBER: _builtins.int
+            MIMETYPE_FIELD_NUMBER: _builtins.int
+            WAVEFORM_FIELD_NUMBER: _builtins.int
+            fileName: _builtins.str
+            fileSHA256: _builtins.bytes
+            mimetype: _builtins.str
+            waveform: _builtins.bytes
+            def __init__(
+                self,
+                *,
+                fileName: _builtins.str | None = ...,
+                fileSHA256: _builtins.bytes | None = ...,
+                mimetype: _builtins.str | None = ...,
+                waveform: _builtins.bytes | None = ...,
+            ) -> None: ...
+            _HasFieldArgType: _TypeAlias = _typing.Literal["fileName", b"fileName", "fileSHA256", b"fileSHA256", "mimetype", b"mimetype", "waveform", b"waveform"]  # noqa: Y015
+            def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+            _ClearFieldArgType: _TypeAlias = _typing.Literal["fileName", b"fileName", "fileSHA256", b"fileSHA256", "mimetype", b"mimetype", "waveform", b"waveform"]  # noqa: Y015
+            def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+            def WhichOneof(self, oneof_group: _Never) -> None: ...
+
         FILENAME_FIELD_NUMBER: _builtins.int
         ISANIMATED_FIELD_NUMBER: _builtins.int
         EMOJIS_FIELD_NUMBER: _builtins.int
@@ -270,6 +296,7 @@ class StickerPackMessage(_message.Message):
         ISLOTTIE_FIELD_NUMBER: _builtins.int
         MIMETYPE_FIELD_NUMBER: _builtins.int
         PREMIUM_FIELD_NUMBER: _builtins.int
+        AUDIO_FIELD_NUMBER: _builtins.int
         fileName: _builtins.str
         isAnimated: _builtins.bool
         accessibilityLabel: _builtins.str
@@ -278,6 +305,8 @@ class StickerPackMessage(_message.Message):
         premium: _builtins.int
         @_builtins.property
         def emojis(self) -> _containers.RepeatedScalarFieldContainer[_builtins.str]: ...
+        @_builtins.property
+        def audio(self) -> Global___StickerPackMessage.Sticker.Audio: ...
         def __init__(
             self,
             *,
@@ -288,10 +317,11 @@ class StickerPackMessage(_message.Message):
             isLottie: _builtins.bool | None = ...,
             mimetype: _builtins.str | None = ...,
             premium: _builtins.int | None = ...,
+            audio: Global___StickerPackMessage.Sticker.Audio | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["accessibilityLabel", b"accessibilityLabel", "fileName", b"fileName", "isAnimated", b"isAnimated", "isLottie", b"isLottie", "mimetype", b"mimetype", "premium", b"premium"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["accessibilityLabel", b"accessibilityLabel", "audio", b"audio", "fileName", b"fileName", "isAnimated", b"isAnimated", "isLottie", b"isLottie", "mimetype", b"mimetype", "premium", b"premium"]  # noqa: Y015
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["accessibilityLabel", b"accessibilityLabel", "emojis", b"emojis", "fileName", b"fileName", "isAnimated", b"isAnimated", "isLottie", b"isLottie", "mimetype", b"mimetype", "premium", b"premium"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["accessibilityLabel", b"accessibilityLabel", "audio", b"audio", "emojis", b"emojis", "fileName", b"fileName", "isAnimated", b"isAnimated", "isLottie", b"isLottie", "mimetype", b"mimetype", "premium", b"premium"]  # noqa: Y015
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -1034,6 +1064,40 @@ class SecretEncryptedMessage(_message.Message):
 Global___SecretEncryptedMessage: _TypeAlias = SecretEncryptedMessage  # noqa: Y015
 
 @_typing.final
+class ChatModeFutureProof(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    class _ChatMode:
+        ValueType = _typing.NewType("ValueType", _builtins.int)
+        V: _TypeAlias = ValueType  # noqa: Y015
+
+    class _ChatModeEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[ChatModeFutureProof._ChatMode.ValueType], _builtins.type):
+        DESCRIPTOR: _descriptor.EnumDescriptor
+        NOTIFIED: ChatModeFutureProof._ChatMode.ValueType  # 0
+        READ_ONLY: ChatModeFutureProof._ChatMode.ValueType  # 1
+        BLOCKED: ChatModeFutureProof._ChatMode.ValueType  # 2
+
+    class ChatMode(_ChatMode, metaclass=_ChatModeEnumTypeWrapper): ...
+    NOTIFIED: ChatModeFutureProof.ChatMode.ValueType  # 0
+    READ_ONLY: ChatModeFutureProof.ChatMode.ValueType  # 1
+    BLOCKED: ChatModeFutureProof.ChatMode.ValueType  # 2
+
+    CHATMODE_FIELD_NUMBER: _builtins.int
+    chatMode: Global___ChatModeFutureProof.ChatMode.ValueType
+    def __init__(
+        self,
+        *,
+        chatMode: Global___ChatModeFutureProof.ChatMode.ValueType | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["chatMode", b"chatMode"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["chatMode", b"chatMode"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___ChatModeFutureProof: _TypeAlias = ChatModeFutureProof  # noqa: Y015
+
+@_typing.final
 class VpcRequestMessage(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
@@ -1059,21 +1123,21 @@ class VpcRequestMessage(_message.Message):
     FOA_ONLY: VpcRequestMessage.ScopeHint.ValueType  # 5
 
     PAYLOADSCHEMAVERSION_FIELD_NUMBER: _builtins.int
-    REQUESTID_FIELD_NUMBER: _builtins.int
     SCOPEHINT_FIELD_NUMBER: _builtins.int
+    TOKEN_FIELD_NUMBER: _builtins.int
     payloadSchemaVersion: _builtins.int
-    requestID: _builtins.str
     scopeHint: Global___VpcRequestMessage.ScopeHint.ValueType
+    token: _builtins.bytes
     def __init__(
         self,
         *,
         payloadSchemaVersion: _builtins.int | None = ...,
-        requestID: _builtins.str | None = ...,
         scopeHint: Global___VpcRequestMessage.ScopeHint.ValueType | None = ...,
+        token: _builtins.bytes | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["payloadSchemaVersion", b"payloadSchemaVersion", "requestID", b"requestID", "scopeHint", b"scopeHint"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["payloadSchemaVersion", b"payloadSchemaVersion", "scopeHint", b"scopeHint", "token", b"token"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["payloadSchemaVersion", b"payloadSchemaVersion", "requestID", b"requestID", "scopeHint", b"scopeHint"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["payloadSchemaVersion", b"payloadSchemaVersion", "scopeHint", b"scopeHint", "token", b"token"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -3411,10 +3475,12 @@ class RequestWelcomeMessageMetadata(_message.Message):
         DESCRIPTOR: _descriptor.EnumDescriptor
         CHAT_OPEN: RequestWelcomeMessageMetadata._WelcomeTrigger.ValueType  # 0
         COMPANION_PAIRING: RequestWelcomeMessageMetadata._WelcomeTrigger.ValueType  # 1
+        NON_META_AI_ACTIVATION: RequestWelcomeMessageMetadata._WelcomeTrigger.ValueType  # 2
 
     class WelcomeTrigger(_WelcomeTrigger, metaclass=_WelcomeTriggerEnumTypeWrapper): ...
     CHAT_OPEN: RequestWelcomeMessageMetadata.WelcomeTrigger.ValueType  # 0
     COMPANION_PAIRING: RequestWelcomeMessageMetadata.WelcomeTrigger.ValueType  # 1
+    NON_META_AI_ACTIVATION: RequestWelcomeMessageMetadata.WelcomeTrigger.ValueType  # 2
 
     class _LocalChatState:
         ValueType = _typing.NewType("ValueType", _builtins.int)
@@ -3432,8 +3498,10 @@ class RequestWelcomeMessageMetadata(_message.Message):
     LOCALCHATSTATE_FIELD_NUMBER: _builtins.int
     WELCOMETRIGGER_FIELD_NUMBER: _builtins.int
     BOTAGENTMETADATA_FIELD_NUMBER: _builtins.int
+    ACTIVATIONVARIANT_FIELD_NUMBER: _builtins.int
     localChatState: Global___RequestWelcomeMessageMetadata.LocalChatState.ValueType
     welcomeTrigger: Global___RequestWelcomeMessageMetadata.WelcomeTrigger.ValueType
+    activationVariant: _builtins.int
     @_builtins.property
     def botAgentMetadata(self) -> _WAWebProtobufsAICommon_pb2.BotAgentMetadata: ...
     def __init__(
@@ -3442,10 +3510,11 @@ class RequestWelcomeMessageMetadata(_message.Message):
         localChatState: Global___RequestWelcomeMessageMetadata.LocalChatState.ValueType | None = ...,
         welcomeTrigger: Global___RequestWelcomeMessageMetadata.WelcomeTrigger.ValueType | None = ...,
         botAgentMetadata: _WAWebProtobufsAICommon_pb2.BotAgentMetadata | None = ...,
+        activationVariant: _builtins.int | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["botAgentMetadata", b"botAgentMetadata", "localChatState", b"localChatState", "welcomeTrigger", b"welcomeTrigger"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["activationVariant", b"activationVariant", "botAgentMetadata", b"botAgentMetadata", "localChatState", b"localChatState", "welcomeTrigger", b"welcomeTrigger"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["botAgentMetadata", b"botAgentMetadata", "localChatState", b"localChatState", "welcomeTrigger", b"welcomeTrigger"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["activationVariant", b"activationVariant", "botAgentMetadata", b"botAgentMetadata", "localChatState", b"localChatState", "welcomeTrigger", b"welcomeTrigger"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -3454,6 +3523,19 @@ Global___RequestWelcomeMessageMetadata: _TypeAlias = RequestWelcomeMessageMetada
 @_typing.final
 class ProtocolMessage(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
+
+    class _MessageEditDisplayType:
+        ValueType = _typing.NewType("ValueType", _builtins.int)
+        V: _TypeAlias = ValueType  # noqa: Y015
+
+    class _MessageEditDisplayTypeEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[ProtocolMessage._MessageEditDisplayType.ValueType], _builtins.type):
+        DESCRIPTOR: _descriptor.EnumDescriptor
+        DEFAULT: ProtocolMessage._MessageEditDisplayType.ValueType  # 0
+        LINK_PREVIEW_ONLY: ProtocolMessage._MessageEditDisplayType.ValueType  # 1
+
+    class MessageEditDisplayType(_MessageEditDisplayType, metaclass=_MessageEditDisplayTypeEnumTypeWrapper): ...
+    DEFAULT: ProtocolMessage.MessageEditDisplayType.ValueType  # 0
+    LINK_PREVIEW_ONLY: ProtocolMessage.MessageEditDisplayType.ValueType  # 1
 
     class _Type:
         ValueType = _typing.NewType("ValueType", _builtins.int)
@@ -3499,6 +3581,8 @@ class ProtocolMessage(_message.Message):
         GROUP_ROOT_KEY_REQUEST: ProtocolMessage._Type.ValueType  # 42
         MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION: ProtocolMessage._Type.ValueType  # 43
         GROUP_ROOT_KEY_SHARE: ProtocolMessage._Type.ValueType  # 44
+        DRAFT_MESSAGE_SYNC: ProtocolMessage._Type.ValueType  # 45
+        COMPANION_RECOVERY_KEY_DISTRIBUTION: ProtocolMessage._Type.ValueType  # 46
 
     class Type(_Type, metaclass=_TypeEnumTypeWrapper): ...
     REVOKE: ProtocolMessage.Type.ValueType  # 0
@@ -3539,6 +3623,8 @@ class ProtocolMessage(_message.Message):
     GROUP_ROOT_KEY_REQUEST: ProtocolMessage.Type.ValueType  # 42
     MEMBERSHIP_FORM_KEY_FINGERPRINT_VERIFICATION: ProtocolMessage.Type.ValueType  # 43
     GROUP_ROOT_KEY_SHARE: ProtocolMessage.Type.ValueType  # 44
+    DRAFT_MESSAGE_SYNC: ProtocolMessage.Type.ValueType  # 45
+    COMPANION_RECOVERY_KEY_DISTRIBUTION: ProtocolMessage.Type.ValueType  # 46
 
     KEY_FIELD_NUMBER: _builtins.int
     TYPE_FIELD_NUMBER: _builtins.int
@@ -3577,6 +3663,9 @@ class ProtocolMessage(_message.Message):
     GROUPROOTKEYREQUEST_FIELD_NUMBER: _builtins.int
     MEMBERSHIPFORMKEYFINGERPRINTVERIFICATION_FIELD_NUMBER: _builtins.int
     GROUPROOTKEYSHARE_FIELD_NUMBER: _builtins.int
+    MESSAGEEDITDISPLAYTYPE_FIELD_NUMBER: _builtins.int
+    DRAFTMESSAGESYNC_FIELD_NUMBER: _builtins.int
+    COMPANIONRECOVERYKEYDISTRIBUTION_FIELD_NUMBER: _builtins.int
     type: Global___ProtocolMessage.Type.ValueType
     ephemeralExpiration: _builtins.int
     ephemeralSettingTimestamp: _builtins.int
@@ -3584,6 +3673,7 @@ class ProtocolMessage(_message.Message):
     invokerJID: _builtins.str
     aiPsiMetadata: _builtins.bytes
     afterReadDuration: _builtins.int
+    messageEditDisplayType: Global___ProtocolMessage.MessageEditDisplayType.ValueType
     @_builtins.property
     def key(self) -> _WACommon_pb2.MessageKey: ...
     @_builtins.property
@@ -3644,6 +3734,10 @@ class ProtocolMessage(_message.Message):
     def membershipFormKeyFingerprintVerification(self) -> Global___MembershipFormKeyFingerprintVerification: ...
     @_builtins.property
     def groupRootKeyShare(self) -> Global___GroupRootKeyShare: ...
+    @_builtins.property
+    def draftMessageSync(self) -> Global___DraftMessageSync: ...
+    @_builtins.property
+    def companionRecoveryKeyDistribution(self) -> Global___CompanionRecoveryKeyDistribution: ...
     def __init__(
         self,
         *,
@@ -3684,10 +3778,13 @@ class ProtocolMessage(_message.Message):
         groupRootKeyRequest: Global___GroupRootKeyRequest | None = ...,
         membershipFormKeyFingerprintVerification: Global___MembershipFormKeyFingerprintVerification | None = ...,
         groupRootKeyShare: Global___GroupRootKeyShare | None = ...,
+        messageEditDisplayType: Global___ProtocolMessage.MessageEditDisplayType.ValueType | None = ...,
+        draftMessageSync: Global___DraftMessageSync | None = ...,
+        companionRecoveryKeyDistribution: Global___CompanionRecoveryKeyDistribution | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["acp2Setting", b"acp2Setting", "afterReadDuration", b"afterReadDuration", "aiMediaCollectionMessage", b"aiMediaCollectionMessage", "aiMetadataOperation", b"aiMetadataOperation", "aiPsiMetadata", b"aiPsiMetadata", "aiQueryFanout", b"aiQueryFanout", "appStateFatalExceptionNotification", b"appStateFatalExceptionNotification", "appStateSyncKeyRequest", b"appStateSyncKeyRequest", "appStateSyncKeyShare", b"appStateSyncKeyShare", "botFeedbackMessage", b"botFeedbackMessage", "chatThemeSetting", b"chatThemeSetting", "cloudApiThreadControlNotification", b"cloudApiThreadControlNotification", "coexStateSync", b"coexStateSync", "disappearingMode", b"disappearingMode", "editedMessage", b"editedMessage", "ephemeralExpiration", b"ephemeralExpiration", "ephemeralSettingTimestamp", b"ephemeralSettingTimestamp", "groupRootKeyRequest", b"groupRootKeyRequest", "groupRootKeyShare", b"groupRootKeyShare", "historySyncNotification", b"historySyncNotification", "initialSecurityNotificationSettingSync", b"initialSecurityNotificationSettingSync", "invokerJID", b"invokerJID", "key", b"key", "lidMigrationMappingSyncMessage", b"lidMigrationMappingSyncMessage", "limitSharing", b"limitSharing", "markAsVerifiedAction", b"markAsVerifiedAction", "mediaNotifyMessage", b"mediaNotifyMessage", "memberLabel", b"memberLabel", "membershipFormKeyFingerprintVerification", b"membershipFormKeyFingerprintVerification", "peerDataOperationRequestMessage", b"peerDataOperationRequestMessage", "peerDataOperationRequestResponseMessage", b"peerDataOperationRequestResponseMessage", "requestWelcomeMessageMetadata", b"requestWelcomeMessageMetadata", "sharedDeviceContactHashKeyRequest", b"sharedDeviceContactHashKeyRequest", "sharedDeviceContactHashKeyShare", b"sharedDeviceContactHashKeyShare", "timestampMS", b"timestampMS", "type", b"type"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["acp2Setting", b"acp2Setting", "afterReadDuration", b"afterReadDuration", "aiMediaCollectionMessage", b"aiMediaCollectionMessage", "aiMetadataOperation", b"aiMetadataOperation", "aiPsiMetadata", b"aiPsiMetadata", "aiQueryFanout", b"aiQueryFanout", "appStateFatalExceptionNotification", b"appStateFatalExceptionNotification", "appStateSyncKeyRequest", b"appStateSyncKeyRequest", "appStateSyncKeyShare", b"appStateSyncKeyShare", "botFeedbackMessage", b"botFeedbackMessage", "chatThemeSetting", b"chatThemeSetting", "cloudApiThreadControlNotification", b"cloudApiThreadControlNotification", "coexStateSync", b"coexStateSync", "companionRecoveryKeyDistribution", b"companionRecoveryKeyDistribution", "disappearingMode", b"disappearingMode", "draftMessageSync", b"draftMessageSync", "editedMessage", b"editedMessage", "ephemeralExpiration", b"ephemeralExpiration", "ephemeralSettingTimestamp", b"ephemeralSettingTimestamp", "groupRootKeyRequest", b"groupRootKeyRequest", "groupRootKeyShare", b"groupRootKeyShare", "historySyncNotification", b"historySyncNotification", "initialSecurityNotificationSettingSync", b"initialSecurityNotificationSettingSync", "invokerJID", b"invokerJID", "key", b"key", "lidMigrationMappingSyncMessage", b"lidMigrationMappingSyncMessage", "limitSharing", b"limitSharing", "markAsVerifiedAction", b"markAsVerifiedAction", "mediaNotifyMessage", b"mediaNotifyMessage", "memberLabel", b"memberLabel", "membershipFormKeyFingerprintVerification", b"membershipFormKeyFingerprintVerification", "messageEditDisplayType", b"messageEditDisplayType", "peerDataOperationRequestMessage", b"peerDataOperationRequestMessage", "peerDataOperationRequestResponseMessage", b"peerDataOperationRequestResponseMessage", "requestWelcomeMessageMetadata", b"requestWelcomeMessageMetadata", "sharedDeviceContactHashKeyRequest", b"sharedDeviceContactHashKeyRequest", "sharedDeviceContactHashKeyShare", b"sharedDeviceContactHashKeyShare", "timestampMS", b"timestampMS", "type", b"type"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["acp2Setting", b"acp2Setting", "additionalPromptIDs", b"additionalPromptIDs", "afterReadDuration", b"afterReadDuration", "aiMediaCollectionMessage", b"aiMediaCollectionMessage", "aiMetadataOperation", b"aiMetadataOperation", "aiPsiMetadata", b"aiPsiMetadata", "aiQueryFanout", b"aiQueryFanout", "appStateFatalExceptionNotification", b"appStateFatalExceptionNotification", "appStateSyncKeyRequest", b"appStateSyncKeyRequest", "appStateSyncKeyShare", b"appStateSyncKeyShare", "botFeedbackMessage", b"botFeedbackMessage", "chatThemeSetting", b"chatThemeSetting", "cloudApiThreadControlNotification", b"cloudApiThreadControlNotification", "coexStateSync", b"coexStateSync", "disappearingMode", b"disappearingMode", "editedMessage", b"editedMessage", "ephemeralExpiration", b"ephemeralExpiration", "ephemeralSettingTimestamp", b"ephemeralSettingTimestamp", "groupRootKeyRequest", b"groupRootKeyRequest", "groupRootKeyShare", b"groupRootKeyShare", "historySyncNotification", b"historySyncNotification", "initialSecurityNotificationSettingSync", b"initialSecurityNotificationSettingSync", "invokerJID", b"invokerJID", "key", b"key", "lidMigrationMappingSyncMessage", b"lidMigrationMappingSyncMessage", "limitSharing", b"limitSharing", "markAsVerifiedAction", b"markAsVerifiedAction", "mediaNotifyMessage", b"mediaNotifyMessage", "memberLabel", b"memberLabel", "membershipFormKeyFingerprintVerification", b"membershipFormKeyFingerprintVerification", "peerDataOperationRequestMessage", b"peerDataOperationRequestMessage", "peerDataOperationRequestResponseMessage", b"peerDataOperationRequestResponseMessage", "requestWelcomeMessageMetadata", b"requestWelcomeMessageMetadata", "sharedDeviceContactHashKeyRequest", b"sharedDeviceContactHashKeyRequest", "sharedDeviceContactHashKeyShare", b"sharedDeviceContactHashKeyShare", "timestampMS", b"timestampMS", "type", b"type"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["acp2Setting", b"acp2Setting", "additionalPromptIDs", b"additionalPromptIDs", "afterReadDuration", b"afterReadDuration", "aiMediaCollectionMessage", b"aiMediaCollectionMessage", "aiMetadataOperation", b"aiMetadataOperation", "aiPsiMetadata", b"aiPsiMetadata", "aiQueryFanout", b"aiQueryFanout", "appStateFatalExceptionNotification", b"appStateFatalExceptionNotification", "appStateSyncKeyRequest", b"appStateSyncKeyRequest", "appStateSyncKeyShare", b"appStateSyncKeyShare", "botFeedbackMessage", b"botFeedbackMessage", "chatThemeSetting", b"chatThemeSetting", "cloudApiThreadControlNotification", b"cloudApiThreadControlNotification", "coexStateSync", b"coexStateSync", "companionRecoveryKeyDistribution", b"companionRecoveryKeyDistribution", "disappearingMode", b"disappearingMode", "draftMessageSync", b"draftMessageSync", "editedMessage", b"editedMessage", "ephemeralExpiration", b"ephemeralExpiration", "ephemeralSettingTimestamp", b"ephemeralSettingTimestamp", "groupRootKeyRequest", b"groupRootKeyRequest", "groupRootKeyShare", b"groupRootKeyShare", "historySyncNotification", b"historySyncNotification", "initialSecurityNotificationSettingSync", b"initialSecurityNotificationSettingSync", "invokerJID", b"invokerJID", "key", b"key", "lidMigrationMappingSyncMessage", b"lidMigrationMappingSyncMessage", "limitSharing", b"limitSharing", "markAsVerifiedAction", b"markAsVerifiedAction", "mediaNotifyMessage", b"mediaNotifyMessage", "memberLabel", b"memberLabel", "membershipFormKeyFingerprintVerification", b"membershipFormKeyFingerprintVerification", "messageEditDisplayType", b"messageEditDisplayType", "peerDataOperationRequestMessage", b"peerDataOperationRequestMessage", "peerDataOperationRequestResponseMessage", b"peerDataOperationRequestResponseMessage", "requestWelcomeMessageMetadata", b"requestWelcomeMessageMetadata", "sharedDeviceContactHashKeyRequest", b"sharedDeviceContactHashKeyRequest", "sharedDeviceContactHashKeyShare", b"sharedDeviceContactHashKeyShare", "timestampMS", b"timestampMS", "type", b"type"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -4707,6 +4804,8 @@ class ContextInfo(_message.Message):
         STREAMED_VIDEO_CHILD: ContextInfo._PairedMediaType.ValueType  # 12
         ORIGINAL_VIDEO_CHILD: ContextInfo._PairedMediaType.ValueType  # 13
         ORIGINAL_IMAGE_CHILD: ContextInfo._PairedMediaType.ValueType  # 14
+        STREAMED_HEVC_VIDEO_CHILD: ContextInfo._PairedMediaType.ValueType  # 15
+        AVIF_IMAGE_CHILD: ContextInfo._PairedMediaType.ValueType  # 16
 
     class PairedMediaType(_PairedMediaType, metaclass=_PairedMediaTypeEnumTypeWrapper): ...
     NOT_PAIRED_MEDIA: ContextInfo.PairedMediaType.ValueType  # 0
@@ -4724,6 +4823,8 @@ class ContextInfo(_message.Message):
     STREAMED_VIDEO_CHILD: ContextInfo.PairedMediaType.ValueType  # 12
     ORIGINAL_VIDEO_CHILD: ContextInfo.PairedMediaType.ValueType  # 13
     ORIGINAL_IMAGE_CHILD: ContextInfo.PairedMediaType.ValueType  # 14
+    STREAMED_HEVC_VIDEO_CHILD: ContextInfo.PairedMediaType.ValueType  # 15
+    AVIF_IMAGE_CHILD: ContextInfo.PairedMediaType.ValueType  # 16
 
     class _StatusAttributionType:
         ValueType = _typing.NewType("ValueType", _builtins.int)
@@ -5311,11 +5412,13 @@ class ContextInfo(_message.Message):
         CANREQUESTFEEDBACK_FIELD_NUMBER: _builtins.int
         CANBERESHARED_FIELD_NUMBER: _builtins.int
         CANRECEIVEMULTIREACT_FIELD_NUMBER: _builtins.int
+        CANRECEIVEPERSONALIZEDQUICKREPLYEMOJIS_FIELD_NUMBER: _builtins.int
         cannotBeReactedTo: _builtins.bool
         cannotBeRanked: _builtins.bool
         canRequestFeedback: _builtins.bool
         canBeReshared: _builtins.bool
         canReceiveMultiReact: _builtins.bool
+        canReceivePersonalizedQuickReplyEmojis: _builtins.bool
         def __init__(
             self,
             *,
@@ -5324,10 +5427,11 @@ class ContextInfo(_message.Message):
             canRequestFeedback: _builtins.bool | None = ...,
             canBeReshared: _builtins.bool | None = ...,
             canReceiveMultiReact: _builtins.bool | None = ...,
+            canReceivePersonalizedQuickReplyEmojis: _builtins.bool | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["canBeReshared", b"canBeReshared", "canReceiveMultiReact", b"canReceiveMultiReact", "canRequestFeedback", b"canRequestFeedback", "cannotBeRanked", b"cannotBeRanked", "cannotBeReactedTo", b"cannotBeReactedTo"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["canBeReshared", b"canBeReshared", "canReceiveMultiReact", b"canReceiveMultiReact", "canReceivePersonalizedQuickReplyEmojis", b"canReceivePersonalizedQuickReplyEmojis", "canRequestFeedback", b"canRequestFeedback", "cannotBeRanked", b"cannotBeRanked", "cannotBeReactedTo", b"cannotBeReactedTo"]  # noqa: Y015
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["canBeReshared", b"canBeReshared", "canReceiveMultiReact", b"canReceiveMultiReact", "canRequestFeedback", b"canRequestFeedback", "cannotBeRanked", b"cannotBeRanked", "cannotBeReactedTo", b"cannotBeReactedTo"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["canBeReshared", b"canBeReshared", "canReceiveMultiReact", b"canReceiveMultiReact", "canReceivePersonalizedQuickReplyEmojis", b"canReceivePersonalizedQuickReplyEmojis", "canRequestFeedback", b"canRequestFeedback", "cannotBeRanked", b"cannotBeRanked", "cannotBeReactedTo", b"cannotBeReactedTo"]  # noqa: Y015
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -5677,6 +5781,8 @@ class MessageAssociation(_message.Message):
         STREAMED_HD_VIDEO_DUAL_UPLOAD: MessageAssociation._AssociationType.ValueType  # 22
         ORIGINAL_VIDEO_DUAL_UPLOAD: MessageAssociation._AssociationType.ValueType  # 23
         ORIGINAL_IMAGE_DUAL_UPLOAD: MessageAssociation._AssociationType.ValueType  # 24
+        STREAMED_HEVC_VIDEO_DUAL_UPLOAD: MessageAssociation._AssociationType.ValueType  # 25
+        AVIF_IMAGE_DUAL_UPLOAD: MessageAssociation._AssociationType.ValueType  # 26
 
     class AssociationType(_AssociationType, metaclass=_AssociationTypeEnumTypeWrapper): ...
     UNKNOWN: MessageAssociation.AssociationType.ValueType  # 0
@@ -5704,6 +5810,8 @@ class MessageAssociation(_message.Message):
     STREAMED_HD_VIDEO_DUAL_UPLOAD: MessageAssociation.AssociationType.ValueType  # 22
     ORIGINAL_VIDEO_DUAL_UPLOAD: MessageAssociation.AssociationType.ValueType  # 23
     ORIGINAL_IMAGE_DUAL_UPLOAD: MessageAssociation.AssociationType.ValueType  # 24
+    STREAMED_HEVC_VIDEO_DUAL_UPLOAD: MessageAssociation.AssociationType.ValueType  # 25
+    AVIF_IMAGE_DUAL_UPLOAD: MessageAssociation.AssociationType.ValueType  # 26
 
     ASSOCIATIONTYPE_FIELD_NUMBER: _builtins.int
     PARENTMESSAGEKEY_FIELD_NUMBER: _builtins.int
@@ -5803,7 +5911,7 @@ class MessageContextInfo(_message.Message):
     ASSOCIATEDPRIMARYIDENTITYKEY_FIELD_NUMBER: _builtins.int
     TEECONTEXTANCHORMESSAGEID_FIELD_NUMBER: _builtins.int
     ACP2SETTING_FIELD_NUMBER: _builtins.int
-    LIGHTE2EE_FIELD_NUMBER: _builtins.int
+    CHATMODEFUTUREPROOF_FIELD_NUMBER: _builtins.int
     deviceListMetadataVersion: _builtins.int
     messageSecret: _builtins.bytes
     paddingBytes: _builtins.bytes
@@ -5817,7 +5925,6 @@ class MessageContextInfo(_message.Message):
     teeBotMetadata: _builtins.bytes
     associatedPrimaryIdentityKey: _builtins.bytes
     teeContextAnchorMessageID: _builtins.str
-    lightE2Ee: _builtins.bool
     @_builtins.property
     def deviceListMetadata(self) -> Global___DeviceListMetadata: ...
     @_builtins.property
@@ -5834,6 +5941,8 @@ class MessageContextInfo(_message.Message):
     def accountEncryptionAttestation(self) -> _WAWebProtobufsAea_pb2.NonE2EEAttestation: ...
     @_builtins.property
     def acp2Setting(self) -> _WACommon_pb2.ACP2Setting: ...
+    @_builtins.property
+    def chatModeFutureProof(self) -> Global___ChatModeFutureProof: ...
     def __init__(
         self,
         *,
@@ -5858,11 +5967,11 @@ class MessageContextInfo(_message.Message):
         associatedPrimaryIdentityKey: _builtins.bytes | None = ...,
         teeContextAnchorMessageID: _builtins.str | None = ...,
         acp2Setting: _WACommon_pb2.ACP2Setting | None = ...,
-        lightE2Ee: _builtins.bool | None = ...,
+        chatModeFutureProof: Global___ChatModeFutureProof | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["accountEncryptionAttestation", b"accountEncryptionAttestation", "acp2Setting", b"acp2Setting", "associatedPrimaryIdentityKey", b"associatedPrimaryIdentityKey", "botMessageSecret", b"botMessageSecret", "botMetadata", b"botMetadata", "capiCreatedGroup", b"capiCreatedGroup", "deviceListMetadata", b"deviceListMetadata", "deviceListMetadataVersion", b"deviceListMetadataVersion", "lightE2Ee", b"lightE2Ee", "limitSharing", b"limitSharing", "limitSharingV2", b"limitSharingV2", "messageAddOnDurationInSecs", b"messageAddOnDurationInSecs", "messageAddOnExpiryType", b"messageAddOnExpiryType", "messageAssociation", b"messageAssociation", "messageSecret", b"messageSecret", "paddingBytes", b"paddingBytes", "reportingTokenVersion", b"reportingTokenVersion", "supportPayload", b"supportPayload", "teeBotMetadata", b"teeBotMetadata", "teeContextAnchorMessageID", b"teeContextAnchorMessageID", "weblinkRenderConfig", b"weblinkRenderConfig"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["accountEncryptionAttestation", b"accountEncryptionAttestation", "acp2Setting", b"acp2Setting", "associatedPrimaryIdentityKey", b"associatedPrimaryIdentityKey", "botMessageSecret", b"botMessageSecret", "botMetadata", b"botMetadata", "capiCreatedGroup", b"capiCreatedGroup", "chatModeFutureProof", b"chatModeFutureProof", "deviceListMetadata", b"deviceListMetadata", "deviceListMetadataVersion", b"deviceListMetadataVersion", "limitSharing", b"limitSharing", "limitSharingV2", b"limitSharingV2", "messageAddOnDurationInSecs", b"messageAddOnDurationInSecs", "messageAddOnExpiryType", b"messageAddOnExpiryType", "messageAssociation", b"messageAssociation", "messageSecret", b"messageSecret", "paddingBytes", b"paddingBytes", "reportingTokenVersion", b"reportingTokenVersion", "supportPayload", b"supportPayload", "teeBotMetadata", b"teeBotMetadata", "teeContextAnchorMessageID", b"teeContextAnchorMessageID", "weblinkRenderConfig", b"weblinkRenderConfig"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["accountEncryptionAttestation", b"accountEncryptionAttestation", "acp2Setting", b"acp2Setting", "associatedPrimaryIdentityKey", b"associatedPrimaryIdentityKey", "botMessageSecret", b"botMessageSecret", "botMetadata", b"botMetadata", "capiCreatedGroup", b"capiCreatedGroup", "deviceListMetadata", b"deviceListMetadata", "deviceListMetadataVersion", b"deviceListMetadataVersion", "lightE2Ee", b"lightE2Ee", "limitSharing", b"limitSharing", "limitSharingV2", b"limitSharingV2", "messageAddOnDurationInSecs", b"messageAddOnDurationInSecs", "messageAddOnExpiryType", b"messageAddOnExpiryType", "messageAssociation", b"messageAssociation", "messageSecret", b"messageSecret", "paddingBytes", b"paddingBytes", "reportingTokenVersion", b"reportingTokenVersion", "supportPayload", b"supportPayload", "teeBotMetadata", b"teeBotMetadata", "teeContextAnchorMessageID", b"teeContextAnchorMessageID", "threadID", b"threadID", "weblinkRenderConfig", b"weblinkRenderConfig"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["accountEncryptionAttestation", b"accountEncryptionAttestation", "acp2Setting", b"acp2Setting", "associatedPrimaryIdentityKey", b"associatedPrimaryIdentityKey", "botMessageSecret", b"botMessageSecret", "botMetadata", b"botMetadata", "capiCreatedGroup", b"capiCreatedGroup", "chatModeFutureProof", b"chatModeFutureProof", "deviceListMetadata", b"deviceListMetadata", "deviceListMetadataVersion", b"deviceListMetadataVersion", "limitSharing", b"limitSharing", "limitSharingV2", b"limitSharingV2", "messageAddOnDurationInSecs", b"messageAddOnDurationInSecs", "messageAddOnExpiryType", b"messageAddOnExpiryType", "messageAssociation", b"messageAssociation", "messageSecret", b"messageSecret", "paddingBytes", b"paddingBytes", "reportingTokenVersion", b"reportingTokenVersion", "supportPayload", b"supportPayload", "teeBotMetadata", b"teeBotMetadata", "teeContextAnchorMessageID", b"teeContextAnchorMessageID", "threadID", b"threadID", "weblinkRenderConfig", b"weblinkRenderConfig"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -5891,6 +6000,8 @@ class InteractiveAnnotation(_message.Message):
     NEWSLETTER_FIELD_NUMBER: _builtins.int
     EMBEDDEDACTION_FIELD_NUMBER: _builtins.int
     TAPACTION_FIELD_NUMBER: _builtins.int
+    PIXKEY_FIELD_NUMBER: _builtins.int
+    STICKER_FIELD_NUMBER: _builtins.int
     POLYGONVERTICES_FIELD_NUMBER: _builtins.int
     SHOULDSKIPCONFIRMATION_FIELD_NUMBER: _builtins.int
     EMBEDDEDCONTENT_FIELD_NUMBER: _builtins.int
@@ -5905,6 +6016,10 @@ class InteractiveAnnotation(_message.Message):
     @_builtins.property
     def tapAction(self) -> Global___TapLinkAction: ...
     @_builtins.property
+    def pixKey(self) -> Global___StatusPixKey: ...
+    @_builtins.property
+    def sticker(self) -> Global___StickerMessage: ...
+    @_builtins.property
     def polygonVertices(self) -> _containers.RepeatedCompositeFieldContainer[Global___Point]: ...
     @_builtins.property
     def embeddedContent(self) -> Global___EmbeddedContent: ...
@@ -5915,20 +6030,68 @@ class InteractiveAnnotation(_message.Message):
         newsletter: Global___ContextInfo.ForwardedNewsletterMessageInfo | None = ...,
         embeddedAction: _builtins.bool | None = ...,
         tapAction: Global___TapLinkAction | None = ...,
+        pixKey: Global___StatusPixKey | None = ...,
+        sticker: Global___StickerMessage | None = ...,
         polygonVertices: _abc.Iterable[Global___Point] | None = ...,
         shouldSkipConfirmation: _builtins.bool | None = ...,
         embeddedContent: Global___EmbeddedContent | None = ...,
         statusLinkType: Global___InteractiveAnnotation.StatusLinkType.ValueType | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["action", b"action", "embeddedAction", b"embeddedAction", "embeddedContent", b"embeddedContent", "location", b"location", "newsletter", b"newsletter", "shouldSkipConfirmation", b"shouldSkipConfirmation", "statusLinkType", b"statusLinkType", "tapAction", b"tapAction"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["action", b"action", "embeddedAction", b"embeddedAction", "embeddedContent", b"embeddedContent", "location", b"location", "newsletter", b"newsletter", "pixKey", b"pixKey", "shouldSkipConfirmation", b"shouldSkipConfirmation", "statusLinkType", b"statusLinkType", "sticker", b"sticker", "tapAction", b"tapAction"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["action", b"action", "embeddedAction", b"embeddedAction", "embeddedContent", b"embeddedContent", "location", b"location", "newsletter", b"newsletter", "polygonVertices", b"polygonVertices", "shouldSkipConfirmation", b"shouldSkipConfirmation", "statusLinkType", b"statusLinkType", "tapAction", b"tapAction"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["action", b"action", "embeddedAction", b"embeddedAction", "embeddedContent", b"embeddedContent", "location", b"location", "newsletter", b"newsletter", "pixKey", b"pixKey", "polygonVertices", b"polygonVertices", "shouldSkipConfirmation", b"shouldSkipConfirmation", "statusLinkType", b"statusLinkType", "sticker", b"sticker", "tapAction", b"tapAction"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
-    _WhichOneofReturnType_action: _TypeAlias = _typing.Literal["location", "newsletter", "embeddedAction", "tapAction"]  # noqa: Y015
+    _WhichOneofReturnType_action: _TypeAlias = _typing.Literal["location", "newsletter", "embeddedAction", "tapAction", "pixKey", "sticker"]  # noqa: Y015
     _WhichOneofArgType_action: _TypeAlias = _typing.Literal["action", b"action"]  # noqa: Y015
     def WhichOneof(self, oneof_group: _WhichOneofArgType_action) -> _WhichOneofReturnType_action | None: ...
 
 Global___InteractiveAnnotation: _TypeAlias = InteractiveAnnotation  # noqa: Y015
+
+@_typing.final
+class StatusPixKey(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    class _KeyType:
+        ValueType = _typing.NewType("ValueType", _builtins.int)
+        V: _TypeAlias = ValueType  # noqa: Y015
+
+    class _KeyTypeEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[StatusPixKey._KeyType.ValueType], _builtins.type):
+        DESCRIPTOR: _descriptor.EnumDescriptor
+        UNKNOWN: StatusPixKey._KeyType.ValueType  # 0
+        CPF: StatusPixKey._KeyType.ValueType  # 1
+        CNPJ: StatusPixKey._KeyType.ValueType  # 2
+        PHONE: StatusPixKey._KeyType.ValueType  # 3
+        EMAIL: StatusPixKey._KeyType.ValueType  # 4
+        EVP: StatusPixKey._KeyType.ValueType  # 5
+
+    class KeyType(_KeyType, metaclass=_KeyTypeEnumTypeWrapper): ...
+    UNKNOWN: StatusPixKey.KeyType.ValueType  # 0
+    CPF: StatusPixKey.KeyType.ValueType  # 1
+    CNPJ: StatusPixKey.KeyType.ValueType  # 2
+    PHONE: StatusPixKey.KeyType.ValueType  # 3
+    EMAIL: StatusPixKey.KeyType.ValueType  # 4
+    EVP: StatusPixKey.KeyType.ValueType  # 5
+
+    KEY_FIELD_NUMBER: _builtins.int
+    KEYTYPE_FIELD_NUMBER: _builtins.int
+    DISPLAYNAME_FIELD_NUMBER: _builtins.int
+    key: _builtins.str
+    keyType: Global___StatusPixKey.KeyType.ValueType
+    displayName: _builtins.str
+    def __init__(
+        self,
+        *,
+        key: _builtins.str | None = ...,
+        keyType: Global___StatusPixKey.KeyType.ValueType | None = ...,
+        displayName: _builtins.str | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["displayName", b"displayName", "key", b"key", "keyType", b"keyType"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["displayName", b"displayName", "key", b"key", "keyType", b"keyType"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___StatusPixKey: _TypeAlias = StatusPixKey  # noqa: Y015
 
 @_typing.final
 class HydratedTemplateButton(_message.Message):
@@ -6043,6 +6206,54 @@ class HydratedTemplateButton(_message.Message):
     def WhichOneof(self, oneof_group: _WhichOneofArgType_hydratedButton) -> _WhichOneofReturnType_hydratedButton | None: ...
 
 Global___HydratedTemplateButton: _TypeAlias = HydratedTemplateButton  # noqa: Y015
+
+@_typing.final
+class PaymentGift(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    class _Occasion:
+        ValueType = _typing.NewType("ValueType", _builtins.int)
+        V: _TypeAlias = ValueType  # noqa: Y015
+
+    class _OccasionEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[PaymentGift._Occasion.ValueType], _builtins.type):
+        DESCRIPTOR: _descriptor.EnumDescriptor
+        UNKNOWN: PaymentGift._Occasion.ValueType  # 0
+        BIRTHDAY: PaymentGift._Occasion.ValueType  # 1
+        NEW_YEAR: PaymentGift._Occasion.ValueType  # 2
+        CHRISTMAS: PaymentGift._Occasion.ValueType  # 3
+
+    class Occasion(_Occasion, metaclass=_OccasionEnumTypeWrapper): ...
+    UNKNOWN: PaymentGift.Occasion.ValueType  # 0
+    BIRTHDAY: PaymentGift.Occasion.ValueType  # 1
+    NEW_YEAR: PaymentGift.Occasion.ValueType  # 2
+    CHRISTMAS: PaymentGift.Occasion.ValueType  # 3
+
+    VERSION_FIELD_NUMBER: _builtins.int
+    LOOK_FIELD_NUMBER: _builtins.int
+    DESIGN_FIELD_NUMBER: _builtins.int
+    SEED_FIELD_NUMBER: _builtins.int
+    OCCASION_FIELD_NUMBER: _builtins.int
+    version: _builtins.int
+    look: _builtins.str
+    design: _builtins.int
+    seed: _builtins.int
+    occasion: Global___PaymentGift.Occasion.ValueType
+    def __init__(
+        self,
+        *,
+        version: _builtins.int | None = ...,
+        look: _builtins.str | None = ...,
+        design: _builtins.int | None = ...,
+        seed: _builtins.int | None = ...,
+        occasion: Global___PaymentGift.Occasion.ValueType | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["design", b"design", "look", b"look", "occasion", b"occasion", "seed", b"seed", "version", b"version"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["design", b"design", "look", b"look", "occasion", b"occasion", "seed", b"seed", "version", b"version"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___PaymentGift: _TypeAlias = PaymentGift  # noqa: Y015
 
 @_typing.final
 class PaymentBackground(_message.Message):
@@ -6198,6 +6409,75 @@ class DisappearingMode(_message.Message):
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
 Global___DisappearingMode: _TypeAlias = DisappearingMode  # noqa: Y015
+
+@_typing.final
+class DraftMessageSync(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    class _ClearReason:
+        ValueType = _typing.NewType("ValueType", _builtins.int)
+        V: _TypeAlias = ValueType  # noqa: Y015
+
+    class _ClearReasonEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[DraftMessageSync._ClearReason.ValueType], _builtins.type):
+        DESCRIPTOR: _descriptor.EnumDescriptor
+        CLEAR_REASON_UNKNOWN: DraftMessageSync._ClearReason.ValueType  # 0
+        USER_CLEARED: DraftMessageSync._ClearReason.ValueType  # 1
+        SENT: DraftMessageSync._ClearReason.ValueType  # 2
+        CHAT_LOCKED: DraftMessageSync._ClearReason.ValueType  # 3
+        REPLACED_BY_NON_TEXT: DraftMessageSync._ClearReason.ValueType  # 4
+
+    class ClearReason(_ClearReason, metaclass=_ClearReasonEnumTypeWrapper): ...
+    CLEAR_REASON_UNKNOWN: DraftMessageSync.ClearReason.ValueType  # 0
+    USER_CLEARED: DraftMessageSync.ClearReason.ValueType  # 1
+    SENT: DraftMessageSync.ClearReason.ValueType  # 2
+    CHAT_LOCKED: DraftMessageSync.ClearReason.ValueType  # 3
+    REPLACED_BY_NON_TEXT: DraftMessageSync.ClearReason.ValueType  # 4
+
+    class _Action:
+        ValueType = _typing.NewType("ValueType", _builtins.int)
+        V: _TypeAlias = ValueType  # noqa: Y015
+
+    class _ActionEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[DraftMessageSync._Action.ValueType], _builtins.type):
+        DESCRIPTOR: _descriptor.EnumDescriptor
+        ACTION_UNKNOWN: DraftMessageSync._Action.ValueType  # 0
+        SET: DraftMessageSync._Action.ValueType  # 1
+        CLEAR: DraftMessageSync._Action.ValueType  # 2
+
+    class Action(_Action, metaclass=_ActionEnumTypeWrapper): ...
+    ACTION_UNKNOWN: DraftMessageSync.Action.ValueType  # 0
+    SET: DraftMessageSync.Action.ValueType  # 1
+    CLEAR: DraftMessageSync.Action.ValueType  # 2
+
+    CHATJID_FIELD_NUMBER: _builtins.int
+    ALTCHATJID_FIELD_NUMBER: _builtins.int
+    ACTION_FIELD_NUMBER: _builtins.int
+    EDITTIMESTAMPMS_FIELD_NUMBER: _builtins.int
+    DRAFT_FIELD_NUMBER: _builtins.int
+    CLEARREASON_FIELD_NUMBER: _builtins.int
+    chatJID: _builtins.str
+    altChatJID: _builtins.str
+    action: Global___DraftMessageSync.Action.ValueType
+    editTimestampMS: _builtins.int
+    clearReason: Global___DraftMessageSync.ClearReason.ValueType
+    @_builtins.property
+    def draft(self) -> Global___Message: ...
+    def __init__(
+        self,
+        *,
+        chatJID: _builtins.str | None = ...,
+        altChatJID: _builtins.str | None = ...,
+        action: Global___DraftMessageSync.Action.ValueType | None = ...,
+        editTimestampMS: _builtins.int | None = ...,
+        draft: Global___Message | None = ...,
+        clearReason: Global___DraftMessageSync.ClearReason.ValueType | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["action", b"action", "altChatJID", b"altChatJID", "chatJID", b"chatJID", "clearReason", b"clearReason", "draft", b"draft", "editTimestampMS", b"editTimestampMS"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["action", b"action", "altChatJID", b"altChatJID", "chatJID", b"chatJID", "clearReason", b"clearReason", "draft", b"draft", "editTimestampMS", b"editTimestampMS"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___DraftMessageSync: _TypeAlias = DraftMessageSync  # noqa: Y015
 
 @_typing.final
 class ProcessedVideo(_message.Message):
@@ -6381,6 +6661,7 @@ class Message(_message.Message):
     VPCREQUESTMESSAGE_FIELD_NUMBER: _builtins.int
     INSTANTVIDEOMESSAGE_FIELD_NUMBER: _builtins.int
     PAYMENTDETAILSMESSAGE_FIELD_NUMBER: _builtins.int
+    AUDIOSTICKERPACKMESSAGE_FIELD_NUMBER: _builtins.int
     conversation: _builtins.str
     @_builtins.property
     def senderKeyDistributionMessage(self) -> Global___SenderKeyDistributionMessage: ...
@@ -6620,6 +6901,8 @@ class Message(_message.Message):
     def instantVideoMessage(self) -> Global___VideoMessage: ...
     @_builtins.property
     def paymentDetailsMessage(self) -> Global___PaymentDetailsMessage: ...
+    @_builtins.property
+    def audioStickerPackMessage(self) -> Global___FutureProofMessage: ...
     def __init__(
         self,
         *,
@@ -6743,10 +7026,11 @@ class Message(_message.Message):
         vpcRequestMessage: Global___VpcRequestMessage | None = ...,
         instantVideoMessage: Global___VideoMessage | None = ...,
         paymentDetailsMessage: Global___PaymentDetailsMessage | None = ...,
+        audioStickerPackMessage: Global___FutureProofMessage | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["acp2SettingMessage", b"acp2SettingMessage", "albumMessage", b"albumMessage", "associatedChildMessage", b"associatedChildMessage", "audioMessage", b"audioMessage", "audioStickerMessage", b"audioStickerMessage", "bcallMessage", b"bcallMessage", "botForwardedMessage", b"botForwardedMessage", "botGroupParticipantMessage", b"botGroupParticipantMessage", "botInvokeMessage", b"botInvokeMessage", "botPlatformRegistrationSuccessMessage", b"botPlatformRegistrationSuccessMessage", "botTaskMessage", b"botTaskMessage", "buttonsMessage", b"buttonsMessage", "buttonsResponseMessage", b"buttonsResponseMessage", "call", b"call", "callLogMesssage", b"callLogMesssage", "cancelPaymentRequestMessage", b"cancelPaymentRequestMessage", "chat", b"chat", "commentMessage", b"commentMessage", "conditionalRevealMessage", b"conditionalRevealMessage", "contactMessage", b"contactMessage", "contactsArrayMessage", b"contactsArrayMessage", "conversation", b"conversation", "declinePaymentRequestMessage", b"declinePaymentRequestMessage", "deviceSentMessage", b"deviceSentMessage", "documentMessage", b"documentMessage", "documentWithCaptionMessage", b"documentWithCaptionMessage", "editedMessage", b"editedMessage", "encCommentMessage", b"encCommentMessage", "encEventResponseMessage", b"encEventResponseMessage", "encReactionMessage", b"encReactionMessage", "ephemeralMessage", b"ephemeralMessage", "eventCoverImage", b"eventCoverImage", "eventInviteMessage", b"eventInviteMessage", "eventMessage", b"eventMessage", "extendedTextMessage", b"extendedTextMessage", "fastRatchetKeySenderKeyDistributionMessage", b"fastRatchetKeySenderKeyDistributionMessage", "groupInviteMessage", b"groupInviteMessage", "groupMentionedMessage", b"groupMentionedMessage", "groupRootKeyShare", b"groupRootKeyShare", "groupStatusMentionMessage", b"groupStatusMentionMessage", "groupStatusMessage", b"groupStatusMessage", "groupStatusMessageV2", b"groupStatusMessageV2", "highlyStructuredMessage", b"highlyStructuredMessage", "imageMessage", b"imageMessage", "instantImageMessage", b"instantImageMessage", "instantVideoMessage", b"instantVideoMessage", "interactiveMessage", b"interactiveMessage", "interactiveResponseMessage", b"interactiveResponseMessage", "invoiceMessage", b"invoiceMessage", "keepInChatMessage", b"keepInChatMessage", "limitSharingMessage", b"limitSharingMessage", "listMessage", b"listMessage", "listResponseMessage", b"listResponseMessage", "liveLocationMessage", b"liveLocationMessage", "locationMessage", b"locationMessage", "lottieStickerMessage", b"lottieStickerMessage", "messageContextInfo", b"messageContextInfo", "messageHistoryBundle", b"messageHistoryBundle", "messageHistoryNotice", b"messageHistoryNotice", "musicMessage", b"musicMessage", "newsletterAdminInviteMessage", b"newsletterAdminInviteMessage", "newsletterAdminProfileMessage", b"newsletterAdminProfileMessage", "newsletterAdminProfileStatusMessage", b"newsletterAdminProfileStatusMessage", "newsletterFollowerInviteMessageV2", b"newsletterFollowerInviteMessageV2", "newsletterScheduledMessage", b"newsletterScheduledMessage", "orderMessage", b"orderMessage", "paymentDetailsMessage", b"paymentDetailsMessage", "paymentInviteMessage", b"paymentInviteMessage", "paymentReminderMessage", b"paymentReminderMessage", "pinInChatMessage", b"pinInChatMessage", "placeholderMessage", b"placeholderMessage", "pollAddOptionMessage", b"pollAddOptionMessage", "pollCreationMessage", b"pollCreationMessage", "pollCreationMessageV2", b"pollCreationMessageV2", "pollCreationMessageV3", b"pollCreationMessageV3", "pollCreationMessageV4", b"pollCreationMessageV4", "pollCreationMessageV5", b"pollCreationMessageV5", "pollCreationMessageV6", b"pollCreationMessageV6", "pollCreationOptionImageMessage", b"pollCreationOptionImageMessage", "pollResultSnapshotMessage", b"pollResultSnapshotMessage", "pollResultSnapshotMessageV3", b"pollResultSnapshotMessageV3", "pollUpdateMessage", b"pollUpdateMessage", "productMessage", b"productMessage", "protocolMessage", b"protocolMessage", "ptvMessage", b"ptvMessage", "questionMessage", b"questionMessage", "questionReplyMessage", b"questionReplyMessage", "questionResponseMessage", b"questionResponseMessage", "reactionMessage", b"reactionMessage", "requestLocationMessage", b"requestLocationMessage", "requestLocationUpdateMessage", b"requestLocationUpdateMessage", "requestPaymentMessage", b"requestPaymentMessage", "requestPhoneNumberMessage", b"requestPhoneNumberMessage", "richResponseMessage", b"richResponseMessage", "rootSecretDistributeMessage", b"rootSecretDistributeMessage", "scheduledCallCreationMessage", b"scheduledCallCreationMessage", "scheduledCallEditMessage", b"scheduledCallEditMessage", "secretEncryptedMessage", b"secretEncryptedMessage", "sendPaymentMessage", b"sendPaymentMessage", "senderKeyDistributionMessage", b"senderKeyDistributionMessage", "splitPaymentMessage", b"splitPaymentMessage", "splitPaymentUpdateMessage", b"splitPaymentUpdateMessage", "spoilerMessage", b"spoilerMessage", "statusAddYours", b"statusAddYours", "statusLinkPreviewMetadata", b"statusLinkPreviewMetadata", "statusMentionMessage", b"statusMentionMessage", "statusNotificationMessage", b"statusNotificationMessage", "statusQuestionAnswerMessage", b"statusQuestionAnswerMessage", "statusQuotedMessage", b"statusQuotedMessage", "statusStickerInteractionMessage", b"statusStickerInteractionMessage", "stickerMessage", b"stickerMessage", "stickerPackMessage", b"stickerPackMessage", "stickerSyncRmrMessage", b"stickerSyncRmrMessage", "templateButtonReplyMessage", b"templateButtonReplyMessage", "templateMessage", b"templateMessage", "videoMessage", b"videoMessage", "viewOnceMessage", b"viewOnceMessage", "viewOnceMessageV2", b"viewOnceMessageV2", "viewOnceMessageV2Extension", b"viewOnceMessageV2Extension", "vpcRequestMessage", b"vpcRequestMessage"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["acp2SettingMessage", b"acp2SettingMessage", "albumMessage", b"albumMessage", "associatedChildMessage", b"associatedChildMessage", "audioMessage", b"audioMessage", "audioStickerMessage", b"audioStickerMessage", "audioStickerPackMessage", b"audioStickerPackMessage", "bcallMessage", b"bcallMessage", "botForwardedMessage", b"botForwardedMessage", "botGroupParticipantMessage", b"botGroupParticipantMessage", "botInvokeMessage", b"botInvokeMessage", "botPlatformRegistrationSuccessMessage", b"botPlatformRegistrationSuccessMessage", "botTaskMessage", b"botTaskMessage", "buttonsMessage", b"buttonsMessage", "buttonsResponseMessage", b"buttonsResponseMessage", "call", b"call", "callLogMesssage", b"callLogMesssage", "cancelPaymentRequestMessage", b"cancelPaymentRequestMessage", "chat", b"chat", "commentMessage", b"commentMessage", "conditionalRevealMessage", b"conditionalRevealMessage", "contactMessage", b"contactMessage", "contactsArrayMessage", b"contactsArrayMessage", "conversation", b"conversation", "declinePaymentRequestMessage", b"declinePaymentRequestMessage", "deviceSentMessage", b"deviceSentMessage", "documentMessage", b"documentMessage", "documentWithCaptionMessage", b"documentWithCaptionMessage", "editedMessage", b"editedMessage", "encCommentMessage", b"encCommentMessage", "encEventResponseMessage", b"encEventResponseMessage", "encReactionMessage", b"encReactionMessage", "ephemeralMessage", b"ephemeralMessage", "eventCoverImage", b"eventCoverImage", "eventInviteMessage", b"eventInviteMessage", "eventMessage", b"eventMessage", "extendedTextMessage", b"extendedTextMessage", "fastRatchetKeySenderKeyDistributionMessage", b"fastRatchetKeySenderKeyDistributionMessage", "groupInviteMessage", b"groupInviteMessage", "groupMentionedMessage", b"groupMentionedMessage", "groupRootKeyShare", b"groupRootKeyShare", "groupStatusMentionMessage", b"groupStatusMentionMessage", "groupStatusMessage", b"groupStatusMessage", "groupStatusMessageV2", b"groupStatusMessageV2", "highlyStructuredMessage", b"highlyStructuredMessage", "imageMessage", b"imageMessage", "instantImageMessage", b"instantImageMessage", "instantVideoMessage", b"instantVideoMessage", "interactiveMessage", b"interactiveMessage", "interactiveResponseMessage", b"interactiveResponseMessage", "invoiceMessage", b"invoiceMessage", "keepInChatMessage", b"keepInChatMessage", "limitSharingMessage", b"limitSharingMessage", "listMessage", b"listMessage", "listResponseMessage", b"listResponseMessage", "liveLocationMessage", b"liveLocationMessage", "locationMessage", b"locationMessage", "lottieStickerMessage", b"lottieStickerMessage", "messageContextInfo", b"messageContextInfo", "messageHistoryBundle", b"messageHistoryBundle", "messageHistoryNotice", b"messageHistoryNotice", "musicMessage", b"musicMessage", "newsletterAdminInviteMessage", b"newsletterAdminInviteMessage", "newsletterAdminProfileMessage", b"newsletterAdminProfileMessage", "newsletterAdminProfileStatusMessage", b"newsletterAdminProfileStatusMessage", "newsletterFollowerInviteMessageV2", b"newsletterFollowerInviteMessageV2", "newsletterScheduledMessage", b"newsletterScheduledMessage", "orderMessage", b"orderMessage", "paymentDetailsMessage", b"paymentDetailsMessage", "paymentInviteMessage", b"paymentInviteMessage", "paymentReminderMessage", b"paymentReminderMessage", "pinInChatMessage", b"pinInChatMessage", "placeholderMessage", b"placeholderMessage", "pollAddOptionMessage", b"pollAddOptionMessage", "pollCreationMessage", b"pollCreationMessage", "pollCreationMessageV2", b"pollCreationMessageV2", "pollCreationMessageV3", b"pollCreationMessageV3", "pollCreationMessageV4", b"pollCreationMessageV4", "pollCreationMessageV5", b"pollCreationMessageV5", "pollCreationMessageV6", b"pollCreationMessageV6", "pollCreationOptionImageMessage", b"pollCreationOptionImageMessage", "pollResultSnapshotMessage", b"pollResultSnapshotMessage", "pollResultSnapshotMessageV3", b"pollResultSnapshotMessageV3", "pollUpdateMessage", b"pollUpdateMessage", "productMessage", b"productMessage", "protocolMessage", b"protocolMessage", "ptvMessage", b"ptvMessage", "questionMessage", b"questionMessage", "questionReplyMessage", b"questionReplyMessage", "questionResponseMessage", b"questionResponseMessage", "reactionMessage", b"reactionMessage", "requestLocationMessage", b"requestLocationMessage", "requestLocationUpdateMessage", b"requestLocationUpdateMessage", "requestPaymentMessage", b"requestPaymentMessage", "requestPhoneNumberMessage", b"requestPhoneNumberMessage", "richResponseMessage", b"richResponseMessage", "rootSecretDistributeMessage", b"rootSecretDistributeMessage", "scheduledCallCreationMessage", b"scheduledCallCreationMessage", "scheduledCallEditMessage", b"scheduledCallEditMessage", "secretEncryptedMessage", b"secretEncryptedMessage", "sendPaymentMessage", b"sendPaymentMessage", "senderKeyDistributionMessage", b"senderKeyDistributionMessage", "splitPaymentMessage", b"splitPaymentMessage", "splitPaymentUpdateMessage", b"splitPaymentUpdateMessage", "spoilerMessage", b"spoilerMessage", "statusAddYours", b"statusAddYours", "statusLinkPreviewMetadata", b"statusLinkPreviewMetadata", "statusMentionMessage", b"statusMentionMessage", "statusNotificationMessage", b"statusNotificationMessage", "statusQuestionAnswerMessage", b"statusQuestionAnswerMessage", "statusQuotedMessage", b"statusQuotedMessage", "statusStickerInteractionMessage", b"statusStickerInteractionMessage", "stickerMessage", b"stickerMessage", "stickerPackMessage", b"stickerPackMessage", "stickerSyncRmrMessage", b"stickerSyncRmrMessage", "templateButtonReplyMessage", b"templateButtonReplyMessage", "templateMessage", b"templateMessage", "videoMessage", b"videoMessage", "viewOnceMessage", b"viewOnceMessage", "viewOnceMessageV2", b"viewOnceMessageV2", "viewOnceMessageV2Extension", b"viewOnceMessageV2Extension", "vpcRequestMessage", b"vpcRequestMessage"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["acp2SettingMessage", b"acp2SettingMessage", "albumMessage", b"albumMessage", "associatedChildMessage", b"associatedChildMessage", "audioMessage", b"audioMessage", "audioStickerMessage", b"audioStickerMessage", "bcallMessage", b"bcallMessage", "botForwardedMessage", b"botForwardedMessage", "botGroupParticipantMessage", b"botGroupParticipantMessage", "botInvokeMessage", b"botInvokeMessage", "botPlatformRegistrationSuccessMessage", b"botPlatformRegistrationSuccessMessage", "botTaskMessage", b"botTaskMessage", "buttonsMessage", b"buttonsMessage", "buttonsResponseMessage", b"buttonsResponseMessage", "call", b"call", "callLogMesssage", b"callLogMesssage", "cancelPaymentRequestMessage", b"cancelPaymentRequestMessage", "chat", b"chat", "commentMessage", b"commentMessage", "conditionalRevealMessage", b"conditionalRevealMessage", "contactMessage", b"contactMessage", "contactsArrayMessage", b"contactsArrayMessage", "conversation", b"conversation", "declinePaymentRequestMessage", b"declinePaymentRequestMessage", "deviceSentMessage", b"deviceSentMessage", "documentMessage", b"documentMessage", "documentWithCaptionMessage", b"documentWithCaptionMessage", "editedMessage", b"editedMessage", "encCommentMessage", b"encCommentMessage", "encEventResponseMessage", b"encEventResponseMessage", "encReactionMessage", b"encReactionMessage", "ephemeralMessage", b"ephemeralMessage", "eventCoverImage", b"eventCoverImage", "eventInviteMessage", b"eventInviteMessage", "eventMessage", b"eventMessage", "extendedTextMessage", b"extendedTextMessage", "fastRatchetKeySenderKeyDistributionMessage", b"fastRatchetKeySenderKeyDistributionMessage", "groupInviteMessage", b"groupInviteMessage", "groupMentionedMessage", b"groupMentionedMessage", "groupRootKeyShare", b"groupRootKeyShare", "groupStatusMentionMessage", b"groupStatusMentionMessage", "groupStatusMessage", b"groupStatusMessage", "groupStatusMessageV2", b"groupStatusMessageV2", "highlyStructuredMessage", b"highlyStructuredMessage", "imageMessage", b"imageMessage", "instantImageMessage", b"instantImageMessage", "instantVideoMessage", b"instantVideoMessage", "interactiveMessage", b"interactiveMessage", "interactiveResponseMessage", b"interactiveResponseMessage", "invoiceMessage", b"invoiceMessage", "keepInChatMessage", b"keepInChatMessage", "limitSharingMessage", b"limitSharingMessage", "listMessage", b"listMessage", "listResponseMessage", b"listResponseMessage", "liveLocationMessage", b"liveLocationMessage", "locationMessage", b"locationMessage", "lottieStickerMessage", b"lottieStickerMessage", "messageContextInfo", b"messageContextInfo", "messageHistoryBundle", b"messageHistoryBundle", "messageHistoryNotice", b"messageHistoryNotice", "musicMessage", b"musicMessage", "newsletterAdminInviteMessage", b"newsletterAdminInviteMessage", "newsletterAdminProfileMessage", b"newsletterAdminProfileMessage", "newsletterAdminProfileStatusMessage", b"newsletterAdminProfileStatusMessage", "newsletterFollowerInviteMessageV2", b"newsletterFollowerInviteMessageV2", "newsletterScheduledMessage", b"newsletterScheduledMessage", "orderMessage", b"orderMessage", "paymentDetailsMessage", b"paymentDetailsMessage", "paymentInviteMessage", b"paymentInviteMessage", "paymentReminderMessage", b"paymentReminderMessage", "pinInChatMessage", b"pinInChatMessage", "placeholderMessage", b"placeholderMessage", "pollAddOptionMessage", b"pollAddOptionMessage", "pollCreationMessage", b"pollCreationMessage", "pollCreationMessageV2", b"pollCreationMessageV2", "pollCreationMessageV3", b"pollCreationMessageV3", "pollCreationMessageV4", b"pollCreationMessageV4", "pollCreationMessageV5", b"pollCreationMessageV5", "pollCreationMessageV6", b"pollCreationMessageV6", "pollCreationOptionImageMessage", b"pollCreationOptionImageMessage", "pollResultSnapshotMessage", b"pollResultSnapshotMessage", "pollResultSnapshotMessageV3", b"pollResultSnapshotMessageV3", "pollUpdateMessage", b"pollUpdateMessage", "productMessage", b"productMessage", "protocolMessage", b"protocolMessage", "ptvMessage", b"ptvMessage", "questionMessage", b"questionMessage", "questionReplyMessage", b"questionReplyMessage", "questionResponseMessage", b"questionResponseMessage", "reactionMessage", b"reactionMessage", "requestLocationMessage", b"requestLocationMessage", "requestLocationUpdateMessage", b"requestLocationUpdateMessage", "requestPaymentMessage", b"requestPaymentMessage", "requestPhoneNumberMessage", b"requestPhoneNumberMessage", "richResponseMessage", b"richResponseMessage", "rootSecretDistributeMessage", b"rootSecretDistributeMessage", "scheduledCallCreationMessage", b"scheduledCallCreationMessage", "scheduledCallEditMessage", b"scheduledCallEditMessage", "secretEncryptedMessage", b"secretEncryptedMessage", "sendPaymentMessage", b"sendPaymentMessage", "senderKeyDistributionMessage", b"senderKeyDistributionMessage", "splitPaymentMessage", b"splitPaymentMessage", "splitPaymentUpdateMessage", b"splitPaymentUpdateMessage", "spoilerMessage", b"spoilerMessage", "statusAddYours", b"statusAddYours", "statusLinkPreviewMetadata", b"statusLinkPreviewMetadata", "statusMentionMessage", b"statusMentionMessage", "statusNotificationMessage", b"statusNotificationMessage", "statusQuestionAnswerMessage", b"statusQuestionAnswerMessage", "statusQuotedMessage", b"statusQuotedMessage", "statusStickerInteractionMessage", b"statusStickerInteractionMessage", "stickerMessage", b"stickerMessage", "stickerPackMessage", b"stickerPackMessage", "stickerSyncRmrMessage", b"stickerSyncRmrMessage", "templateButtonReplyMessage", b"templateButtonReplyMessage", "templateMessage", b"templateMessage", "videoMessage", b"videoMessage", "viewOnceMessage", b"viewOnceMessage", "viewOnceMessageV2", b"viewOnceMessageV2", "viewOnceMessageV2Extension", b"viewOnceMessageV2Extension", "vpcRequestMessage", b"vpcRequestMessage"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["acp2SettingMessage", b"acp2SettingMessage", "albumMessage", b"albumMessage", "associatedChildMessage", b"associatedChildMessage", "audioMessage", b"audioMessage", "audioStickerMessage", b"audioStickerMessage", "audioStickerPackMessage", b"audioStickerPackMessage", "bcallMessage", b"bcallMessage", "botForwardedMessage", b"botForwardedMessage", "botGroupParticipantMessage", b"botGroupParticipantMessage", "botInvokeMessage", b"botInvokeMessage", "botPlatformRegistrationSuccessMessage", b"botPlatformRegistrationSuccessMessage", "botTaskMessage", b"botTaskMessage", "buttonsMessage", b"buttonsMessage", "buttonsResponseMessage", b"buttonsResponseMessage", "call", b"call", "callLogMesssage", b"callLogMesssage", "cancelPaymentRequestMessage", b"cancelPaymentRequestMessage", "chat", b"chat", "commentMessage", b"commentMessage", "conditionalRevealMessage", b"conditionalRevealMessage", "contactMessage", b"contactMessage", "contactsArrayMessage", b"contactsArrayMessage", "conversation", b"conversation", "declinePaymentRequestMessage", b"declinePaymentRequestMessage", "deviceSentMessage", b"deviceSentMessage", "documentMessage", b"documentMessage", "documentWithCaptionMessage", b"documentWithCaptionMessage", "editedMessage", b"editedMessage", "encCommentMessage", b"encCommentMessage", "encEventResponseMessage", b"encEventResponseMessage", "encReactionMessage", b"encReactionMessage", "ephemeralMessage", b"ephemeralMessage", "eventCoverImage", b"eventCoverImage", "eventInviteMessage", b"eventInviteMessage", "eventMessage", b"eventMessage", "extendedTextMessage", b"extendedTextMessage", "fastRatchetKeySenderKeyDistributionMessage", b"fastRatchetKeySenderKeyDistributionMessage", "groupInviteMessage", b"groupInviteMessage", "groupMentionedMessage", b"groupMentionedMessage", "groupRootKeyShare", b"groupRootKeyShare", "groupStatusMentionMessage", b"groupStatusMentionMessage", "groupStatusMessage", b"groupStatusMessage", "groupStatusMessageV2", b"groupStatusMessageV2", "highlyStructuredMessage", b"highlyStructuredMessage", "imageMessage", b"imageMessage", "instantImageMessage", b"instantImageMessage", "instantVideoMessage", b"instantVideoMessage", "interactiveMessage", b"interactiveMessage", "interactiveResponseMessage", b"interactiveResponseMessage", "invoiceMessage", b"invoiceMessage", "keepInChatMessage", b"keepInChatMessage", "limitSharingMessage", b"limitSharingMessage", "listMessage", b"listMessage", "listResponseMessage", b"listResponseMessage", "liveLocationMessage", b"liveLocationMessage", "locationMessage", b"locationMessage", "lottieStickerMessage", b"lottieStickerMessage", "messageContextInfo", b"messageContextInfo", "messageHistoryBundle", b"messageHistoryBundle", "messageHistoryNotice", b"messageHistoryNotice", "musicMessage", b"musicMessage", "newsletterAdminInviteMessage", b"newsletterAdminInviteMessage", "newsletterAdminProfileMessage", b"newsletterAdminProfileMessage", "newsletterAdminProfileStatusMessage", b"newsletterAdminProfileStatusMessage", "newsletterFollowerInviteMessageV2", b"newsletterFollowerInviteMessageV2", "newsletterScheduledMessage", b"newsletterScheduledMessage", "orderMessage", b"orderMessage", "paymentDetailsMessage", b"paymentDetailsMessage", "paymentInviteMessage", b"paymentInviteMessage", "paymentReminderMessage", b"paymentReminderMessage", "pinInChatMessage", b"pinInChatMessage", "placeholderMessage", b"placeholderMessage", "pollAddOptionMessage", b"pollAddOptionMessage", "pollCreationMessage", b"pollCreationMessage", "pollCreationMessageV2", b"pollCreationMessageV2", "pollCreationMessageV3", b"pollCreationMessageV3", "pollCreationMessageV4", b"pollCreationMessageV4", "pollCreationMessageV5", b"pollCreationMessageV5", "pollCreationMessageV6", b"pollCreationMessageV6", "pollCreationOptionImageMessage", b"pollCreationOptionImageMessage", "pollResultSnapshotMessage", b"pollResultSnapshotMessage", "pollResultSnapshotMessageV3", b"pollResultSnapshotMessageV3", "pollUpdateMessage", b"pollUpdateMessage", "productMessage", b"productMessage", "protocolMessage", b"protocolMessage", "ptvMessage", b"ptvMessage", "questionMessage", b"questionMessage", "questionReplyMessage", b"questionReplyMessage", "questionResponseMessage", b"questionResponseMessage", "reactionMessage", b"reactionMessage", "requestLocationMessage", b"requestLocationMessage", "requestLocationUpdateMessage", b"requestLocationUpdateMessage", "requestPaymentMessage", b"requestPaymentMessage", "requestPhoneNumberMessage", b"requestPhoneNumberMessage", "richResponseMessage", b"richResponseMessage", "rootSecretDistributeMessage", b"rootSecretDistributeMessage", "scheduledCallCreationMessage", b"scheduledCallCreationMessage", "scheduledCallEditMessage", b"scheduledCallEditMessage", "secretEncryptedMessage", b"secretEncryptedMessage", "sendPaymentMessage", b"sendPaymentMessage", "senderKeyDistributionMessage", b"senderKeyDistributionMessage", "splitPaymentMessage", b"splitPaymentMessage", "splitPaymentUpdateMessage", b"splitPaymentUpdateMessage", "spoilerMessage", b"spoilerMessage", "statusAddYours", b"statusAddYours", "statusLinkPreviewMetadata", b"statusLinkPreviewMetadata", "statusMentionMessage", b"statusMentionMessage", "statusNotificationMessage", b"statusNotificationMessage", "statusQuestionAnswerMessage", b"statusQuestionAnswerMessage", "statusQuotedMessage", b"statusQuotedMessage", "statusStickerInteractionMessage", b"statusStickerInteractionMessage", "stickerMessage", b"stickerMessage", "stickerPackMessage", b"stickerPackMessage", "stickerSyncRmrMessage", b"stickerSyncRmrMessage", "templateButtonReplyMessage", b"templateButtonReplyMessage", "templateMessage", b"templateMessage", "videoMessage", b"videoMessage", "viewOnceMessage", b"viewOnceMessage", "viewOnceMessageV2", b"viewOnceMessageV2", "viewOnceMessageV2Extension", b"viewOnceMessageV2Extension", "vpcRequestMessage", b"vpcRequestMessage"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -7343,17 +7627,20 @@ class PollCreationMessage(_message.Message):
 
         OPTIONNAME_FIELD_NUMBER: _builtins.int
         OPTIONHASH_FIELD_NUMBER: _builtins.int
+        OPTIONDATETIME_FIELD_NUMBER: _builtins.int
         optionName: _builtins.str
         optionHash: _builtins.str
+        optionDatetime: _builtins.int
         def __init__(
             self,
             *,
             optionName: _builtins.str | None = ...,
             optionHash: _builtins.str | None = ...,
+            optionDatetime: _builtins.int | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["optionHash", b"optionHash", "optionName", b"optionName"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["optionDatetime", b"optionDatetime", "optionHash", b"optionHash", "optionName", b"optionName"]  # noqa: Y015
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["optionHash", b"optionHash", "optionName", b"optionName"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["optionDatetime", b"optionDatetime", "optionHash", b"optionHash", "optionName", b"optionName"]  # noqa: Y015
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -7368,6 +7655,7 @@ class PollCreationMessage(_message.Message):
     ENDTIME_FIELD_NUMBER: _builtins.int
     HIDEPARTICIPANTNAME_FIELD_NUMBER: _builtins.int
     ALLOWADDOPTION_FIELD_NUMBER: _builtins.int
+    SHUFFLEOPTIONS_FIELD_NUMBER: _builtins.int
     encKey: _builtins.bytes
     name: _builtins.str
     selectableOptionsCount: _builtins.int
@@ -7376,6 +7664,7 @@ class PollCreationMessage(_message.Message):
     endTime: _builtins.int
     hideParticipantName: _builtins.bool
     allowAddOption: _builtins.bool
+    shuffleOptions: _builtins.bool
     @_builtins.property
     def options(self) -> _containers.RepeatedCompositeFieldContainer[Global___PollCreationMessage.Option]: ...
     @_builtins.property
@@ -7396,10 +7685,11 @@ class PollCreationMessage(_message.Message):
         endTime: _builtins.int | None = ...,
         hideParticipantName: _builtins.bool | None = ...,
         allowAddOption: _builtins.bool | None = ...,
+        shuffleOptions: _builtins.bool | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["allowAddOption", b"allowAddOption", "contextInfo", b"contextInfo", "correctAnswer", b"correctAnswer", "encKey", b"encKey", "endTime", b"endTime", "hideParticipantName", b"hideParticipantName", "name", b"name", "pollContentType", b"pollContentType", "pollType", b"pollType", "selectableOptionsCount", b"selectableOptionsCount"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["allowAddOption", b"allowAddOption", "contextInfo", b"contextInfo", "correctAnswer", b"correctAnswer", "encKey", b"encKey", "endTime", b"endTime", "hideParticipantName", b"hideParticipantName", "name", b"name", "pollContentType", b"pollContentType", "pollType", b"pollType", "selectableOptionsCount", b"selectableOptionsCount", "shuffleOptions", b"shuffleOptions"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["allowAddOption", b"allowAddOption", "contextInfo", b"contextInfo", "correctAnswer", b"correctAnswer", "encKey", b"encKey", "endTime", b"endTime", "hideParticipantName", b"hideParticipantName", "name", b"name", "options", b"options", "pollContentType", b"pollContentType", "pollType", b"pollType", "selectableOptionsCount", b"selectableOptionsCount"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["allowAddOption", b"allowAddOption", "contextInfo", b"contextInfo", "correctAnswer", b"correctAnswer", "encKey", b"encKey", "endTime", b"endTime", "hideParticipantName", b"hideParticipantName", "name", b"name", "options", b"options", "pollContentType", b"pollContentType", "pollType", b"pollType", "selectableOptionsCount", b"selectableOptionsCount", "shuffleOptions", b"shuffleOptions"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -8183,6 +8473,7 @@ class SendPaymentMessage(_message.Message):
     REQUESTMESSAGEKEY_FIELD_NUMBER: _builtins.int
     BACKGROUND_FIELD_NUMBER: _builtins.int
     TRANSACTIONDATA_FIELD_NUMBER: _builtins.int
+    GIFT_FIELD_NUMBER: _builtins.int
     transactionData: _builtins.str
     @_builtins.property
     def noteMessage(self) -> Global___Message: ...
@@ -8190,6 +8481,8 @@ class SendPaymentMessage(_message.Message):
     def requestMessageKey(self) -> _WACommon_pb2.MessageKey: ...
     @_builtins.property
     def background(self) -> Global___PaymentBackground: ...
+    @_builtins.property
+    def gift(self) -> Global___PaymentGift: ...
     def __init__(
         self,
         *,
@@ -8197,10 +8490,11 @@ class SendPaymentMessage(_message.Message):
         requestMessageKey: _WACommon_pb2.MessageKey | None = ...,
         background: Global___PaymentBackground | None = ...,
         transactionData: _builtins.str | None = ...,
+        gift: Global___PaymentGift | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["background", b"background", "noteMessage", b"noteMessage", "requestMessageKey", b"requestMessageKey", "transactionData", b"transactionData"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["background", b"background", "gift", b"gift", "noteMessage", b"noteMessage", "requestMessageKey", b"requestMessageKey", "transactionData", b"transactionData"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["background", b"background", "noteMessage", b"noteMessage", "requestMessageKey", b"requestMessageKey", "transactionData", b"transactionData"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["background", b"background", "gift", b"gift", "noteMessage", b"noteMessage", "requestMessageKey", b"requestMessageKey", "transactionData", b"transactionData"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -8238,15 +8532,18 @@ class InitialSecurityNotificationSettingSync(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
     SECURITYNOTIFICATIONENABLED_FIELD_NUMBER: _builtins.int
+    INITIALAPPTHEME_FIELD_NUMBER: _builtins.int
     securityNotificationEnabled: _builtins.bool
+    initialAppTheme: _builtins.int
     def __init__(
         self,
         *,
         securityNotificationEnabled: _builtins.bool | None = ...,
+        initialAppTheme: _builtins.int | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["securityNotificationEnabled", b"securityNotificationEnabled"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["initialAppTheme", b"initialAppTheme", "securityNotificationEnabled", b"securityNotificationEnabled"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["securityNotificationEnabled", b"securityNotificationEnabled"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["initialAppTheme", b"initialAppTheme", "securityNotificationEnabled", b"securityNotificationEnabled"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -8805,6 +9102,31 @@ class MarkAsVerifiedAction(_message.Message):
 Global___MarkAsVerifiedAction: _TypeAlias = MarkAsVerifiedAction  # noqa: Y015
 
 @_typing.final
+class CompanionRecoveryKeyDistribution(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    PRIMARYRECOVERYPUBKEY_FIELD_NUMBER: _builtins.int
+    RECOVERYKEYDISTRIBUTIONTIMESTAMP_FIELD_NUMBER: _builtins.int
+    PRIMARYRECOVERYKEMPUBKEY_FIELD_NUMBER: _builtins.int
+    primaryRecoveryPubKey: _builtins.bytes
+    recoveryKeyDistributionTimestamp: _builtins.int
+    primaryRecoveryKemPubKey: _builtins.bytes
+    def __init__(
+        self,
+        *,
+        primaryRecoveryPubKey: _builtins.bytes | None = ...,
+        recoveryKeyDistributionTimestamp: _builtins.int | None = ...,
+        primaryRecoveryKemPubKey: _builtins.bytes | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["primaryRecoveryKemPubKey", b"primaryRecoveryKemPubKey", "primaryRecoveryPubKey", b"primaryRecoveryPubKey", "recoveryKeyDistributionTimestamp", b"recoveryKeyDistributionTimestamp"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["primaryRecoveryKemPubKey", b"primaryRecoveryKemPubKey", "primaryRecoveryPubKey", b"primaryRecoveryPubKey", "recoveryKeyDistributionTimestamp", b"recoveryKeyDistributionTimestamp"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___CompanionRecoveryKeyDistribution: _TypeAlias = CompanionRecoveryKeyDistribution  # noqa: Y015
+
+@_typing.final
 class Chat(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
@@ -8830,6 +9152,29 @@ Global___Chat: _TypeAlias = Chat  # noqa: Y015
 class Call(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
+    @_typing.final
+    class ReasonForCalling(_message.Message):
+        DESCRIPTOR: _descriptor.Descriptor
+
+        CALLID_FIELD_NUMBER: _builtins.int
+        REVISION_FIELD_NUMBER: _builtins.int
+        REASON_FIELD_NUMBER: _builtins.int
+        callID: _builtins.str
+        revision: _builtins.int
+        reason: _builtins.str
+        def __init__(
+            self,
+            *,
+            callID: _builtins.str | None = ...,
+            revision: _builtins.int | None = ...,
+            reason: _builtins.str | None = ...,
+        ) -> None: ...
+        _HasFieldArgType: _TypeAlias = _typing.Literal["callID", b"callID", "reason", b"reason", "revision", b"revision"]  # noqa: Y015
+        def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["callID", b"callID", "reason", b"reason", "revision", b"revision"]  # noqa: Y015
+        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def WhichOneof(self, oneof_group: _Never) -> None: ...
+
     CALLKEY_FIELD_NUMBER: _builtins.int
     CONVERSIONSOURCE_FIELD_NUMBER: _builtins.int
     CONVERSIONDATA_FIELD_NUMBER: _builtins.int
@@ -8842,6 +9187,7 @@ class Call(_message.Message):
     MESSAGECONTEXTINFO_FIELD_NUMBER: _builtins.int
     CALLENTRYPOINT_FIELD_NUMBER: _builtins.int
     CALLREASON_FIELD_NUMBER: _builtins.int
+    REASONFORCALLING_FIELD_NUMBER: _builtins.int
     callKey: _builtins.bytes
     conversionSource: _builtins.str
     conversionData: _builtins.bytes
@@ -8856,6 +9202,8 @@ class Call(_message.Message):
     def contextInfo(self) -> Global___ContextInfo: ...
     @_builtins.property
     def messageContextInfo(self) -> Global___MessageContextInfo: ...
+    @_builtins.property
+    def reasonForCalling(self) -> Global___Call.ReasonForCalling: ...
     def __init__(
         self,
         *,
@@ -8871,10 +9219,11 @@ class Call(_message.Message):
         messageContextInfo: Global___MessageContextInfo | None = ...,
         callEntryPoint: _builtins.int | None = ...,
         callReason: _builtins.str | None = ...,
+        reasonForCalling: Global___Call.ReasonForCalling | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["callEntryPoint", b"callEntryPoint", "callKey", b"callKey", "callReason", b"callReason", "contextInfo", b"contextInfo", "conversionData", b"conversionData", "conversionDelaySeconds", b"conversionDelaySeconds", "conversionSource", b"conversionSource", "ctwaPayload", b"ctwaPayload", "ctwaSignals", b"ctwaSignals", "deeplinkPayload", b"deeplinkPayload", "messageContextInfo", b"messageContextInfo", "nativeFlowCallButtonPayload", b"nativeFlowCallButtonPayload"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["callEntryPoint", b"callEntryPoint", "callKey", b"callKey", "callReason", b"callReason", "contextInfo", b"contextInfo", "conversionData", b"conversionData", "conversionDelaySeconds", b"conversionDelaySeconds", "conversionSource", b"conversionSource", "ctwaPayload", b"ctwaPayload", "ctwaSignals", b"ctwaSignals", "deeplinkPayload", b"deeplinkPayload", "messageContextInfo", b"messageContextInfo", "nativeFlowCallButtonPayload", b"nativeFlowCallButtonPayload", "reasonForCalling", b"reasonForCalling"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["callEntryPoint", b"callEntryPoint", "callKey", b"callKey", "callReason", b"callReason", "contextInfo", b"contextInfo", "conversionData", b"conversionData", "conversionDelaySeconds", b"conversionDelaySeconds", "conversionSource", b"conversionSource", "ctwaPayload", b"ctwaPayload", "ctwaSignals", b"ctwaSignals", "deeplinkPayload", b"deeplinkPayload", "messageContextInfo", b"messageContextInfo", "nativeFlowCallButtonPayload", b"nativeFlowCallButtonPayload"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["callEntryPoint", b"callEntryPoint", "callKey", b"callKey", "callReason", b"callReason", "contextInfo", b"contextInfo", "conversionData", b"conversionData", "conversionDelaySeconds", b"conversionDelaySeconds", "conversionSource", b"conversionSource", "ctwaPayload", b"ctwaPayload", "ctwaSignals", b"ctwaSignals", "deeplinkPayload", b"deeplinkPayload", "messageContextInfo", b"messageContextInfo", "nativeFlowCallButtonPayload", b"nativeFlowCallButtonPayload", "reasonForCalling", b"reasonForCalling"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -8900,6 +9249,7 @@ class AudioMessage(_message.Message):
     BACKGROUNDARGB_FIELD_NUMBER: _builtins.int
     VIEWONCE_FIELD_NUMBER: _builtins.int
     ACCESSIBILITYLABEL_FIELD_NUMBER: _builtins.int
+    CAPTION_FIELD_NUMBER: _builtins.int
     URL: _builtins.str
     mimetype: _builtins.str
     fileSHA256: _builtins.bytes
@@ -8915,6 +9265,7 @@ class AudioMessage(_message.Message):
     backgroundArgb: _builtins.int
     viewOnce: _builtins.bool
     accessibilityLabel: _builtins.str
+    caption: _builtins.str
     @_builtins.property
     def contextInfo(self) -> Global___ContextInfo: ...
     def __init__(
@@ -8936,10 +9287,11 @@ class AudioMessage(_message.Message):
         backgroundArgb: _builtins.int | None = ...,
         viewOnce: _builtins.bool | None = ...,
         accessibilityLabel: _builtins.str | None = ...,
+        caption: _builtins.str | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["PTT", b"PTT", "URL", b"URL", "accessibilityLabel", b"accessibilityLabel", "backgroundArgb", b"backgroundArgb", "contextInfo", b"contextInfo", "directPath", b"directPath", "fileEncSHA256", b"fileEncSHA256", "fileLength", b"fileLength", "fileSHA256", b"fileSHA256", "mediaKey", b"mediaKey", "mediaKeyTimestamp", b"mediaKeyTimestamp", "mimetype", b"mimetype", "seconds", b"seconds", "streamingSidecar", b"streamingSidecar", "viewOnce", b"viewOnce", "waveform", b"waveform"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["PTT", b"PTT", "URL", b"URL", "accessibilityLabel", b"accessibilityLabel", "backgroundArgb", b"backgroundArgb", "caption", b"caption", "contextInfo", b"contextInfo", "directPath", b"directPath", "fileEncSHA256", b"fileEncSHA256", "fileLength", b"fileLength", "fileSHA256", b"fileSHA256", "mediaKey", b"mediaKey", "mediaKeyTimestamp", b"mediaKeyTimestamp", "mimetype", b"mimetype", "seconds", b"seconds", "streamingSidecar", b"streamingSidecar", "viewOnce", b"viewOnce", "waveform", b"waveform"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["PTT", b"PTT", "URL", b"URL", "accessibilityLabel", b"accessibilityLabel", "backgroundArgb", b"backgroundArgb", "contextInfo", b"contextInfo", "directPath", b"directPath", "fileEncSHA256", b"fileEncSHA256", "fileLength", b"fileLength", "fileSHA256", b"fileSHA256", "mediaKey", b"mediaKey", "mediaKeyTimestamp", b"mediaKeyTimestamp", "mimetype", b"mimetype", "seconds", b"seconds", "streamingSidecar", b"streamingSidecar", "viewOnce", b"viewOnce", "waveform", b"waveform"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["PTT", b"PTT", "URL", b"URL", "accessibilityLabel", b"accessibilityLabel", "backgroundArgb", b"backgroundArgb", "caption", b"caption", "contextInfo", b"contextInfo", "directPath", b"directPath", "fileEncSHA256", b"fileEncSHA256", "fileLength", b"fileLength", "fileSHA256", b"fileSHA256", "mediaKey", b"mediaKey", "mediaKeyTimestamp", b"mediaKeyTimestamp", "mimetype", b"mimetype", "seconds", b"seconds", "streamingSidecar", b"streamingSidecar", "viewOnce", b"viewOnce", "waveform", b"waveform"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -9901,23 +10253,20 @@ class GroupRootKeyShareEntry(_message.Message):
 
     GROUPROOTKEY_FIELD_NUMBER: _builtins.int
     KEYID_FIELD_NUMBER: _builtins.int
-    EXPIRYTIMESTAMPMS_FIELD_NUMBER: _builtins.int
     CREATEDTIMESTAMPMS_FIELD_NUMBER: _builtins.int
     groupRootKey: _builtins.bytes
     keyID: _builtins.str
-    expiryTimestampMS: _builtins.int
     createdTimestampMS: _builtins.int
     def __init__(
         self,
         *,
         groupRootKey: _builtins.bytes | None = ...,
         keyID: _builtins.str | None = ...,
-        expiryTimestampMS: _builtins.int | None = ...,
         createdTimestampMS: _builtins.int | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["createdTimestampMS", b"createdTimestampMS", "expiryTimestampMS", b"expiryTimestampMS", "groupRootKey", b"groupRootKey", "keyID", b"keyID"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["createdTimestampMS", b"createdTimestampMS", "groupRootKey", b"groupRootKey", "keyID", b"keyID"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["createdTimestampMS", b"createdTimestampMS", "expiryTimestampMS", b"expiryTimestampMS", "groupRootKey", b"groupRootKey", "keyID", b"keyID"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["createdTimestampMS", b"createdTimestampMS", "groupRootKey", b"groupRootKey", "keyID", b"keyID"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 

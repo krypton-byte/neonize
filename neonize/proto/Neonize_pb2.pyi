@@ -1317,8 +1317,10 @@ class ReqCreateGroup(_message.Message):
     CREATEKEY_FIELD_NUMBER: _builtins.int
     GROUPPARENT_FIELD_NUMBER: _builtins.int
     GROUPLINKEDPARENT_FIELD_NUMBER: _builtins.int
+    MEMBERSHAREGROUPHISTORYMODE_FIELD_NUMBER: _builtins.int
     name: _builtins.str
     CreateKey: _builtins.str
+    MemberShareGroupHistoryMode: _builtins.str
     @_builtins.property
     def Participants(self) -> _containers.RepeatedCompositeFieldContainer[Global___JID]: ...
     @_builtins.property
@@ -1333,10 +1335,11 @@ class ReqCreateGroup(_message.Message):
         CreateKey: _builtins.str | None = ...,
         GroupParent: Global___GroupParent | None = ...,
         GroupLinkedParent: Global___GroupLinkedParent | None = ...,
+        MemberShareGroupHistoryMode: _builtins.str | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["CreateKey", b"CreateKey", "GroupLinkedParent", b"GroupLinkedParent", "GroupParent", b"GroupParent", "name", b"name"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["CreateKey", b"CreateKey", "GroupLinkedParent", b"GroupLinkedParent", "GroupParent", b"GroupParent", "MemberShareGroupHistoryMode", b"MemberShareGroupHistoryMode", "name", b"name"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["CreateKey", b"CreateKey", "GroupLinkedParent", b"GroupLinkedParent", "GroupParent", b"GroupParent", "Participants", b"Participants", "name", b"name"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["CreateKey", b"CreateKey", "GroupLinkedParent", b"GroupLinkedParent", "GroupParent", b"GroupParent", "MemberShareGroupHistoryMode", b"MemberShareGroupHistoryMode", "Participants", b"Participants", "name", b"name"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -5902,3 +5905,24 @@ class PairPasskeyError(_message.Message):
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
 Global___PairPasskeyError: _TypeAlias = PairPasskeyError  # noqa: Y015
+
+@_typing.final
+class PairCodeRefresh(_message.Message):
+    """77"""
+
+    DESCRIPTOR: _descriptor.Descriptor
+
+    FORCEMANUALREFRESH_FIELD_NUMBER: _builtins.int
+    ForceManualRefresh: _builtins.bool
+    def __init__(
+        self,
+        *,
+        ForceManualRefresh: _builtins.bool | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["ForceManualRefresh", b"ForceManualRefresh"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["ForceManualRefresh", b"ForceManualRefresh"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___PairCodeRefresh: _TypeAlias = PairCodeRefresh  # noqa: Y015

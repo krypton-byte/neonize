@@ -57,6 +57,9 @@ func DecodeReqCreateGroup(reqCreateGroup *defproto.ReqCreateGroup) whatsmeow.Req
 	if reqCreateGroup.GroupLinkedParent != nil {
 		new_type.GroupLinkedParent = DecodeGroupLinkedParent(reqCreateGroup.GroupLinkedParent)
 	}
+	if reqCreateGroup.MemberShareGroupHistoryMode != nil {
+		new_type.MemberShareGroupHistoryMode = types.GroupMemberShareGroupHistoryMode(*reqCreateGroup.MemberShareGroupHistoryMode)
+	}
 	return new_type
 }
 

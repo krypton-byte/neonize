@@ -3278,6 +3278,7 @@ class NewAClient:
         participants: list[JID] = [],
         linked_parent: GroupLinkedParent | None = None,
         group_parent: GroupParent | None = None,
+        member_share_group_history_mode: str | None = None,
     ) -> GroupInfo:
         """Create a new group.
 
@@ -3289,6 +3290,8 @@ class NewAClient:
         :type linked_parent: Optional[GroupLinkedParent], optional
         :param group_parent: Optional. Information about a parent group, if applicable. Defaults to None.
         :type group_parent: Optional[GroupParent], optional
+        :param member_share_group_history_mode: Optional. Group history sharing mode (``"admin_share"`` or ``"all_member_share"``). Defaults to None.
+        :type member_share_group_history_mode: Optional[str], optional
         :return: Information about the newly created group.
         :rtype: GroupInfo
         """
@@ -3301,6 +3304,8 @@ class NewAClient:
             group_info.GroupLinkedParent.MergeFrom(linked_parent)
         if group_parent:
             group_info.GroupParent.MergeFrom(group_parent)
+        if member_share_group_history_mode is not None:
+            group_info.MemberShareGroupHistoryMode = member_share_group_history_mode
         group_info_buf = group_info.SerializeToString()
         protobytes = await self.__client.CreateGroup(self.uuid, group_info_buf, len(group_info_buf))
         model = GetGroupInfoReturnFunction.FromString(protobytes)

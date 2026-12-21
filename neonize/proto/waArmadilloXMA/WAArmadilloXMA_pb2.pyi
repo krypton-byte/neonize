@@ -185,6 +185,8 @@ class ExtendedContentMessage(_message.Message):
         MSG_SUPERVISION_INVITE: ExtendedContentMessage._ExtendedContentType.ValueType  # 2068
         MSG_SOCIAL_CUE_MLE: ExtendedContentMessage._ExtendedContentType.ValueType  # 2069
         MSG_SOCIAL_CUE_POST: ExtendedContentMessage._ExtendedContentType.ValueType  # 2070
+        MSG_SPECTRA_GAME: ExtendedContentMessage._ExtendedContentType.ValueType  # 2071
+        MSG_HORIZON_GAMING_CHALLENGE: ExtendedContentMessage._ExtendedContentType.ValueType  # 2072
         RTC_AUDIO_CALL: ExtendedContentMessage._ExtendedContentType.ValueType  # 3000
         RTC_VIDEO_CALL: ExtendedContentMessage._ExtendedContentType.ValueType  # 3001
         RTC_MISSED_AUDIO_CALL: ExtendedContentMessage._ExtendedContentType.ValueType  # 3002
@@ -278,6 +280,8 @@ class ExtendedContentMessage(_message.Message):
     MSG_SUPERVISION_INVITE: ExtendedContentMessage.ExtendedContentType.ValueType  # 2068
     MSG_SOCIAL_CUE_MLE: ExtendedContentMessage.ExtendedContentType.ValueType  # 2069
     MSG_SOCIAL_CUE_POST: ExtendedContentMessage.ExtendedContentType.ValueType  # 2070
+    MSG_SPECTRA_GAME: ExtendedContentMessage.ExtendedContentType.ValueType  # 2071
+    MSG_HORIZON_GAMING_CHALLENGE: ExtendedContentMessage.ExtendedContentType.ValueType  # 2072
     RTC_AUDIO_CALL: ExtendedContentMessage.ExtendedContentType.ValueType  # 3000
     RTC_VIDEO_CALL: ExtendedContentMessage.ExtendedContentType.ValueType  # 3001
     RTC_MISSED_AUDIO_CALL: ExtendedContentMessage.ExtendedContentType.ValueType  # 3002

@@ -286,6 +286,7 @@ message ReqCreateGroup {
     required string CreateKey = 3;
     optional GroupParent GroupParent = 4;
     optional GroupLinkedParent GroupLinkedParent = 5;
+    optional string MemberShareGroupHistoryMode = 6;
 }
 message JIDArray {
     repeated JID JIDS = 1;
@@ -1287,4 +1288,7 @@ message PairPasskeyConfirmation { // 75
 message PairPasskeyError { // 76
     required string Error = 1;
     required bool Continuation = 2;
+}
+message PairCodeRefresh { // 77
+    required bool ForceManualRefresh = 1;
 }

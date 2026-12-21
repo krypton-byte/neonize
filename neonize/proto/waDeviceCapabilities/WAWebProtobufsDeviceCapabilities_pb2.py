@@ -24,7 +24,7 @@ _sym_db = _symbol_database.Default()
 
 
 
-DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n;waDeviceCapabilities/WAWebProtobufsDeviceCapabilities.proto\x12 WAWebProtobufsDeviceCapabilities\"\xb2\x14\n\x12\x44\x65viceCapabilities\x12g\n\x14\x63hatLockSupportLevel\x18\x01 \x01(\x0e\x32I.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.ChatLockSupportLevel\x12W\n\x0clidMigration\x18\x02 \x01(\x0b\x32\x41.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.LIDMigration\x12\x61\n\x11\x62usinessBroadcast\x18\x03 \x01(\x0b\x32\x46.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.BusinessBroadcast\x12Y\n\ruserHasAvatar\x18\x04 \x01(\x0b\x32\x42.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.UserHasAvatar\x12u\n\x1bmemberNameTagPrimarySupport\x18\x05 \x01(\x0e\x32P.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.MemberNameTagPrimarySupport\x12O\n\x08\x61iThread\x18\x06 \x01(\x0b\x32=.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.AiThread\x12]\n\x0f\x61iFbidMigration\x18\x07 \x01(\x0b\x32\x44.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.AiFbidMigration\x12\x61\n\x11\x62izAiSettingsSync\x18\x08 \x01(\x0b\x32\x46.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.BizAiSettingsSync\x12[\n\x0e\x63ontactRefresh\x18\t \x01(\x0b\x32\x43.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.ContactRefresh\x12\x63\n\x12reverseHistorySync\x18\n \x01(\x0b\x32G.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.ReverseHistorySync\x12o\n\x18newsletterChatsMigration\x18\x0b \x01(\x0b\x32M.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.NewsletterChatsMigration\x12o\n\x18hostWriteMutationSupport\x18\x0c \x01(\x0b\x32M.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.HostWriteMutationSupport\x12\x63\n\x12\x62izAiWebOnboarding\x18\r \x01(\x0b\x32G.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.BizAiWebOnboarding\x12\x63\n\x12phoneNumberSharing\x18\x0e \x01(\x0b\x32G.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.PhoneNumberSharing\x1a\xad\x01\n\x12ReverseHistorySync\x12h\n\x0f\x65nabledProducts\x18\x01 \x03(\x0e\x32O.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.ReverseHistorySync.Product\"-\n\x07Product\x12\x17\n\x13PRODUCT_UNSPECIFIED\x10\x00\x12\t\n\x05HATCH\x10\x01\x1a\x9b\x01\n\x08\x41iThread\x12`\n\x0csupportLevel\x18\x01 \x01(\x0e\x32J.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.AiThread.SupportLevel\"-\n\x0cSupportLevel\x12\x08\n\x04NONE\x10\x00\x12\t\n\x05INFRA\x10\x01\x12\x08\n\x04\x46ULL\x10\x02\x1a\x33\n\x12PhoneNumberSharing\x12\x1d\n\x15phoneSharingSupported\x18\x01 \x01(\x08\x1a%\n\x12\x42izAiWebOnboarding\x12\x0f\n\x07version\x18\x01 \x01(\r\x1a\x31\n\x18HostWriteMutationSupport\x12\x15\n\rmutationNames\x18\x01 \x03(\t\x1a\x62\n\x18NewsletterChatsMigration\x12\x19\n\x11\x65\x66\x66\x65\x63tiveMigrated\x18\x01 \x01(\x08\x12\x17\n\x0f\x63ountdownEndsAt\x18\x02 \x01(\x03\x12\x12\n\nrolledBack\x18\x03 \x01(\x08\x1a*\n\x0e\x43ontactRefresh\x12\x18\n\x10refreshSupported\x18\x01 \x01(\x08\x1a\x38\n\x11\x42izAiSettingsSync\x12#\n\x1bhandoffRemovalTimingEnabled\x18\x01 \x01(\x08\x1aK\n\x0f\x41iFbidMigration\x12 \n\x18\x63hatDbMigrationTimestamp\x18\x01 \x01(\x04\x12\x16\n\x0esupportVersion\x18\x02 \x01(\r\x1a&\n\rUserHasAvatar\x12\x15\n\ruserHasAvatar\x18\x01 \x01(\x08\x1a\xc5\x01\n\x11\x42usinessBroadcast\x12\x19\n\x11importListEnabled\x18\x01 \x01(\x08\x12\x1f\n\x17\x63ompanionSupportEnabled\x18\x02 \x01(\x08\x12\x1b\n\x13\x63\x61mpaignSyncEnabled\x18\x03 \x01(\x08\x12\x1b\n\x13insightsSyncEnabled\x18\x04 \x01(\x08\x12\x16\n\x0erecipientLimit\x18\x05 \x01(\x05\x12\"\n\x1aproCompanionSupportEnabled\x18\x06 \x01(\x08\x1a\x30\n\x0cLIDMigration\x12 \n\x18\x63hatDbMigrationTimestamp\x18\x01 \x01(\x04\"U\n\x1bMemberNameTagPrimarySupport\x12\x0c\n\x08\x44ISABLED\x10\x00\x12\x14\n\x10RECEIVER_ENABLED\x10\x01\x12\x12\n\x0eSENDER_ENABLED\x10\x02\"7\n\x14\x43hatLockSupportLevel\x12\x08\n\x04NONE\x10\x00\x12\x0b\n\x07MINIMAL\x10\x01\x12\x08\n\x04\x46ULL\x10\x02\x42\x30Z.go.mau.fi/whatsmeow/proto/waDeviceCapabilities')
+DESCRIPTOR = _descriptor_pool.Default().AddSerializedFile(b'\n;waDeviceCapabilities/WAWebProtobufsDeviceCapabilities.proto\x12 WAWebProtobufsDeviceCapabilities\"\xf1\x17\n\x12\x44\x65viceCapabilities\x12g\n\x14\x63hatLockSupportLevel\x18\x01 \x01(\x0e\x32I.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.ChatLockSupportLevel\x12W\n\x0clidMigration\x18\x02 \x01(\x0b\x32\x41.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.LIDMigration\x12\x61\n\x11\x62usinessBroadcast\x18\x03 \x01(\x0b\x32\x46.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.BusinessBroadcast\x12Y\n\ruserHasAvatar\x18\x04 \x01(\x0b\x32\x42.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.UserHasAvatar\x12u\n\x1bmemberNameTagPrimarySupport\x18\x05 \x01(\x0e\x32P.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.MemberNameTagPrimarySupport\x12O\n\x08\x61iThread\x18\x06 \x01(\x0b\x32=.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.AiThread\x12]\n\x0f\x61iFbidMigration\x18\x07 \x01(\x0b\x32\x44.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.AiFbidMigration\x12\x61\n\x11\x62izAiSettingsSync\x18\x08 \x01(\x0b\x32\x46.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.BizAiSettingsSync\x12[\n\x0e\x63ontactRefresh\x18\t \x01(\x0b\x32\x43.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.ContactRefresh\x12\x63\n\x12reverseHistorySync\x18\n \x01(\x0b\x32G.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.ReverseHistorySync\x12o\n\x18newsletterChatsMigration\x18\x0b \x01(\x0b\x32M.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.NewsletterChatsMigration\x12o\n\x18hostWriteMutationSupport\x18\x0c \x01(\x0b\x32M.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.HostWriteMutationSupport\x12\x63\n\x12\x62izAiWebOnboarding\x18\r \x01(\x0b\x32G.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.BizAiWebOnboarding\x12\x63\n\x12phoneNumberSharing\x18\x0e \x01(\x0b\x32G.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.PhoneNumberSharing\x12u\n\x1brecentConversationsOnDemand\x18\x0f \x01(\x0b\x32P.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.RecentConversationsOnDemand\x12_\n\x10\x61iMuseJarvisGzip\x18\x10 \x01(\x0b\x32\x45.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.AiMuseJarvisGzip\x12Q\n\tdraftSync\x18\x11 \x01(\x0b\x32>.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.DraftSync\x1a\xad\x01\n\x12ReverseHistorySync\x12h\n\x0f\x65nabledProducts\x18\x01 \x03(\x0e\x32O.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.ReverseHistorySync.Product\"-\n\x07Product\x12\x17\n\x13PRODUCT_UNSPECIFIED\x10\x00\x12\t\n\x05HATCH\x10\x01\x1a\x9b\x01\n\x08\x41iThread\x12`\n\x0csupportLevel\x18\x01 \x01(\x0e\x32J.WAWebProtobufsDeviceCapabilities.DeviceCapabilities.AiThread.SupportLevel\"-\n\x0cSupportLevel\x12\x08\n\x04NONE\x10\x00\x12\t\n\x05INFRA\x10\x01\x12\x08\n\x04\x46ULL\x10\x02\x1a\x1c\n\tDraftSync\x12\x0f\n\x07version\x18\x01 \x01(\r\x1a*\n\x10\x41iMuseJarvisGzip\x12\x16\n\x0esupportVersion\x18\x01 \x01(\r\x1a\x30\n\x1bRecentConversationsOnDemand\x12\x11\n\tsupported\x18\x01 \x01(\x08\x1a\x33\n\x12PhoneNumberSharing\x12\x1d\n\x15phoneSharingSupported\x18\x01 \x01(\x08\x1a%\n\x12\x42izAiWebOnboarding\x12\x0f\n\x07version\x18\x01 \x01(\r\x1a\x31\n\x18HostWriteMutationSupport\x12\x15\n\rmutationNames\x18\x01 \x03(\t\x1az\n\x18NewsletterChatsMigration\x12\x19\n\x11\x65\x66\x66\x65\x63tiveMigrated\x18\x01 \x01(\x08\x12\x17\n\x0f\x63ountdownEndsAt\x18\x02 \x01(\x03\x12\x12\n\nrolledBack\x18\x03 \x01(\x08\x12\x16\n\x0e\x63hannelsFolder\x18\x04 \x01(\x08\x1a*\n\x0e\x43ontactRefresh\x12\x18\n\x10refreshSupported\x18\x01 \x01(\x08\x1a\x38\n\x11\x42izAiSettingsSync\x12#\n\x1bhandoffRemovalTimingEnabled\x18\x01 \x01(\x08\x1aK\n\x0f\x41iFbidMigration\x12 \n\x18\x63hatDbMigrationTimestamp\x18\x01 \x01(\x04\x12\x16\n\x0esupportVersion\x18\x02 \x01(\r\x1a&\n\rUserHasAvatar\x12\x15\n\ruserHasAvatar\x18\x01 \x01(\x08\x1a\xc5\x01\n\x11\x42usinessBroadcast\x12\x19\n\x11importListEnabled\x18\x01 \x01(\x08\x12\x1f\n\x17\x63ompanionSupportEnabled\x18\x02 \x01(\x08\x12\x1b\n\x13\x63\x61mpaignSyncEnabled\x18\x03 \x01(\x08\x12\x1b\n\x13insightsSyncEnabled\x18\x04 \x01(\x08\x12\x16\n\x0erecipientLimit\x18\x05 \x01(\x05\x12\"\n\x1aproCompanionSupportEnabled\x18\x06 \x01(\x08\x1a\x30\n\x0cLIDMigration\x12 \n\x18\x63hatDbMigrationTimestamp\x18\x01 \x01(\x04\"U\n\x1bMemberNameTagPrimarySupport\x12\x0c\n\x08\x44ISABLED\x10\x00\x12\x14\n\x10RECEIVER_ENABLED\x10\x01\x12\x12\n\x0eSENDER_ENABLED\x10\x02\"7\n\x14\x43hatLockSupportLevel\x12\x08\n\x04NONE\x10\x00\x12\x0b\n\x07MINIMAL\x10\x01\x12\x08\n\x04\x46ULL\x10\x02\x42\x30Z.go.mau.fi/whatsmeow/proto/waDeviceCapabilities')
 
 _globals = globals()
 _builder.BuildMessageAndEnumDescriptors(DESCRIPTOR, _globals)
@@ -33,37 +33,43 @@ if not _descriptor._USE_C_DESCRIPTORS:
   _globals['DESCRIPTOR']._loaded_options = None
   _globals['DESCRIPTOR']._serialized_options = b'Z.go.mau.fi/whatsmeow/proto/waDeviceCapabilities'
   _globals['_DEVICECAPABILITIES']._serialized_start=98
-  _globals['_DEVICECAPABILITIES']._serialized_end=2708
-  _globals['_DEVICECAPABILITIES_REVERSEHISTORYSYNC']._serialized_start=1521
-  _globals['_DEVICECAPABILITIES_REVERSEHISTORYSYNC']._serialized_end=1694
-  _globals['_DEVICECAPABILITIES_REVERSEHISTORYSYNC_PRODUCT']._serialized_start=1649
-  _globals['_DEVICECAPABILITIES_REVERSEHISTORYSYNC_PRODUCT']._serialized_end=1694
-  _globals['_DEVICECAPABILITIES_AITHREAD']._serialized_start=1697
-  _globals['_DEVICECAPABILITIES_AITHREAD']._serialized_end=1852
-  _globals['_DEVICECAPABILITIES_AITHREAD_SUPPORTLEVEL']._serialized_start=1807
-  _globals['_DEVICECAPABILITIES_AITHREAD_SUPPORTLEVEL']._serialized_end=1852
-  _globals['_DEVICECAPABILITIES_PHONENUMBERSHARING']._serialized_start=1854
-  _globals['_DEVICECAPABILITIES_PHONENUMBERSHARING']._serialized_end=1905
-  _globals['_DEVICECAPABILITIES_BIZAIWEBONBOARDING']._serialized_start=1907
-  _globals['_DEVICECAPABILITIES_BIZAIWEBONBOARDING']._serialized_end=1944
-  _globals['_DEVICECAPABILITIES_HOSTWRITEMUTATIONSUPPORT']._serialized_start=1946
-  _globals['_DEVICECAPABILITIES_HOSTWRITEMUTATIONSUPPORT']._serialized_end=1995
-  _globals['_DEVICECAPABILITIES_NEWSLETTERCHATSMIGRATION']._serialized_start=1997
-  _globals['_DEVICECAPABILITIES_NEWSLETTERCHATSMIGRATION']._serialized_end=2095
-  _globals['_DEVICECAPABILITIES_CONTACTREFRESH']._serialized_start=2097
-  _globals['_DEVICECAPABILITIES_CONTACTREFRESH']._serialized_end=2139
-  _globals['_DEVICECAPABILITIES_BIZAISETTINGSSYNC']._serialized_start=2141
-  _globals['_DEVICECAPABILITIES_BIZAISETTINGSSYNC']._serialized_end=2197
-  _globals['_DEVICECAPABILITIES_AIFBIDMIGRATION']._serialized_start=2199
-  _globals['_DEVICECAPABILITIES_AIFBIDMIGRATION']._serialized_end=2274
-  _globals['_DEVICECAPABILITIES_USERHASAVATAR']._serialized_start=2276
-  _globals['_DEVICECAPABILITIES_USERHASAVATAR']._serialized_end=2314
-  _globals['_DEVICECAPABILITIES_BUSINESSBROADCAST']._serialized_start=2317
-  _globals['_DEVICECAPABILITIES_BUSINESSBROADCAST']._serialized_end=2514
-  _globals['_DEVICECAPABILITIES_LIDMIGRATION']._serialized_start=2516
-  _globals['_DEVICECAPABILITIES_LIDMIGRATION']._serialized_end=2564
-  _globals['_DEVICECAPABILITIES_MEMBERNAMETAGPRIMARYSUPPORT']._serialized_start=2566
-  _globals['_DEVICECAPABILITIES_MEMBERNAMETAGPRIMARYSUPPORT']._serialized_end=2651
-  _globals['_DEVICECAPABILITIES_CHATLOCKSUPPORTLEVEL']._serialized_start=2653
-  _globals['_DEVICECAPABILITIES_CHATLOCKSUPPORTLEVEL']._serialized_end=2708
+  _globals['_DEVICECAPABILITIES']._serialized_end=3155
+  _globals['_DEVICECAPABILITIES_REVERSEHISTORYSYNC']._serialized_start=1820
+  _globals['_DEVICECAPABILITIES_REVERSEHISTORYSYNC']._serialized_end=1993
+  _globals['_DEVICECAPABILITIES_REVERSEHISTORYSYNC_PRODUCT']._serialized_start=1948
+  _globals['_DEVICECAPABILITIES_REVERSEHISTORYSYNC_PRODUCT']._serialized_end=1993
+  _globals['_DEVICECAPABILITIES_AITHREAD']._serialized_start=1996
+  _globals['_DEVICECAPABILITIES_AITHREAD']._serialized_end=2151
+  _globals['_DEVICECAPABILITIES_AITHREAD_SUPPORTLEVEL']._serialized_start=2106
+  _globals['_DEVICECAPABILITIES_AITHREAD_SUPPORTLEVEL']._serialized_end=2151
+  _globals['_DEVICECAPABILITIES_DRAFTSYNC']._serialized_start=2153
+  _globals['_DEVICECAPABILITIES_DRAFTSYNC']._serialized_end=2181
+  _globals['_DEVICECAPABILITIES_AIMUSEJARVISGZIP']._serialized_start=2183
+  _globals['_DEVICECAPABILITIES_AIMUSEJARVISGZIP']._serialized_end=2225
+  _globals['_DEVICECAPABILITIES_RECENTCONVERSATIONSONDEMAND']._serialized_start=2227
+  _globals['_DEVICECAPABILITIES_RECENTCONVERSATIONSONDEMAND']._serialized_end=2275
+  _globals['_DEVICECAPABILITIES_PHONENUMBERSHARING']._serialized_start=2277
+  _globals['_DEVICECAPABILITIES_PHONENUMBERSHARING']._serialized_end=2328
+  _globals['_DEVICECAPABILITIES_BIZAIWEBONBOARDING']._serialized_start=2330
+  _globals['_DEVICECAPABILITIES_BIZAIWEBONBOARDING']._serialized_end=2367
+  _globals['_DEVICECAPABILITIES_HOSTWRITEMUTATIONSUPPORT']._serialized_start=2369
+  _globals['_DEVICECAPABILITIES_HOSTWRITEMUTATIONSUPPORT']._serialized_end=2418
+  _globals['_DEVICECAPABILITIES_NEWSLETTERCHATSMIGRATION']._serialized_start=2420
+  _globals['_DEVICECAPABILITIES_NEWSLETTERCHATSMIGRATION']._serialized_end=2542
+  _globals['_DEVICECAPABILITIES_CONTACTREFRESH']._serialized_start=2544
+  _globals['_DEVICECAPABILITIES_CONTACTREFRESH']._serialized_end=2586
+  _globals['_DEVICECAPABILITIES_BIZAISETTINGSSYNC']._serialized_start=2588
+  _globals['_DEVICECAPABILITIES_BIZAISETTINGSSYNC']._serialized_end=2644
+  _globals['_DEVICECAPABILITIES_AIFBIDMIGRATION']._serialized_start=2646
+  _globals['_DEVICECAPABILITIES_AIFBIDMIGRATION']._serialized_end=2721
+  _globals['_DEVICECAPABILITIES_USERHASAVATAR']._serialized_start=2723
+  _globals['_DEVICECAPABILITIES_USERHASAVATAR']._serialized_end=2761
+  _globals['_DEVICECAPABILITIES_BUSINESSBROADCAST']._serialized_start=2764
+  _globals['_DEVICECAPABILITIES_BUSINESSBROADCAST']._serialized_end=2961
+  _globals['_DEVICECAPABILITIES_LIDMIGRATION']._serialized_start=2963
+  _globals['_DEVICECAPABILITIES_LIDMIGRATION']._serialized_end=3011
+  _globals['_DEVICECAPABILITIES_MEMBERNAMETAGPRIMARYSUPPORT']._serialized_start=3013
+  _globals['_DEVICECAPABILITIES_MEMBERNAMETAGPRIMARYSUPPORT']._serialized_end=3098
+  _globals['_DEVICECAPABILITIES_CHATLOCKSUPPORTLEVEL']._serialized_start=3100
+  _globals['_DEVICECAPABILITIES_CHATLOCKSUPPORTLEVEL']._serialized_end=3155
 # @@protoc_insertion_point(module_scope)

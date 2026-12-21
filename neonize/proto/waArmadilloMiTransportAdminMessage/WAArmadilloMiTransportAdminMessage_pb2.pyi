@@ -850,19 +850,25 @@ class MiTransportAdminMessage(_message.Message):
         SENDERNAME_FIELD_NUMBER: _builtins.int
         SENDERID_FIELD_NUMBER: _builtins.int
         LIMITSHARINGTYPE_FIELD_NUMBER: _builtins.int
+        SHARINGLEVEL_FIELD_NUMBER: _builtins.int
+        PREVIOUSSHARINGLEVEL_FIELD_NUMBER: _builtins.int
         senderName: _builtins.str
         senderID: _builtins.str
         limitSharingType: _builtins.str
+        sharingLevel: _builtins.str
+        previousSharingLevel: _builtins.str
         def __init__(
             self,
             *,
             senderName: _builtins.str | None = ...,
             senderID: _builtins.str | None = ...,
             limitSharingType: _builtins.str | None = ...,
+            sharingLevel: _builtins.str | None = ...,
+            previousSharingLevel: _builtins.str | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["limitSharingType", b"limitSharingType", "senderID", b"senderID", "senderName", b"senderName"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["limitSharingType", b"limitSharingType", "previousSharingLevel", b"previousSharingLevel", "senderID", b"senderID", "senderName", b"senderName", "sharingLevel", b"sharingLevel"]  # noqa: Y015
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["limitSharingType", b"limitSharingType", "senderID", b"senderID", "senderName", b"senderName"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["limitSharingType", b"limitSharingType", "previousSharingLevel", b"previousSharingLevel", "senderID", b"senderID", "senderName", b"senderName", "sharingLevel", b"sharingLevel"]  # noqa: Y015
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 

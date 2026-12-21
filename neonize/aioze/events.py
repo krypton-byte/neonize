@@ -63,6 +63,7 @@ from ..proto.Neonize_pb2 import NewsletterMuteChange as NewsletterMuteChangeEv
 from ..proto.Neonize_pb2 import NotifyAccountReachoutTimelock as NotifyAccountReachoutTimelockEv
 from ..proto.Neonize_pb2 import OfflineSyncCompleted as OfflineSyncCompletedEv
 from ..proto.Neonize_pb2 import OfflineSyncPreview as OfflineSyncPreviewEv
+from ..proto.Neonize_pb2 import PairCodeRefresh as PairCodeRefreshEv
 from ..proto.Neonize_pb2 import PairPasskeyConfirmation as PairPasskeyConfirmationEv
 from ..proto.Neonize_pb2 import PairPasskeyError as PairPasskeyErrorEv
 from ..proto.Neonize_pb2 import PairStatus as PairStatusEv
@@ -150,6 +151,7 @@ __all__ = [
     "NotifyAccountReachoutTimelockEv",
     "OfflineSyncCompletedEv",
     "OfflineSyncPreviewEv",
+    "PairCodeRefreshEv",
     "PairPasskeyConfirmationEv",
     "PairPasskeyErrorEv",
     "PairStatusEv",

@@ -564,6 +564,9 @@ class ClientPayload(_message.Message):
             WORK_ANDROID: ClientPayload.UserAgent._Platform.ValueType  # 39
             WORK_IOS: ClientPayload.UserAgent._Platform.ValueType  # 40
             AUTOMOTIVE: ClientPayload.UserAgent._Platform.ValueType  # 41
+            WAIL_ALEXA: ClientPayload.UserAgent._Platform.ValueType  # 42
+            WAIL_WAI: ClientPayload.UserAgent._Platform.ValueType  # 43
+            WAIL_WINDOWS: ClientPayload.UserAgent._Platform.ValueType  # 44
 
         class Platform(_Platform, metaclass=_PlatformEnumTypeWrapper): ...
         ANDROID: ClientPayload.UserAgent.Platform.ValueType  # 0
@@ -608,6 +611,9 @@ class ClientPayload(_message.Message):
         WORK_ANDROID: ClientPayload.UserAgent.Platform.ValueType  # 39
         WORK_IOS: ClientPayload.UserAgent.Platform.ValueType  # 40
         AUTOMOTIVE: ClientPayload.UserAgent.Platform.ValueType  # 41
+        WAIL_ALEXA: ClientPayload.UserAgent.Platform.ValueType  # 42
+        WAIL_WAI: ClientPayload.UserAgent.Platform.ValueType  # 43
+        WAIL_WINDOWS: ClientPayload.UserAgent.Platform.ValueType  # 44
 
         @_typing.final
         class AppVersion(_message.Message):

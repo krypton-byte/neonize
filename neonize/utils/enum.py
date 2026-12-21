@@ -9,6 +9,7 @@ from ..proto.waE2E.WAWebProtobufsE2E_pb2 import (
     DocumentMessage,
     ImageMessage,
     Message,
+    MessageHistoryBundle,
     StickerMessage,
     StickerPackMessage,
     VideoMessage,
@@ -25,6 +26,7 @@ class MediaTypeToMMS(Enum):
     MediaAppState = "md-app-state"
     MediaLinkThumbnail = "thumbnail-link"
     MediaStickerPack = "sticker-pack"
+    MediaGroupHistory = "group-history"
 
     @classmethod
     def from_message(cls, message: Message):
@@ -35,6 +37,7 @@ class MediaTypeToMMS(Enum):
             VideoMessage: cls.MediaVideo,
             DocumentMessage: cls.MediaDocument,
             StickerPackMessage: cls.MediaStickerPack,
+            MessageHistoryBundle: cls.MediaGroupHistory,
         }[type(get_message_type(message))]
 
     @classmethod
@@ -56,6 +59,7 @@ class MediaType(Enum):
     MediaAppState = 5
     MediaLinkThumbnail = 6
     MediaStickerPack = 7
+    MediaGroupHistory = 8
 
     def to_mms(self) -> MediaTypeToMMS:
         """Converts the MediaType to its corresponding MediaTypeToMMS enum member.
@@ -72,6 +76,7 @@ class MediaType(Enum):
             self.MediaAppState: MediaTypeToMMS.MediaAppState,
             self.MediaLinkThumbnail: MediaTypeToMMS.MediaLinkThumbnail,
             self.MediaStickerPack: MediaTypeToMMS.MediaStickerPack,
+            self.MediaGroupHistory: MediaTypeToMMS.MediaGroupHistory,
         }[self]
 
     @classmethod
@@ -104,6 +109,7 @@ class MediaType(Enum):
             VideoMessage: cls.MediaVideo,
             DocumentMessage: cls.MediaDocument,
             StickerPackMessage: cls.MediaStickerPack,
+            MessageHistoryBundle: cls.MediaGroupHistory,
         }[type(get_message_type(message))]
 
 
