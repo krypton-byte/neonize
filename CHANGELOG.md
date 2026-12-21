@@ -127,6 +127,19 @@ All notable changes to this project are documented in this file.
 
 <!-- version list -->
 
+## v0.13.0 (2026-12-21)
+
+### Continuous Integration
+
+- **docs**: Serialize gh-pages deploy job to avoid push race
+  ([`5d4c67e`](https://github.com/krypton-byte/neonize/commit/5d4c67ea7a3c3ab1152e051011ad5239fffa2987))
+
+### Features
+
+- Update whatsmeow dependencies and align protos and events
+  ([`5957d5e`](https://github.com/krypton-byte/neonize/commit/5957d5e59bfc8bcbc5bdc3ced4ebf789b42017f0))
+
+
 ## v0.12.4 (2026-11-20)
 
 ### Continuous Integration
