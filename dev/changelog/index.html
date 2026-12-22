@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -15,6 +17,8 @@
         <link rel="canonical" href="https://krypton-byte.github.io/neonize/dev/changelog/">
       
       
+      
+      
         <link rel="prev" href="../faq/">
       
       
@@ -23,7 +27,7 @@
       
       
       <link rel="icon" href="../assets/favicon.png">
-      <meta name="generator" content="zensical-0.0.57">
+      <meta name="generator" content="zensical-0.1.7">
     
     
       
@@ -34,12 +38,13 @@
       
         
       
-      <link rel="stylesheet" href="../assets/stylesheets/modern/main.5da3a30f.min.css">
+      <link rel="stylesheet" href="../assets/stylesheets/modern/main.eb881c21.min.css">
       
         
           
         
-        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.812a03bb.min.css">
+        <link rel="stylesheet" href="../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
       
       
 
@@ -60,7 +65,7 @@
     
       <link rel="stylesheet" href="../assets/stylesheets/extra.css">
     
-    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    <script>__md_scope=new URL("..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -81,14 +86,11 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer" aria-label="Navigation"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#unreleased" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -110,9 +112,10 @@
   <img src="../assets/logo.png" alt="Neonize">
 
     </a>
-    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+    <label class="md-header__button md-icon" for="__drawer">
       
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -164,9 +167,10 @@
     
       
       
-        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+        <label class="md-header__button md-icon" for="__search">
           
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
         <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
   <button type="button" class="md-search__button">
@@ -618,18 +622,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
   Getting Started
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -653,10 +658,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -680,10 +685,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -707,10 +712,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -734,10 +739,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -795,18 +801,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
   Core Concepts
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -830,10 +837,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -857,10 +864,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -884,10 +891,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -911,10 +918,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -980,18 +988,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
   
   Guides
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1015,10 +1024,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1042,10 +1051,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1069,10 +1078,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1096,10 +1105,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1123,10 +1132,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1150,10 +1159,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1177,10 +1186,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1204,10 +1213,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1274,20 +1284,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
   
   Async Client
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -1311,10 +1322,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1338,10 +1349,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1365,10 +1376,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1441,20 +1453,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
   
   API Reference
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -1478,10 +1491,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1505,10 +1518,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1532,10 +1545,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1559,10 +1572,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1586,10 +1599,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1613,10 +1626,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1676,18 +1690,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
   
   Examples
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1711,10 +1726,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1738,10 +1753,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1765,10 +1780,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1792,10 +1807,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1819,10 +1834,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1878,18 +1894,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_8">
+              <span class="md-nav__icon md-icon"></span>
+              
   
   Development
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1913,10 +1930,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1940,10 +1957,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1967,10 +1984,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -2427,6 +2445,45 @@
 </li>
       
         <li class="md-nav__item">
+  <a href="#v0130-2026-12-21" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        v0.13.0 (2026-12-21)
+      </span>
+    </span>
+  </a>
+  
+    <nav class="md-nav" aria-label="v0.13.0 (2026-12-21)">
+      <ul class="md-nav__list">
+        
+          <li class="md-nav__item">
+  <a href="#continuous-integration" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Continuous Integration
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+          <li class="md-nav__item">
+  <a href="#features" class="md-nav__link">
+    <span class="md-ellipsis">
+      <span class="md-typeset">
+        Features
+      </span>
+    </span>
+  </a>
+  
+</li>
+        
+      </ul>
+    </nav>
+  
+</li>
+      
+        <li class="md-nav__item">
   <a href="#v0124-2026-11-20" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
@@ -2439,7 +2496,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#continuous-integration" class="md-nav__link">
+  <a href="#continuous-integration_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Continuous Integration
@@ -2595,7 +2652,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#features" class="md-nav__link">
+  <a href="#features_1" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Features
@@ -2634,7 +2691,7 @@
       <ul class="md-nav__list">
         
           <li class="md-nav__item">
-  <a href="#features_1" class="md-nav__link">
+  <a href="#features_2" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Features
@@ -2684,7 +2741,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#features_2" class="md-nav__link">
+  <a href="#features_3" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Features
@@ -2723,7 +2780,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#continuous-integration_1" class="md-nav__link">
+  <a href="#continuous-integration_2" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Continuous Integration
@@ -2734,7 +2791,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#features_3" class="md-nav__link">
+  <a href="#features_4" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Features
@@ -2773,7 +2830,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#continuous-integration_2" class="md-nav__link">
+  <a href="#continuous-integration_3" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Continuous Integration
@@ -2812,7 +2869,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#features_4" class="md-nav__link">
+  <a href="#features_5" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Features
@@ -2918,7 +2975,7 @@
 </li>
         
           <li class="md-nav__item">
-  <a href="#features_5" class="md-nav__link">
+  <a href="#features_6" class="md-nav__link">
     <span class="md-ellipsis">
       <span class="md-typeset">
         Features
@@ -3095,8 +3152,10 @@
 
               
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
+
   
   
 
@@ -3220,8 +3279,19 @@ and shipped inside every release on
 </ul>
 <!-- version list -->
 
-<h2 id="v0124-2026-11-20">v0.12.4 (2026-11-20)<a class="headerlink" href="#v0124-2026-11-20" title="Permanent link">&para;</a></h2>
+<h2 id="v0130-2026-12-21">v0.13.0 (2026-12-21)<a class="headerlink" href="#v0130-2026-12-21" title="Permanent link">&para;</a></h2>
 <h3 id="continuous-integration">Continuous Integration<a class="headerlink" href="#continuous-integration" title="Permanent link">&para;</a></h3>
+<ul>
+<li><strong>docs</strong>: Serialize gh-pages deploy job to avoid push race
+  (<a href="https://github.com/krypton-byte/neonize/commit/5d4c67ea7a3c3ab1152e051011ad5239fffa2987"><code>5d4c67e</code></a>)</li>
+</ul>
+<h3 id="features">Features<a class="headerlink" href="#features" title="Permanent link">&para;</a></h3>
+<ul>
+<li>Update whatsmeow dependencies and align protos and events
+  (<a href="https://github.com/krypton-byte/neonize/commit/5957d5e59bfc8bcbc5bdc3ced4ebf789b42017f0"><code>5957d5e</code></a>)</li>
+</ul>
+<h2 id="v0124-2026-11-20">v0.12.4 (2026-11-20)<a class="headerlink" href="#v0124-2026-11-20" title="Permanent link">&para;</a></h2>
+<h3 id="continuous-integration_1">Continuous Integration<a class="headerlink" href="#continuous-integration_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Pin setup-uv@v10.3.3, ruff-action@v4.1.0, and protoc 36.0
   (<a href="https://github.com/krypton-byte/neonize/commit/efd50a72b3c473184a3f22af6bb6a0e03ace4251"><code>efd50a7</code></a>)</li>
@@ -3261,14 +3331,14 @@ and shipped inside every release on
 <li><strong>deps</strong>: Update whatsmeow, go dependencies, and sync whatsapp protos
   (<a href="https://github.com/krypton-byte/neonize/commit/0448450c8c01e55fef67149250e48c38429c5451"><code>0448450</code></a>)</li>
 </ul>
-<h3 id="features">Features<a class="headerlink" href="#features" title="Permanent link">&para;</a></h3>
+<h3 id="features_1">Features<a class="headerlink" href="#features_1" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Forward the clear-chat app state event
   (<a href="https://github.com/krypton-byte/neonize/commit/e798772f581dac08462141e8f9138ae17473b599"><code>e798772</code></a>)</li>
 </ul>
 <h2 id="v0100-2026-11-03">v0.10.0 (2026-11-03)<a class="headerlink" href="#v0100-2026-11-03" title="Permanent link">&para;</a></h2>
 <h2 id="v090-2026-11-02">v0.9.0 (2026-11-02)<a class="headerlink" href="#v090-2026-11-02" title="Permanent link">&para;</a></h2>
-<h3 id="features_1">Features<a class="headerlink" href="#features_1" title="Permanent link">&para;</a></h3>
+<h3 id="features_2">Features<a class="headerlink" href="#features_2" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Add GetBusinessProfile
   (<a href="https://github.com/krypton-byte/neonize/commit/0fb1dd8356d7d1756eacc2407b93ee0b9f1519d0"><code>0fb1dd8</code></a>)</li>
@@ -3284,7 +3354,7 @@ and shipped inside every release on
 <li>Switch the README and docs banners to the light/dark artwork
   (<a href="https://github.com/krypton-byte/neonize/commit/7ae28b4db40ee402df7edd2af6bf1b17f044de1d"><code>7ae28b4</code></a>)</li>
 </ul>
-<h3 id="features_2">Features<a class="headerlink" href="#features_2" title="Permanent link">&para;</a></h3>
+<h3 id="features_3">Features<a class="headerlink" href="#features_3" title="Permanent link">&para;</a></h3>
 <ul>
 <li>
 <p>Add fetch_app_state and request_app_state_recovery
@@ -3343,12 +3413,12 @@ and shipped inside every release on
   (<a href="https://github.com/krypton-byte/neonize/commit/ce75a7c6630a4a6d75d4a2fcaa7ccb204f0e832d"><code>ce75a7c</code></a>)</p>
 </li>
 </ul>
-<h3 id="continuous-integration_1">Continuous Integration<a class="headerlink" href="#continuous-integration_1" title="Permanent link">&para;</a></h3>
+<h3 id="continuous-integration_2">Continuous Integration<a class="headerlink" href="#continuous-integration_2" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Update workflow actions to current majors
   (<a href="https://github.com/krypton-byte/neonize/commit/d8dd28301e00a548e0326e9afab01ee60007e075"><code>d8dd283</code></a>)</li>
 </ul>
-<h3 id="features_3">Features<a class="headerlink" href="#features_3" title="Permanent link">&para;</a></h3>
+<h3 id="features_4">Features<a class="headerlink" href="#features_4" title="Permanent link">&para;</a></h3>
 <ul>
 <li>
 <p>Add spoiler option for images, videos and albums
@@ -3377,7 +3447,7 @@ and shipped inside every release on
 <li><strong>goneonize</strong>: Build with current whatsmeow
   (<a href="https://github.com/krypton-byte/neonize/commit/38a0d3a2296e7df239ed3fbac5b6e8fb4765df59"><code>38a0d3a</code></a>)</li>
 </ul>
-<h3 id="continuous-integration_2">Continuous Integration<a class="headerlink" href="#continuous-integration_2" title="Permanent link">&para;</a></h3>
+<h3 id="continuous-integration_3">Continuous Integration<a class="headerlink" href="#continuous-integration_3" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Update workflow actions to current majors
   (<a href="https://github.com/krypton-byte/neonize/commit/d8dd28301e00a548e0326e9afab01ee60007e075"><code>d8dd283</code></a>)</li>
@@ -3388,7 +3458,7 @@ and shipped inside every release on
 <li>Switch the README and docs banners to the light/dark artwork
   (<a href="https://github.com/krypton-byte/neonize/commit/84bb1b2f49ea8a3a24673dc680d008dad921b787"><code>84bb1b2</code></a>)</li>
 </ul>
-<h3 id="features_4">Features<a class="headerlink" href="#features_4" title="Permanent link">&para;</a></h3>
+<h3 id="features_5">Features<a class="headerlink" href="#features_5" title="Permanent link">&para;</a></h3>
 <ul>
 <li>Add SPR group send transport
   (<a href="https://github.com/krypton-byte/neonize/commit/9e188d19ca6f017f1dc6064b5a338c21194fcead"><code>9e188d1</code></a>)</li>
@@ -3426,7 +3496,7 @@ and shipped inside every release on
 <li>Convert text flow diagrams to Mermaid and add Context7 chat widget
   (<a href="https://github.com/krypton-byte/neonize/commit/0905e05df901e48f0e0cf457e88b02b95e8d20a5"><code>0905e05</code></a>)</li>
 </ul>
-<h3 id="features_5">Features<a class="headerlink" href="#features_5" title="Permanent link">&para;</a></h3>
+<h3 id="features_6">Features<a class="headerlink" href="#features_6" title="Permanent link">&para;</a></h3>
 <ul>
 <li><strong>whatsmeow</strong>: Update whatsmeow, sync protobufs, and fix edge-case panics
   (<a href="https://github.com/krypton-byte/neonize/commit/6a1244026845d813147a948eba477f65c894b1cd"><code>6a12440</code></a>)</li>
@@ -3590,17 +3660,22 @@ and shipped inside every release on
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
-      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
     
     
     
       
       
-      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.sections","navigation.tabs","navigation.tabs.sticky","navigation.top","navigation.path","navigation.tracking","navigation.instant","navigation.instant.progress","navigation.expand","navigation.indexes","navigation.footer","content.code.copy","content.code.annotate","content.code.line_highlight","content.tabs.link","content.tooltips","search.suggest","search.highlight","search.share","toc.follow","toc.integrate"],"search":"../assets/javascripts/workers/search.7d14d953.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"alias":true,"default":"latest","provider":"mike"}}</script>
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"..","features":["navigation.sections","navigation.tabs","navigation.tabs.sticky","navigation.top","navigation.path","navigation.tracking","navigation.instant","navigation.instant.progress","navigation.expand","navigation.indexes","navigation.footer","content.code.copy","content.code.annotate","content.code.line_highlight","content.tabs.link","content.tooltips","search.suggest","search.highlight","search.share","toc.follow","toc.integrate"],"redirect":null,"search":"../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"alias":true,"default":"latest","provider":"mike"}}</script>
     
     
 <!-- Context7 Chat Widget -->
@@ -3610,7 +3685,8 @@ and shipped inside every release on
   data-placeholder="Ask me anything about Neonize..."
 ></script>
 
-      <script src="../assets/javascripts/bundle.49251538.min.js"></script>
+      <script src="../assets/javascripts/bundle.40ef154a.min.js"></script>
+      
       
     
 

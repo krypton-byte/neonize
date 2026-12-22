@@ -1,4 +1,6 @@
 
+
+
 <!doctype html>
 <html lang="en" class="no-js">
   <head>
@@ -15,6 +17,8 @@
         <link rel="canonical" href="https://krypton-byte.github.io/neonize/dev/api-reference/events/">
       
       
+      
+      
         <link rel="prev" href="../async-client/">
       
       
@@ -25,7 +29,7 @@
       
       
       <link rel="icon" href="../../assets/favicon.png">
-      <meta name="generator" content="zensical-0.0.57">
+      <meta name="generator" content="zensical-0.1.7">
     
     
       
@@ -36,12 +40,13 @@
       
         
       
-      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.5da3a30f.min.css">
+      <link rel="stylesheet" href="../../assets/stylesheets/modern/main.eb881c21.min.css">
       
         
           
         
-        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.812a03bb.min.css">
+        <link rel="stylesheet" href="../../assets/stylesheets/modern/palette.b60ce83d.min.css">
+      
       
       
 
@@ -62,7 +67,7 @@
     
       <link rel="stylesheet" href="../../assets/stylesheets/extra.css">
     
-    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce(((e,t)=>(e<<5)-e+t.charCodeAt(0)),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
+    <script>__md_scope=new URL("../..",location),__md_scope.pathname.endsWith("/")||(__md_scope=new URL(__md_scope.pathname+"/",location)),__md_hash=e=>[...e].reduce((e,t)=>(e<<5)-e+t.charCodeAt(0),0),__md_get=(e,t=localStorage,_=__md_scope)=>JSON.parse(t.getItem(_.pathname+"."+e)),__md_set=(e,t,_=localStorage,a=__md_scope)=>{try{_.setItem(a.pathname+"."+e,JSON.stringify(t))}catch(e){}},document.documentElement.setAttribute("data-platform",navigator.platform)</script>
     
       
 
@@ -83,14 +88,11 @@
     
     <input class="md-toggle" data-md-toggle="drawer" type="checkbox" id="__drawer" autocomplete="off">
     <input class="md-toggle" data-md-toggle="search" type="checkbox" id="__search" autocomplete="off">
-    <label class="md-overlay" for="__drawer" aria-label="Navigation"></label>
+    <label class="md-overlay" for="__drawer" aria-hidden="true"></label>
     <div data-md-component="skip">
-      
-        
-        <a href="#dispatcher" class="md-skip">
-          Skip to content
-        </a>
-      
+      <a href="#__skip" class="md-skip">
+        Skip to content
+      </a>
     </div>
     <div data-md-component="announce">
       
@@ -112,9 +114,10 @@
   <img src="../../assets/logo.png" alt="Neonize">
 
     </a>
-    <label class="md-header__button md-icon" for="__drawer" aria-label="Navigation">
+    <label class="md-header__button md-icon" for="__drawer">
       
       <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-menu" viewBox="0 0 24 24"><path d="M4 5h16M4 12h16M4 19h16"/></svg>
+      <span class="md-visually-hidden">Navigation</span>
     </label>
     <div class="md-header__title" data-md-component="header-title">
       <div class="md-header__ellipsis">
@@ -166,9 +169,10 @@
     
       
       
-        <label class="md-header__button md-icon" for="__search" aria-label="Search">
+        <label class="md-header__button md-icon" for="__search">
           
           <svg xmlns="http://www.w3.org/2000/svg" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" class="lucide lucide-search" viewBox="0 0 24 24"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>
+          <span class="md-visually-hidden">Search</span>
         </label>
         <div class="md-search" data-md-component="search" role="dialog" aria-label="Search">
   <button type="button" class="md-search__button">
@@ -620,18 +624,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_2">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_2_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_2">
+              <span class="md-nav__icon md-icon"></span>
+              
   
   Getting Started
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -655,10 +660,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -682,10 +687,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -709,10 +714,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -736,10 +741,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -797,18 +803,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_3">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_3_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_3">
+              <span class="md-nav__icon md-icon"></span>
+              
   
   Core Concepts
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -832,10 +839,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -859,10 +866,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -886,10 +893,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -913,10 +920,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -982,18 +990,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_4">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_4_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_4">
+              <span class="md-nav__icon md-icon"></span>
+              
   
   Guides
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -1017,10 +1026,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1044,10 +1053,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1071,10 +1080,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1098,10 +1107,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1125,10 +1134,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1152,10 +1161,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1179,10 +1188,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1206,10 +1215,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1276,20 +1286,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_5">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_5_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_5">
+              <span class="md-nav__icon md-icon"></span>
+              
   
   Async Client
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -1313,10 +1324,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1340,10 +1351,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1367,10 +1378,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -1446,20 +1458,21 @@
             
           </div>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
-          <label class="md-nav__title" for="__nav_6">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_6_label" aria-expanded="true">
+            <label class="md-nav__title" for="__nav_6">
+              <span class="md-nav__icon md-icon"></span>
+              
   
   API Reference
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
-              
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+              
+                
+                  
   
   
   
@@ -1483,10 +1496,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -1510,10 +1523,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
     
@@ -2134,10 +2147,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2161,10 +2174,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2188,10 +2201,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2215,10 +2228,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -2278,18 +2292,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_7">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_7_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_7">
+              <span class="md-nav__icon md-icon"></span>
+              
   
   Examples
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2313,10 +2328,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2340,10 +2355,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2367,10 +2382,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2394,10 +2409,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2421,10 +2436,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -2480,18 +2496,19 @@
             <span class="md-nav__icon md-icon"></span>
           </label>
         
-        <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
-          <label class="md-nav__title" for="__nav_8">
-            <span class="md-nav__icon md-icon"></span>
-            
+        
+          <nav class="md-nav" data-md-level="1" aria-labelledby="__nav_8_label" aria-expanded="false">
+            <label class="md-nav__title" for="__nav_8">
+              <span class="md-nav__icon md-icon"></span>
+              
   
   Development
 
-          </label>
-          <ul class="md-nav__list" data-md-scrollfix>
-            
+            </label>
+            <ul class="md-nav__list" data-md-scrollfix>
               
                 
+                  
   
   
   
@@ -2515,10 +2532,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2542,10 +2559,10 @@
     </li>
   
 
-              
-            
+                
               
                 
+                  
   
   
   
@@ -2569,10 +2586,11 @@
     </li>
   
 
+                
               
-            
-          </ul>
-        </nav>
+            </ul>
+          </nav>
+        
       
     </li>
   
@@ -2713,8 +2731,10 @@
 
               
               <article class="md-content__inner md-typeset">
+                <a id="__skip" tabindex="-1"></a>
                 
                   
+
   
   
 
@@ -2734,7 +2754,7 @@
 
 
 <a href="#neonize.events.Event" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">Event</span><span class="p">(</span><span class="n">client</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;NewClient&lt;/span&gt;" href="../client/#neonize.client.NewClient">NewClient</a></span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">Event</span><span class="p">(</span><span class="n">client</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;NewClient&lt;/span&gt; (&lt;code&gt;neonize.client.NewClient&lt;/code&gt;)" href="../client/#neonize.client.NewClient">NewClient</a></span><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents first">
@@ -2764,7 +2784,7 @@ Also sets up a default blocking function and an empty dictionary for list functi
               <p>
                   <span class="doc-param-annotation">
                     <b>TYPE:</b>
-                      <code><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;NewClient&lt;/span&gt;" href="../client/#neonize.client.NewClient">NewClient</a></code>
+                      <code><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;NewClient&lt;/span&gt; (&lt;code&gt;neonize.client.NewClient&lt;/code&gt;)" href="../client/#neonize.client.NewClient">NewClient</a></code>
                   </span>
               </p>
             </td>
@@ -2781,29 +2801,29 @@ Also sets up a default blocking function and an empty dictionary for list functi
 
                   <details class="mkdocstrings-source">
                     <summary>Source code in <code>neonize/events.py</code></summary>
-                    <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-202">202</a></span>
-<span class="normal"><a href="#__codelineno-0-203">203</a></span>
-<span class="normal"><a href="#__codelineno-0-204">204</a></span>
-<span class="normal"><a href="#__codelineno-0-205">205</a></span>
-<span class="normal"><a href="#__codelineno-0-206">206</a></span>
-<span class="normal"><a href="#__codelineno-0-207">207</a></span>
-<span class="normal"><a href="#__codelineno-0-208">208</a></span>
-<span class="normal"><a href="#__codelineno-0-209">209</a></span>
-<span class="normal"><a href="#__codelineno-0-210">210</a></span>
-<span class="normal"><a href="#__codelineno-0-211">211</a></span>
-<span class="normal"><a href="#__codelineno-0-212">212</a></span>
-<span class="normal"><a href="#__codelineno-0-213">213</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-0-202"><a id="__codelineno-0-202" name="__codelineno-0-202"></a><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">client</span><span class="p">:</span> <span class="n">NewClient</span><span class="p">):</span>
-</span><span id="__span-0-203"><a id="__codelineno-0-203" name="__codelineno-0-203"></a><span class="w">    </span><span class="sd">"""</span>
-</span><span id="__span-0-204"><a id="__codelineno-0-204" name="__codelineno-0-204"></a><span class="sd">    Initializes the Event class with a client of type NewClient.</span>
-</span><span id="__span-0-205"><a id="__codelineno-0-205" name="__codelineno-0-205"></a><span class="sd">    Also sets up a default blocking function and an empty dictionary for list functions.</span>
-</span><span id="__span-0-206"><a id="__codelineno-0-206" name="__codelineno-0-206"></a>
-</span><span id="__span-0-207"><a id="__codelineno-0-207" name="__codelineno-0-207"></a><span class="sd">    :param client: An instance of the NewClient class</span>
-</span><span id="__span-0-208"><a id="__codelineno-0-208" name="__codelineno-0-208"></a><span class="sd">    :type client: NewClient</span>
-</span><span id="__span-0-209"><a id="__codelineno-0-209" name="__codelineno-0-209"></a><span class="sd">    """</span>
-</span><span id="__span-0-210"><a id="__codelineno-0-210" name="__codelineno-0-210"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">client</span>
-</span><span id="__span-0-211"><a id="__codelineno-0-211" name="__codelineno-0-211"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">paircode_cb</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">paircode</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">default_paircode_cb</span><span class="p">)</span>
-</span><span id="__span-0-212"><a id="__codelineno-0-212" name="__codelineno-0-212"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">list_func</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">NewClient</span><span class="p">,</span> <span class="n">Message</span><span class="p">],</span> <span class="kc">None</span><span class="p">]</span> <span class="o">|</span> <span class="n">weakref</span><span class="o">.</span><span class="n">WeakMethod</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
-</span><span id="__span-0-213"><a id="__codelineno-0-213" name="__codelineno-0-213"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_qr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__onqr</span>
+                    <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#neonize.events.Event--source--__codelineno-0-202">202</a></span>
+<span class="normal"><a href="#neonize.events.Event--source--__codelineno-0-203">203</a></span>
+<span class="normal"><a href="#neonize.events.Event--source--__codelineno-0-204">204</a></span>
+<span class="normal"><a href="#neonize.events.Event--source--__codelineno-0-205">205</a></span>
+<span class="normal"><a href="#neonize.events.Event--source--__codelineno-0-206">206</a></span>
+<span class="normal"><a href="#neonize.events.Event--source--__codelineno-0-207">207</a></span>
+<span class="normal"><a href="#neonize.events.Event--source--__codelineno-0-208">208</a></span>
+<span class="normal"><a href="#neonize.events.Event--source--__codelineno-0-209">209</a></span>
+<span class="normal"><a href="#neonize.events.Event--source--__codelineno-0-210">210</a></span>
+<span class="normal"><a href="#neonize.events.Event--source--__codelineno-0-211">211</a></span>
+<span class="normal"><a href="#neonize.events.Event--source--__codelineno-0-212">212</a></span>
+<span class="normal"><a href="#neonize.events.Event--source--__codelineno-0-213">213</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="neonize.events.Event--source--__span-0-202"><a id="neonize.events.Event--source--__codelineno-0-202" name="neonize.events.Event--source--__codelineno-0-202"></a><span class="k">def</span><span class="w"> </span><span class="fm">__init__</span><span class="p">(</span><span class="bp">self</span><span class="p">,</span> <span class="n">client</span><span class="p">:</span> <span class="n">NewClient</span><span class="p">):</span>
+</span><span id="neonize.events.Event--source--__span-0-203"><a id="neonize.events.Event--source--__codelineno-0-203" name="neonize.events.Event--source--__codelineno-0-203"></a><span class="w">    </span><span class="sd">"""</span>
+</span><span id="neonize.events.Event--source--__span-0-204"><a id="neonize.events.Event--source--__codelineno-0-204" name="neonize.events.Event--source--__codelineno-0-204"></a><span class="sd">    Initializes the Event class with a client of type NewClient.</span>
+</span><span id="neonize.events.Event--source--__span-0-205"><a id="neonize.events.Event--source--__codelineno-0-205" name="neonize.events.Event--source--__codelineno-0-205"></a><span class="sd">    Also sets up a default blocking function and an empty dictionary for list functions.</span>
+</span><span id="neonize.events.Event--source--__span-0-206"><a id="neonize.events.Event--source--__codelineno-0-206" name="neonize.events.Event--source--__codelineno-0-206"></a>
+</span><span id="neonize.events.Event--source--__span-0-207"><a id="neonize.events.Event--source--__codelineno-0-207" name="neonize.events.Event--source--__codelineno-0-207"></a><span class="sd">    :param client: An instance of the NewClient class</span>
+</span><span id="neonize.events.Event--source--__span-0-208"><a id="neonize.events.Event--source--__codelineno-0-208" name="neonize.events.Event--source--__codelineno-0-208"></a><span class="sd">    :type client: NewClient</span>
+</span><span id="neonize.events.Event--source--__span-0-209"><a id="neonize.events.Event--source--__codelineno-0-209" name="neonize.events.Event--source--__codelineno-0-209"></a><span class="sd">    """</span>
+</span><span id="neonize.events.Event--source--__span-0-210"><a id="neonize.events.Event--source--__codelineno-0-210" name="neonize.events.Event--source--__codelineno-0-210"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">client</span> <span class="o">=</span> <span class="n">client</span>
+</span><span id="neonize.events.Event--source--__span-0-211"><a id="neonize.events.Event--source--__codelineno-0-211" name="neonize.events.Event--source--__codelineno-0-211"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">paircode_cb</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">paircode</span><span class="p">(</span><span class="bp">self</span><span class="o">.</span><span class="n">default_paircode_cb</span><span class="p">)</span>
+</span><span id="neonize.events.Event--source--__span-0-212"><a id="neonize.events.Event--source--__codelineno-0-212" name="neonize.events.Event--source--__codelineno-0-212"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">list_func</span><span class="p">:</span> <span class="nb">dict</span><span class="p">[</span><span class="nb">int</span><span class="p">,</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">NewClient</span><span class="p">,</span> <span class="n">Message</span><span class="p">],</span> <span class="kc">None</span><span class="p">]</span> <span class="o">|</span> <span class="n">weakref</span><span class="o">.</span><span class="n">WeakMethod</span><span class="p">]</span> <span class="o">=</span> <span class="p">{}</span>
+</span><span id="neonize.events.Event--source--__span-0-213"><a id="neonize.events.Event--source--__codelineno-0-213" name="neonize.events.Event--source--__codelineno-0-213"></a>    <span class="bp">self</span><span class="o">.</span><span class="n">_qr</span> <span class="o">=</span> <span class="bp">self</span><span class="o">.</span><span class="n">__onqr</span>
 </span></code></pre></div></td></tr></table></div>
                   </details>
 
@@ -2828,7 +2848,7 @@ Also sets up a default blocking function and an empty dictionary for list functi
 
 
 <a href="#neonize.events.Event.__call__" class="headerlink" title="Permanent link">&para;</a></h5>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">__call__</span><span class="p">(</span><span class="n">event</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#type">type</a></span><span class="p">[</span><span class="n"><span title="neonize.events.EventType">EventType</span></span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Callable" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable">Callable</a></span><span class="p">[[</span><span class="n"><a class="autorefs autorefs-external" title="collections.abc.Callable" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable">Callable</a></span><span class="p">[[</span><span class="n"><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;NewClient&lt;/span&gt;" href="../client/#neonize.client.NewClient">NewClient</a></span><span class="p">,</span> <span class="n"><span title="neonize.events.EventType">EventType</span></span><span class="p">],</span> <span class="kc">None</span><span class="p">]],</span> <span class="kc">None</span><span class="p">]</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">__call__</span><span class="p">(</span><span class="n">event</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" href="https://docs.python.org/3/builtins/functions.html#type">type</a></span><span class="p">[</span><span class="n"><span title="neonize.events.EventType">EventType</span></span><span class="p">])</span> <span class="o">-&gt;</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;collections.abc.Callable&lt;/code&gt;" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable">Callable</a></span><span class="p">[[</span><span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;collections.abc.Callable&lt;/code&gt;" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Callable">Callable</a></span><span class="p">[[</span><span class="n"><a class="autorefs autorefs-internal" title="&lt;code class=&quot;doc-symbol doc-symbol-heading doc-symbol-class&quot;&gt;&lt;/code&gt;            &lt;span class=&quot;doc doc-object-name doc-class-name&quot;&gt;NewClient&lt;/span&gt; (&lt;code&gt;neonize.client.NewClient&lt;/code&gt;)" href="../client/#neonize.client.NewClient">NewClient</a></span><span class="p">,</span> <span class="n"><span title="neonize.events.EventType">EventType</span></span><span class="p">],</span> <span class="kc">None</span><span class="p">]],</span> <span class="kc">None</span><span class="p">]</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents ">
@@ -2890,43 +2910,43 @@ Also sets up a default blocking function and an empty dictionary for list functi
 
             <details class="mkdocstrings-source">
               <summary>Source code in <code>neonize/events.py</code></summary>
-              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#__codelineno-0-296">296</a></span>
-<span class="normal"><a href="#__codelineno-0-297">297</a></span>
-<span class="normal"><a href="#__codelineno-0-298">298</a></span>
-<span class="normal"><a href="#__codelineno-0-299">299</a></span>
-<span class="normal"><a href="#__codelineno-0-300">300</a></span>
-<span class="normal"><a href="#__codelineno-0-301">301</a></span>
-<span class="normal"><a href="#__codelineno-0-302">302</a></span>
-<span class="normal"><a href="#__codelineno-0-303">303</a></span>
-<span class="normal"><a href="#__codelineno-0-304">304</a></span>
-<span class="normal"><a href="#__codelineno-0-305">305</a></span>
-<span class="normal"><a href="#__codelineno-0-306">306</a></span>
-<span class="normal"><a href="#__codelineno-0-307">307</a></span>
-<span class="normal"><a href="#__codelineno-0-308">308</a></span>
-<span class="normal"><a href="#__codelineno-0-309">309</a></span>
-<span class="normal"><a href="#__codelineno-0-310">310</a></span>
-<span class="normal"><a href="#__codelineno-0-311">311</a></span>
-<span class="normal"><a href="#__codelineno-0-312">312</a></span>
-<span class="normal"><a href="#__codelineno-0-313">313</a></span>
-<span class="normal"><a href="#__codelineno-0-314">314</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="__span-0-296"><a id="__codelineno-0-296" name="__codelineno-0-296"></a><span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span>
-</span><span id="__span-0-297"><a id="__codelineno-0-297" name="__codelineno-0-297"></a>    <span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">EventType</span><span class="p">]</span>
-</span><span id="__span-0-298"><a id="__codelineno-0-298" name="__codelineno-0-298"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Callable</span><span class="p">[[</span><span class="n">NewClient</span><span class="p">,</span> <span class="n">EventType</span><span class="p">],</span> <span class="kc">None</span><span class="p">]],</span> <span class="kc">None</span><span class="p">]:</span>
-</span><span id="__span-0-299"><a id="__codelineno-0-299" name="__codelineno-0-299"></a><span class="w">    </span><span class="sd">"""</span>
-</span><span id="__span-0-300"><a id="__codelineno-0-300" name="__codelineno-0-300"></a><span class="sd">    Registers a callback function for a specific event type.</span>
-</span><span id="__span-0-301"><a id="__codelineno-0-301" name="__codelineno-0-301"></a>
-</span><span id="__span-0-302"><a id="__codelineno-0-302" name="__codelineno-0-302"></a><span class="sd">    :param event: The type of event to register the callback for.</span>
-</span><span id="__span-0-303"><a id="__codelineno-0-303" name="__codelineno-0-303"></a><span class="sd">    :type event: Type[EventType]</span>
-</span><span id="__span-0-304"><a id="__codelineno-0-304" name="__codelineno-0-304"></a><span class="sd">    :return: A decorator that registers the callback function.</span>
-</span><span id="__span-0-305"><a id="__codelineno-0-305" name="__codelineno-0-305"></a><span class="sd">    :rtype: Callable[[Callable[[NewClient, EventType], None]], None]</span>
-</span><span id="__span-0-306"><a id="__codelineno-0-306" name="__codelineno-0-306"></a><span class="sd">    """</span>
-</span><span id="__span-0-307"><a id="__codelineno-0-307" name="__codelineno-0-307"></a>
-</span><span id="__span-0-308"><a id="__codelineno-0-308" name="__codelineno-0-308"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">callback</span><span class="p">(</span><span class="n">func</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">NewClient</span><span class="p">,</span> <span class="n">EventType</span><span class="p">],</span> <span class="kc">None</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="__span-0-309"><a id="__codelineno-0-309" name="__codelineno-0-309"></a>        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="s2">"__self__"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">func</span><span class="o">.</span><span class="vm">__self__</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
-</span><span id="__span-0-310"><a id="__codelineno-0-310" name="__codelineno-0-310"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">list_func</span><span class="p">[</span><span class="n">EVENT_TO_INT</span><span class="p">[</span><span class="n">event</span><span class="p">]]</span> <span class="o">=</span> <span class="n">weakref</span><span class="o">.</span><span class="n">WeakMethod</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
-</span><span id="__span-0-311"><a id="__codelineno-0-311" name="__codelineno-0-311"></a>        <span class="k">else</span><span class="p">:</span>
-</span><span id="__span-0-312"><a id="__codelineno-0-312" name="__codelineno-0-312"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">list_func</span><span class="p">[</span><span class="n">EVENT_TO_INT</span><span class="p">[</span><span class="n">event</span><span class="p">]]</span> <span class="o">=</span> <span class="n">func</span>
-</span><span id="__span-0-313"><a id="__codelineno-0-313" name="__codelineno-0-313"></a>
-</span><span id="__span-0-314"><a id="__codelineno-0-314" name="__codelineno-0-314"></a>    <span class="k">return</span> <span class="n">callback</span>
+              <div class="language-python highlight"><table class="highlighttable"><tr><td class="linenos"><div class="linenodiv"><pre><span></span><span class="normal"><a href="#neonize.events.Event.__call__--source--__codelineno-0-296">296</a></span>
+<span class="normal"><a href="#neonize.events.Event.__call__--source--__codelineno-0-297">297</a></span>
+<span class="normal"><a href="#neonize.events.Event.__call__--source--__codelineno-0-298">298</a></span>
+<span class="normal"><a href="#neonize.events.Event.__call__--source--__codelineno-0-299">299</a></span>
+<span class="normal"><a href="#neonize.events.Event.__call__--source--__codelineno-0-300">300</a></span>
+<span class="normal"><a href="#neonize.events.Event.__call__--source--__codelineno-0-301">301</a></span>
+<span class="normal"><a href="#neonize.events.Event.__call__--source--__codelineno-0-302">302</a></span>
+<span class="normal"><a href="#neonize.events.Event.__call__--source--__codelineno-0-303">303</a></span>
+<span class="normal"><a href="#neonize.events.Event.__call__--source--__codelineno-0-304">304</a></span>
+<span class="normal"><a href="#neonize.events.Event.__call__--source--__codelineno-0-305">305</a></span>
+<span class="normal"><a href="#neonize.events.Event.__call__--source--__codelineno-0-306">306</a></span>
+<span class="normal"><a href="#neonize.events.Event.__call__--source--__codelineno-0-307">307</a></span>
+<span class="normal"><a href="#neonize.events.Event.__call__--source--__codelineno-0-308">308</a></span>
+<span class="normal"><a href="#neonize.events.Event.__call__--source--__codelineno-0-309">309</a></span>
+<span class="normal"><a href="#neonize.events.Event.__call__--source--__codelineno-0-310">310</a></span>
+<span class="normal"><a href="#neonize.events.Event.__call__--source--__codelineno-0-311">311</a></span>
+<span class="normal"><a href="#neonize.events.Event.__call__--source--__codelineno-0-312">312</a></span>
+<span class="normal"><a href="#neonize.events.Event.__call__--source--__codelineno-0-313">313</a></span>
+<span class="normal"><a href="#neonize.events.Event.__call__--source--__codelineno-0-314">314</a></span></pre></div></td><td class="code"><div><pre><span></span><code><span id="neonize.events.Event.__call__--source--__span-0-296"><a id="neonize.events.Event.__call__--source--__codelineno-0-296" name="neonize.events.Event.__call__--source--__codelineno-0-296"></a><span class="k">def</span><span class="w"> </span><span class="fm">__call__</span><span class="p">(</span>
+</span><span id="neonize.events.Event.__call__--source--__span-0-297"><a id="neonize.events.Event.__call__--source--__codelineno-0-297" name="neonize.events.Event.__call__--source--__codelineno-0-297"></a>    <span class="bp">self</span><span class="p">,</span> <span class="n">event</span><span class="p">:</span> <span class="nb">type</span><span class="p">[</span><span class="n">EventType</span><span class="p">]</span>
+</span><span id="neonize.events.Event.__call__--source--__span-0-298"><a id="neonize.events.Event.__call__--source--__codelineno-0-298" name="neonize.events.Event.__call__--source--__codelineno-0-298"></a><span class="p">)</span> <span class="o">-&gt;</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">Callable</span><span class="p">[[</span><span class="n">NewClient</span><span class="p">,</span> <span class="n">EventType</span><span class="p">],</span> <span class="kc">None</span><span class="p">]],</span> <span class="kc">None</span><span class="p">]:</span>
+</span><span id="neonize.events.Event.__call__--source--__span-0-299"><a id="neonize.events.Event.__call__--source--__codelineno-0-299" name="neonize.events.Event.__call__--source--__codelineno-0-299"></a><span class="w">    </span><span class="sd">"""</span>
+</span><span id="neonize.events.Event.__call__--source--__span-0-300"><a id="neonize.events.Event.__call__--source--__codelineno-0-300" name="neonize.events.Event.__call__--source--__codelineno-0-300"></a><span class="sd">    Registers a callback function for a specific event type.</span>
+</span><span id="neonize.events.Event.__call__--source--__span-0-301"><a id="neonize.events.Event.__call__--source--__codelineno-0-301" name="neonize.events.Event.__call__--source--__codelineno-0-301"></a>
+</span><span id="neonize.events.Event.__call__--source--__span-0-302"><a id="neonize.events.Event.__call__--source--__codelineno-0-302" name="neonize.events.Event.__call__--source--__codelineno-0-302"></a><span class="sd">    :param event: The type of event to register the callback for.</span>
+</span><span id="neonize.events.Event.__call__--source--__span-0-303"><a id="neonize.events.Event.__call__--source--__codelineno-0-303" name="neonize.events.Event.__call__--source--__codelineno-0-303"></a><span class="sd">    :type event: Type[EventType]</span>
+</span><span id="neonize.events.Event.__call__--source--__span-0-304"><a id="neonize.events.Event.__call__--source--__codelineno-0-304" name="neonize.events.Event.__call__--source--__codelineno-0-304"></a><span class="sd">    :return: A decorator that registers the callback function.</span>
+</span><span id="neonize.events.Event.__call__--source--__span-0-305"><a id="neonize.events.Event.__call__--source--__codelineno-0-305" name="neonize.events.Event.__call__--source--__codelineno-0-305"></a><span class="sd">    :rtype: Callable[[Callable[[NewClient, EventType], None]], None]</span>
+</span><span id="neonize.events.Event.__call__--source--__span-0-306"><a id="neonize.events.Event.__call__--source--__codelineno-0-306" name="neonize.events.Event.__call__--source--__codelineno-0-306"></a><span class="sd">    """</span>
+</span><span id="neonize.events.Event.__call__--source--__span-0-307"><a id="neonize.events.Event.__call__--source--__codelineno-0-307" name="neonize.events.Event.__call__--source--__codelineno-0-307"></a>
+</span><span id="neonize.events.Event.__call__--source--__span-0-308"><a id="neonize.events.Event.__call__--source--__codelineno-0-308" name="neonize.events.Event.__call__--source--__codelineno-0-308"></a>    <span class="k">def</span><span class="w"> </span><span class="nf">callback</span><span class="p">(</span><span class="n">func</span><span class="p">:</span> <span class="n">Callable</span><span class="p">[[</span><span class="n">NewClient</span><span class="p">,</span> <span class="n">EventType</span><span class="p">],</span> <span class="kc">None</span><span class="p">])</span> <span class="o">-&gt;</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="neonize.events.Event.__call__--source--__span-0-309"><a id="neonize.events.Event.__call__--source--__codelineno-0-309" name="neonize.events.Event.__call__--source--__codelineno-0-309"></a>        <span class="k">if</span> <span class="nb">hasattr</span><span class="p">(</span><span class="n">func</span><span class="p">,</span> <span class="s2">"__self__"</span><span class="p">)</span> <span class="ow">and</span> <span class="n">func</span><span class="o">.</span><span class="vm">__self__</span> <span class="ow">is</span> <span class="ow">not</span> <span class="kc">None</span><span class="p">:</span>
+</span><span id="neonize.events.Event.__call__--source--__span-0-310"><a id="neonize.events.Event.__call__--source--__codelineno-0-310" name="neonize.events.Event.__call__--source--__codelineno-0-310"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">list_func</span><span class="p">[</span><span class="n">EVENT_TO_INT</span><span class="p">[</span><span class="n">event</span><span class="p">]]</span> <span class="o">=</span> <span class="n">weakref</span><span class="o">.</span><span class="n">WeakMethod</span><span class="p">(</span><span class="n">func</span><span class="p">)</span>
+</span><span id="neonize.events.Event.__call__--source--__span-0-311"><a id="neonize.events.Event.__call__--source--__codelineno-0-311" name="neonize.events.Event.__call__--source--__codelineno-0-311"></a>        <span class="k">else</span><span class="p">:</span>
+</span><span id="neonize.events.Event.__call__--source--__span-0-312"><a id="neonize.events.Event.__call__--source--__codelineno-0-312" name="neonize.events.Event.__call__--source--__codelineno-0-312"></a>            <span class="bp">self</span><span class="o">.</span><span class="n">list_func</span><span class="p">[</span><span class="n">EVENT_TO_INT</span><span class="p">[</span><span class="n">event</span><span class="p">]]</span> <span class="o">=</span> <span class="n">func</span>
+</span><span id="neonize.events.Event.__call__--source--__span-0-313"><a id="neonize.events.Event.__call__--source--__codelineno-0-313" name="neonize.events.Event.__call__--source--__codelineno-0-313"></a>
+</span><span id="neonize.events.Event.__call__--source--__span-0-314"><a id="neonize.events.Event.__call__--source--__codelineno-0-314" name="neonize.events.Event.__call__--source--__codelineno-0-314"></a>    <span class="k">return</span> <span class="n">callback</span>
 </span></code></pre></div></td></tr></table></div>
             </details>
     </div>
@@ -2954,7 +2974,7 @@ Also sets up a default blocking function and an empty dictionary for list functi
   </span>
 
 <a href="#neonize.events.event" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">event</span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-external" title="threading.Event" href="https://docs.python.org/3/library/threading.html#threading.Event">EventThread</a></span><span class="p">()</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="n">event</span> <span class="o">=</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;threading.Event&lt;/code&gt;" href="https://docs.python.org/3/library/threading.html#threading.Event">EventThread</a></span><span class="p">()</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents first">
@@ -2973,7 +2993,7 @@ Also sets up a default blocking function and an empty dictionary for list functi
 
 
 <a href="#neonize.events.QREv" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">QREv</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">Codes</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Iterable" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable">Iterable</a></span><span class="p">[</span><span class="n"><span title="builtins.str">str</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">QREv</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">Codes</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;collections.abc.Iterable&lt;/code&gt;" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable">Iterable</a></span><span class="p">[</span><span class="n"><span title="builtins.str">str</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents first">
@@ -3500,7 +3520,7 @@ Also sets up a default blocking function and an empty dictionary for list functi
 
 
 <a href="#neonize.events.ReceiptEv" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">ReceiptEv</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">MessageSource</span><span class="p">:</span> <span class="n"><span title="neonize.proto.Neonize_pb2.Global___MessageSource">Global___MessageSource</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">MessageIDs</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Iterable" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable">Iterable</a></span><span class="p">[</span><span class="n"><span title="builtins.str">str</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Timestamp</span><span class="p">:</span> <span class="n"><span title="builtins.int">int</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Type</span><span class="p">:</span> <span class="n"><span title="neonize.proto.Neonize_pb2.Global___Receipt.ReceiptType.ValueType">ValueType</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">ReceiptEv</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">MessageSource</span><span class="p">:</span> <span class="n"><span title="neonize.proto.Neonize_pb2.Global___MessageSource">Global___MessageSource</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">MessageIDs</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;collections.abc.Iterable&lt;/code&gt;" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable">Iterable</a></span><span class="p">[</span><span class="n"><span title="builtins.str">str</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Timestamp</span><span class="p">:</span> <span class="n"><span title="builtins.int">int</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Type</span><span class="p">:</span> <span class="n"><span title="neonize.proto.Neonize_pb2.Global___Receipt.ReceiptType.ValueType">ValueType</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents first">
@@ -3652,7 +3672,7 @@ Message (Defined) // 17
 
 
 <a href="#neonize.events.GroupInfoEv" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">GroupInfoEv</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">JID</span><span class="p">:</span> <span class="n"><span title="neonize.proto.Neonize_pb2.Global___JID">Global___JID</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Notify</span><span class="p">:</span> <span class="n"><span title="builtins.str">str</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Sender</span><span class="p">:</span> <span class="n"><span title="neonize.proto.Neonize_pb2.Global___JID">Global___JID</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Timestamp</span><span class="p">:</span> <span class="n"><span title="builtins.int">int</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Name</span><span class="p">:</span> <span class="n"><span title="neonize.proto.Neonize_pb2.Global___GroupName">Global___GroupName</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Topic</span><span class="p">:</span> <span class="n"><span title="neonize.proto.Neonize_pb2.Global___GroupTopic">Global___GroupTopic</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Locked</span><span class="p">:</span> <span class="n"><span title="neonize.proto.Neonize_pb2.Global___GroupLocked">Global___GroupLocked</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Announce</span><span class="p">:</span> <span class="n"><span title="neonize.proto.Neonize_pb2.Global___GroupAnnounce">Global___GroupAnnounce</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Ephemeral</span><span class="p">:</span> <span class="n"><span title="neonize.proto.Neonize_pb2.Global___GroupEphemeral">Global___GroupEphemeral</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Delete</span><span class="p">:</span> <span class="n"><span title="neonize.proto.Neonize_pb2.Global___GroupDelete">Global___GroupDelete</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Link</span><span class="p">:</span> <span class="n"><span title="neonize.proto.Neonize_pb2.Global___GroupLinkChange">Global___GroupLinkChange</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Unlink</span><span class="p">:</span> <span class="n"><span title="neonize.proto.Neonize_pb2.Global___GroupLinkChange">Global___GroupLinkChange</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">NewInviteLink</span><span class="p">:</span> <span class="n"><span title="builtins.str">str</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">PrevParticipantsVersionID</span><span class="p">:</span> <span class="n"><span title="builtins.str">str</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">ParticipantVersionID</span><span class="p">:</span> <span class="n"><span title="builtins.str">str</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">JoinReason</span><span class="p">:</span> <span class="n"><span title="builtins.str">str</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Join</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Iterable" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable">Iterable</a></span><span class="p">[</span><span class="n"><span title="neonize.proto.Neonize_pb2.Global___JID">Global___JID</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Leave</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Iterable" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable">Iterable</a></span><span class="p">[</span><span class="n"><span title="neonize.proto.Neonize_pb2.Global___JID">Global___JID</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Promote</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Iterable" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable">Iterable</a></span><span class="p">[</span><span class="n"><span title="neonize.proto.Neonize_pb2.Global___JID">Global___JID</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Demote</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Iterable" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable">Iterable</a></span><span class="p">[</span><span class="n"><span title="neonize.proto.Neonize_pb2.Global___JID">Global___JID</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">UnknownChanges</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Iterable" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable">Iterable</a></span><span class="p">[</span><span class="n"><span title="neonize.proto.Neonize_pb2.Global___Node">Global___Node</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">GroupInfoEv</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">JID</span><span class="p">:</span> <span class="n"><span title="neonize.proto.Neonize_pb2.Global___JID">Global___JID</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Notify</span><span class="p">:</span> <span class="n"><span title="builtins.str">str</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Sender</span><span class="p">:</span> <span class="n"><span title="neonize.proto.Neonize_pb2.Global___JID">Global___JID</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Timestamp</span><span class="p">:</span> <span class="n"><span title="builtins.int">int</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Name</span><span class="p">:</span> <span class="n"><span title="neonize.proto.Neonize_pb2.Global___GroupName">Global___GroupName</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Topic</span><span class="p">:</span> <span class="n"><span title="neonize.proto.Neonize_pb2.Global___GroupTopic">Global___GroupTopic</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Locked</span><span class="p">:</span> <span class="n"><span title="neonize.proto.Neonize_pb2.Global___GroupLocked">Global___GroupLocked</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Announce</span><span class="p">:</span> <span class="n"><span title="neonize.proto.Neonize_pb2.Global___GroupAnnounce">Global___GroupAnnounce</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Ephemeral</span><span class="p">:</span> <span class="n"><span title="neonize.proto.Neonize_pb2.Global___GroupEphemeral">Global___GroupEphemeral</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Delete</span><span class="p">:</span> <span class="n"><span title="neonize.proto.Neonize_pb2.Global___GroupDelete">Global___GroupDelete</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Link</span><span class="p">:</span> <span class="n"><span title="neonize.proto.Neonize_pb2.Global___GroupLinkChange">Global___GroupLinkChange</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Unlink</span><span class="p">:</span> <span class="n"><span title="neonize.proto.Neonize_pb2.Global___GroupLinkChange">Global___GroupLinkChange</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">NewInviteLink</span><span class="p">:</span> <span class="n"><span title="builtins.str">str</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">PrevParticipantsVersionID</span><span class="p">:</span> <span class="n"><span title="builtins.str">str</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">ParticipantVersionID</span><span class="p">:</span> <span class="n"><span title="builtins.str">str</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">JoinReason</span><span class="p">:</span> <span class="n"><span title="builtins.str">str</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Join</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;collections.abc.Iterable&lt;/code&gt;" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable">Iterable</a></span><span class="p">[</span><span class="n"><span title="neonize.proto.Neonize_pb2.Global___JID">Global___JID</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Leave</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;collections.abc.Iterable&lt;/code&gt;" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable">Iterable</a></span><span class="p">[</span><span class="n"><span title="neonize.proto.Neonize_pb2.Global___JID">Global___JID</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Promote</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;collections.abc.Iterable&lt;/code&gt;" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable">Iterable</a></span><span class="p">[</span><span class="n"><span title="neonize.proto.Neonize_pb2.Global___JID">Global___JID</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Demote</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;collections.abc.Iterable&lt;/code&gt;" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable">Iterable</a></span><span class="p">[</span><span class="n"><span title="neonize.proto.Neonize_pb2.Global___JID">Global___JID</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">UnknownChanges</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;collections.abc.Iterable&lt;/code&gt;" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable">Iterable</a></span><span class="p">[</span><span class="n"><span title="neonize.proto.Neonize_pb2.Global___Node">Global___Node</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents first">
@@ -4329,7 +4349,7 @@ Message (Defined) // 17
 
 
 <a href="#neonize.events.BlocklistEv" class="headerlink" title="Permanent link">&para;</a></h3>
-<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">BlocklistEv</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">Action</span><span class="p">:</span> <span class="n"><span title="neonize.proto.Neonize_pb2.Global___BlocklistEvent.Actions.ValueType">ValueType</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">DHASH</span><span class="p">:</span> <span class="n"><span title="builtins.str">str</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">PrevDHash</span><span class="p">:</span> <span class="n"><span title="builtins.str">str</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Changes</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="collections.abc.Iterable" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable">Iterable</a></span><span class="p">[</span><span class="n"><span title="neonize.proto.Neonize_pb2.Global___BlocklistChange">Global___BlocklistChange</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">)</span>
+<div class="language-python doc-signature highlight"><pre><span></span><code><span id="__span-0-1"><a id="__codelineno-0-1" name="__codelineno-0-1" href="#__codelineno-0-1"></a><span class="nf">BlocklistEv</span><span class="p">(</span><span class="o">*</span><span class="p">,</span> <span class="n">Action</span><span class="p">:</span> <span class="n"><span title="neonize.proto.Neonize_pb2.Global___BlocklistEvent.Actions.ValueType">ValueType</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">DHASH</span><span class="p">:</span> <span class="n"><span title="builtins.str">str</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">PrevDHash</span><span class="p">:</span> <span class="n"><span title="builtins.str">str</span></span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">,</span> <span class="n">Changes</span><span class="p">:</span> <span class="n"><a class="autorefs autorefs-external" title="&lt;code&gt;collections.abc.Iterable&lt;/code&gt;" href="https://docs.python.org/3/library/collections.abc.html#collections.abc.Iterable">Iterable</a></span><span class="p">[</span><span class="n"><span title="neonize.proto.Neonize_pb2.Global___BlocklistChange">Global___BlocklistChange</span></span><span class="p">]</span> <span class="o">|</span> <span class="kc">None</span> <span class="o">=</span> <span class="o">...</span><span class="p">)</span>
 </span></code></pre></div>
 
     <div class="doc doc-contents first">
@@ -4827,17 +4847,22 @@ Message (Defined) // 17
 </footer>
       
     </div>
-    <div class="md-dialog" data-md-component="dialog">
+    <div class="md-dialog" data-md-component="dialog" role="status" aria-atomic="true">
       <div class="md-dialog__inner md-typeset"></div>
     </div>
     
-      <div class="md-progress" data-md-component="progress" role="progressbar"></div>
+      
+<div class="md-progress" data-md-component="progress" role="progressbar" aria-label="Loading"></div>
     
     
     
       
       
-      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.sections","navigation.tabs","navigation.tabs.sticky","navigation.top","navigation.path","navigation.tracking","navigation.instant","navigation.instant.progress","navigation.expand","navigation.indexes","navigation.footer","content.code.copy","content.code.annotate","content.code.line_highlight","content.tabs.link","content.tooltips","search.suggest","search.highlight","search.share","toc.follow","toc.integrate"],"search":"../../assets/javascripts/workers/search.7d14d953.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"alias":true,"default":"latest","provider":"mike"}}</script>
+      
+      
+        
+        
+      <script id="__config" type="application/json">{"annotate":null,"base":"../..","features":["navigation.sections","navigation.tabs","navigation.tabs.sticky","navigation.top","navigation.path","navigation.tracking","navigation.instant","navigation.instant.progress","navigation.expand","navigation.indexes","navigation.footer","content.code.copy","content.code.annotate","content.code.line_highlight","content.tabs.link","content.tooltips","search.suggest","search.highlight","search.share","toc.follow","toc.integrate"],"redirect":null,"search":"../../assets/javascripts/workers/search.719e0d91.min.js","tags":null,"translations":{"clipboard.copied":"Copied to clipboard","clipboard.copy":"Copy to clipboard","clipboard.error":"Could not copy to clipboard","search.result.more.one":"1 more on this page","search.result.more.other":"# more on this page","search.result.none":"No matching documents","search.result.one":"1 matching document","search.result.other":"# matching documents","search.result.placeholder":"Type to start searching","search.result.term.missing":"Missing","select.version":"Select version"},"version":{"alias":true,"default":"latest","provider":"mike"}}</script>
     
     
 <!-- Context7 Chat Widget -->
@@ -4847,7 +4872,8 @@ Message (Defined) // 17
   data-placeholder="Ask me anything about Neonize..."
 ></script>
 
-      <script src="../../assets/javascripts/bundle.49251538.min.js"></script>
+      <script src="../../assets/javascripts/bundle.40ef154a.min.js"></script>
+      
       
     
 
