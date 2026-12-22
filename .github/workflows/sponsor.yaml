@@ -4,16 +4,18 @@ on:
   schedule:
     - cron: 30 15 * * 0-6
 permissions:
-  contents: write
+  contents: read
 jobs:
   deploy:
     runs-on: ubuntu-latest
+    permissions:
+      contents: write
     steps:
       - name: Checkout 🛎️
-        uses: actions/checkout@v2
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
 
       - name: Generate Sponsors 💖
-        uses: JamesIves/github-sponsors-readme-action@v1
+        uses: JamesIves/github-sponsors-readme-action@02650b8cd445fc16dfef73195f9c406dce041623 # v1
         with:
           token: ${{ secrets.PAT }}
           file: 'README.md'
@@ -21,7 +23,7 @@ jobs:
       # ⚠️ Note: You can use any deployment step here to automatically push the README
       # changes back to your branch.
       - name: Deploy to GitHub Pages 🚀
-        uses: JamesIves/github-pages-deploy-action@v4
+        uses: JamesIves/github-pages-deploy-action@fa24774553152dd7873cd16ebd8d959b010c5445 # v4
         with:
           branch: master # The branch the action should deploy to.
           folder: '.'
