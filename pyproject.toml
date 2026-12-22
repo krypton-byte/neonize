@@ -2,7 +2,7 @@
 name = "neonize"
 description = "Neonize is a Python library designed to streamline the automation of tasks on WhatsApp"
 readme = "README.md"
-requires-python = ">=3.11"
+requires-python = ">=3.11.5"
 dynamic = ["version"]
 dependencies = [
     "cryptography>=51.0.1",

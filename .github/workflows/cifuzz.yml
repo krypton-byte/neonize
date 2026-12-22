@@ -1,0 +1,37 @@
+name: ClusterFuzzLite
+
+on:
+  pull_request:
+    paths:
+      - "goneonize/**"
+      - ".clusterfuzzlite/**"
+      - ".github/workflows/cifuzz.yml"
+  schedule:
+    - cron: "45 2 * * 1" # every Monday 02:45 UTC
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  Fuzzing:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        sanitizer: [address]
+    steps:
+      - name: Build Fuzzers (${{ matrix.sanitizer }})
+        id: build
+        uses: google/clusterfuzzlite/actions/build_fuzzers@884713a6c30a92e5e8544c39945cd7cb630abcd1 # v1
+        with:
+          language: go
+          sanitizer: ${{ matrix.sanitizer }}
+      - name: Run Fuzzers (${{ matrix.sanitizer }})
+        uses: google/clusterfuzzlite/actions/run_fuzzers@884713a6c30a92e5e8544c39945cd7cb630abcd1 # v1
+        with:
+          fuzz-seconds: 60
+          language: go
+          sanitizer: ${{ matrix.sanitizer }}
+          mode: code-change
+          output-sarif: true
