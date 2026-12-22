@@ -5,11 +5,12 @@ readme = "README.md"
 requires-python = ">=3.10"
 dynamic = ["version"]
 dependencies = [
-    "cryptography>=44.0.0",
-    "httpx>=0.28.1",
+    "cryptography>=51.0.1",
+    "httpx>=0.29.0",
     "linkpreview>=0.11.0",
     "phonenumbers>=8.13.52",
-    "pillow>=11.1.0",
+    "pillow>=13.0.0 ; python_version >= '3.11'",
+    "pillow>=11.1.0 ; python_version < '3.11'",
     "protobuf>=6.32.1",
     "pycryptodome>=3.20.0",
     "python-magic>=0.4.27 ; sys_platform != 'win32'",
