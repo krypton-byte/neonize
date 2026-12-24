@@ -269,18 +269,26 @@ class UserDataAccessProvisioningResponse(_message.Message):
 
     STATUS_FIELD_NUMBER: _builtins.int
     AGENTSTATEROOTENROLLMENT_FIELD_NUMBER: _builtins.int
+    INDEXSTATUS_FIELD_NUMBER: _builtins.int
+    DELETION_FIELD_NUMBER: _builtins.int
     status: Global___UserDataAccessProvisioningResponse.Status.ValueType
     @_builtins.property
     def agentStateRootEnrollment(self) -> Global___AgentStateRootProvisioningResponse: ...
+    @_builtins.property
+    def indexStatus(self) -> Global___UserDataIndexStatusResponse: ...
+    @_builtins.property
+    def deletion(self) -> Global___UserDataDeletionResponse: ...
     def __init__(
         self,
         *,
         status: Global___UserDataAccessProvisioningResponse.Status.ValueType = ...,
         agentStateRootEnrollment: Global___AgentStateRootProvisioningResponse | None = ...,
+        indexStatus: Global___UserDataIndexStatusResponse | None = ...,
+        deletion: Global___UserDataDeletionResponse | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["agentStateRootEnrollment", b"agentStateRootEnrollment"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["agentStateRootEnrollment", b"agentStateRootEnrollment", "deletion", b"deletion", "indexStatus", b"indexStatus"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["agentStateRootEnrollment", b"agentStateRootEnrollment", "status", b"status"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["agentStateRootEnrollment", b"agentStateRootEnrollment", "deletion", b"deletion", "indexStatus", b"indexStatus", "status", b"status"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -331,6 +339,112 @@ class AgentStateRootProvisioningResponse(_message.Message):
 Global___AgentStateRootProvisioningResponse: _TypeAlias = AgentStateRootProvisioningResponse  # noqa: Y015
 
 @_typing.final
+class UserDataDeletionResponse(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    class _Status:
+        ValueType = _typing.NewType("ValueType", _builtins.int)
+        V: _TypeAlias = ValueType  # noqa: Y015
+
+    class _StatusEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[UserDataDeletionResponse._Status.ValueType], _builtins.type):
+        DESCRIPTOR: _descriptor.EnumDescriptor
+        STATUS_UNKNOWN: UserDataDeletionResponse._Status.ValueType  # 0
+        DELETED: UserDataDeletionResponse._Status.ValueType  # 1
+        INVALID: UserDataDeletionResponse._Status.ValueType  # 2
+        RETRY: UserDataDeletionResponse._Status.ValueType  # 3
+        REFUSED: UserDataDeletionResponse._Status.ValueType  # 4
+        AUTH_REQUIRED: UserDataDeletionResponse._Status.ValueType  # 5
+
+    class Status(_Status, metaclass=_StatusEnumTypeWrapper): ...
+    STATUS_UNKNOWN: UserDataDeletionResponse.Status.ValueType  # 0
+    DELETED: UserDataDeletionResponse.Status.ValueType  # 1
+    INVALID: UserDataDeletionResponse.Status.ValueType  # 2
+    RETRY: UserDataDeletionResponse.Status.ValueType  # 3
+    REFUSED: UserDataDeletionResponse.Status.ValueType  # 4
+    AUTH_REQUIRED: UserDataDeletionResponse.Status.ValueType  # 5
+
+    @_typing.final
+    class Step(_message.Message):
+        DESCRIPTOR: _descriptor.Descriptor
+
+        class _Outcome:
+            ValueType = _typing.NewType("ValueType", _builtins.int)
+            V: _TypeAlias = ValueType  # noqa: Y015
+
+        class _OutcomeEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[UserDataDeletionResponse.Step._Outcome.ValueType], _builtins.type):
+            DESCRIPTOR: _descriptor.EnumDescriptor
+            OUTCOME_UNKNOWN: UserDataDeletionResponse.Step._Outcome.ValueType  # 0
+            DONE: UserDataDeletionResponse.Step._Outcome.ValueType  # 1
+            NOTHING_TO_DELETE: UserDataDeletionResponse.Step._Outcome.ValueType  # 2
+            FAILED: UserDataDeletionResponse.Step._Outcome.ValueType  # 3
+            NOT_RUN: UserDataDeletionResponse.Step._Outcome.ValueType  # 4
+
+        class Outcome(_Outcome, metaclass=_OutcomeEnumTypeWrapper): ...
+        OUTCOME_UNKNOWN: UserDataDeletionResponse.Step.Outcome.ValueType  # 0
+        DONE: UserDataDeletionResponse.Step.Outcome.ValueType  # 1
+        NOTHING_TO_DELETE: UserDataDeletionResponse.Step.Outcome.ValueType  # 2
+        FAILED: UserDataDeletionResponse.Step.Outcome.ValueType  # 3
+        NOT_RUN: UserDataDeletionResponse.Step.Outcome.ValueType  # 4
+
+        class _Kind:
+            ValueType = _typing.NewType("ValueType", _builtins.int)
+            V: _TypeAlias = ValueType  # noqa: Y015
+
+        class _KindEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[UserDataDeletionResponse.Step._Kind.ValueType], _builtins.type):
+            DESCRIPTOR: _descriptor.EnumDescriptor
+            KIND_UNKNOWN: UserDataDeletionResponse.Step._Kind.ValueType  # 0
+            INDEXING_LIST: UserDataDeletionResponse.Step._Kind.ValueType  # 1
+            INDEX_STORE: UserDataDeletionResponse.Step._Kind.ValueType  # 2
+            METADATA_STORE: UserDataDeletionResponse.Step._Kind.ValueType  # 3
+            KG_STORE: UserDataDeletionResponse.Step._Kind.ValueType  # 4
+            GAIA_RECORD: UserDataDeletionResponse.Step._Kind.ValueType  # 5
+            STORAGE_KEYS: UserDataDeletionResponse.Step._Kind.ValueType  # 6
+
+        class Kind(_Kind, metaclass=_KindEnumTypeWrapper): ...
+        KIND_UNKNOWN: UserDataDeletionResponse.Step.Kind.ValueType  # 0
+        INDEXING_LIST: UserDataDeletionResponse.Step.Kind.ValueType  # 1
+        INDEX_STORE: UserDataDeletionResponse.Step.Kind.ValueType  # 2
+        METADATA_STORE: UserDataDeletionResponse.Step.Kind.ValueType  # 3
+        KG_STORE: UserDataDeletionResponse.Step.Kind.ValueType  # 4
+        GAIA_RECORD: UserDataDeletionResponse.Step.Kind.ValueType  # 5
+        STORAGE_KEYS: UserDataDeletionResponse.Step.Kind.ValueType  # 6
+
+        KIND_FIELD_NUMBER: _builtins.int
+        OUTCOME_FIELD_NUMBER: _builtins.int
+        kind: Global___UserDataDeletionResponse.Step.Kind.ValueType
+        outcome: Global___UserDataDeletionResponse.Step.Outcome.ValueType
+        def __init__(
+            self,
+            *,
+            kind: Global___UserDataDeletionResponse.Step.Kind.ValueType = ...,
+            outcome: Global___UserDataDeletionResponse.Step.Outcome.ValueType = ...,
+        ) -> None: ...
+        _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+        def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["kind", b"kind", "outcome", b"outcome"]  # noqa: Y015
+        def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+        def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+    STATUS_FIELD_NUMBER: _builtins.int
+    STEPS_FIELD_NUMBER: _builtins.int
+    status: Global___UserDataDeletionResponse.Status.ValueType
+    @_builtins.property
+    def steps(self) -> _containers.RepeatedCompositeFieldContainer[Global___UserDataDeletionResponse.Step]: ...
+    def __init__(
+        self,
+        *,
+        status: Global___UserDataDeletionResponse.Status.ValueType = ...,
+        steps: _abc.Iterable[Global___UserDataDeletionResponse.Step] | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["status", b"status", "steps", b"steps"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___UserDataDeletionResponse: _TypeAlias = UserDataDeletionResponse  # noqa: Y015
+
+@_typing.final
 class MetadataSnapshotResponse(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
@@ -365,6 +479,122 @@ class MetadataSnapshotResponse(_message.Message):
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
 Global___MetadataSnapshotResponse: _TypeAlias = MetadataSnapshotResponse  # noqa: Y015
+
+@_typing.final
+class UserDataIndexStatusResponse(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    class _LabyrinthRead:
+        ValueType = _typing.NewType("ValueType", _builtins.int)
+        V: _TypeAlias = ValueType  # noqa: Y015
+
+    class _LabyrinthReadEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[UserDataIndexStatusResponse._LabyrinthRead.ValueType], _builtins.type):
+        DESCRIPTOR: _descriptor.EnumDescriptor
+        LABYRINTH_READ_UNKNOWN: UserDataIndexStatusResponse._LabyrinthRead.ValueType  # 0
+        READ_OK: UserDataIndexStatusResponse._LabyrinthRead.ValueType  # 1
+        READ_REFUSED: UserDataIndexStatusResponse._LabyrinthRead.ValueType  # 2
+        READ_FAILED: UserDataIndexStatusResponse._LabyrinthRead.ValueType  # 3
+        NO_READ_BUNDLE: UserDataIndexStatusResponse._LabyrinthRead.ValueType  # 4
+
+    class LabyrinthRead(_LabyrinthRead, metaclass=_LabyrinthReadEnumTypeWrapper): ...
+    LABYRINTH_READ_UNKNOWN: UserDataIndexStatusResponse.LabyrinthRead.ValueType  # 0
+    READ_OK: UserDataIndexStatusResponse.LabyrinthRead.ValueType  # 1
+    READ_REFUSED: UserDataIndexStatusResponse.LabyrinthRead.ValueType  # 2
+    READ_FAILED: UserDataIndexStatusResponse.LabyrinthRead.ValueType  # 3
+    NO_READ_BUNDLE: UserDataIndexStatusResponse.LabyrinthRead.ValueType  # 4
+
+    class _Status:
+        ValueType = _typing.NewType("ValueType", _builtins.int)
+        V: _TypeAlias = ValueType  # noqa: Y015
+
+    class _StatusEnumTypeWrapper(_enum_type_wrapper._EnumTypeWrapper[UserDataIndexStatusResponse._Status.ValueType], _builtins.type):
+        DESCRIPTOR: _descriptor.EnumDescriptor
+        STATUS_UNKNOWN: UserDataIndexStatusResponse._Status.ValueType  # 0
+        OK: UserDataIndexStatusResponse._Status.ValueType  # 1
+        REFUSED: UserDataIndexStatusResponse._Status.ValueType  # 2
+        INVALID: UserDataIndexStatusResponse._Status.ValueType  # 3
+        RETRY: UserDataIndexStatusResponse._Status.ValueType  # 4
+        AUTH_REQUIRED: UserDataIndexStatusResponse._Status.ValueType  # 5
+
+    class Status(_Status, metaclass=_StatusEnumTypeWrapper): ...
+    STATUS_UNKNOWN: UserDataIndexStatusResponse.Status.ValueType  # 0
+    OK: UserDataIndexStatusResponse.Status.ValueType  # 1
+    REFUSED: UserDataIndexStatusResponse.Status.ValueType  # 2
+    INVALID: UserDataIndexStatusResponse.Status.ValueType  # 3
+    RETRY: UserDataIndexStatusResponse.Status.ValueType  # 4
+    AUTH_REQUIRED: UserDataIndexStatusResponse.Status.ValueType  # 5
+
+    STATUS_FIELD_NUMBER: _builtins.int
+    NOWMS_FIELD_NUMBER: _builtins.int
+    INDEXEXISTS_FIELD_NUMBER: _builtins.int
+    INDEXSTARTEDMS_FIELD_NUMBER: _builtins.int
+    MESSAGESINDEXED_FIELD_NUMBER: _builtins.int
+    NEWESTMESSAGEMS_FIELD_NUMBER: _builtins.int
+    OLDESTMESSAGEMS_FIELD_NUMBER: _builtins.int
+    CHATSTOTAL_FIELD_NUMBER: _builtins.int
+    CHATSCOMPLETE_FIELD_NUMBER: _builtins.int
+    CHATSATOLDEST_FIELD_NUMBER: _builtins.int
+    CHATSBACKFILLING_FIELD_NUMBER: _builtins.int
+    CHATSNOTSTARTED_FIELD_NUMBER: _builtins.int
+    CHATSSTOPPED_FIELD_NUMBER: _builtins.int
+    CHATSWITHGAP_FIELD_NUMBER: _builtins.int
+    CHATSNEWERUNREAD_FIELD_NUMBER: _builtins.int
+    CHATSOLDERUNREAD_FIELD_NUMBER: _builtins.int
+    BACKFILLPAUSEDAT_FIELD_NUMBER: _builtins.int
+    ININDEXINGLIST_FIELD_NUMBER: _builtins.int
+    NEXTPASSATMS_FIELD_NUMBER: _builtins.int
+    LABYRINTHREAD_FIELD_NUMBER: _builtins.int
+    status: Global___UserDataIndexStatusResponse.Status.ValueType
+    nowMS: _builtins.int
+    indexExists: _builtins.bool
+    indexStartedMS: _builtins.int
+    messagesIndexed: _builtins.int
+    newestMessageMS: _builtins.int
+    oldestMessageMS: _builtins.int
+    chatsTotal: _builtins.int
+    chatsComplete: _builtins.int
+    chatsAtOldest: _builtins.int
+    chatsBackfilling: _builtins.int
+    chatsNotStarted: _builtins.int
+    chatsStopped: _builtins.int
+    chatsWithGap: _builtins.int
+    chatsNewerUnread: _builtins.int
+    chatsOlderUnread: _builtins.int
+    backfillPausedAt: _builtins.int
+    inIndexingList: _builtins.bool
+    nextPassAtMS: _builtins.int
+    labyrinthRead: Global___UserDataIndexStatusResponse.LabyrinthRead.ValueType
+    def __init__(
+        self,
+        *,
+        status: Global___UserDataIndexStatusResponse.Status.ValueType = ...,
+        nowMS: _builtins.int = ...,
+        indexExists: _builtins.bool = ...,
+        indexStartedMS: _builtins.int = ...,
+        messagesIndexed: _builtins.int = ...,
+        newestMessageMS: _builtins.int = ...,
+        oldestMessageMS: _builtins.int = ...,
+        chatsTotal: _builtins.int = ...,
+        chatsComplete: _builtins.int = ...,
+        chatsAtOldest: _builtins.int = ...,
+        chatsBackfilling: _builtins.int = ...,
+        chatsNotStarted: _builtins.int = ...,
+        chatsStopped: _builtins.int = ...,
+        chatsWithGap: _builtins.int = ...,
+        chatsNewerUnread: _builtins.int = ...,
+        chatsOlderUnread: _builtins.int = ...,
+        backfillPausedAt: _builtins.int = ...,
+        inIndexingList: _builtins.bool = ...,
+        nextPassAtMS: _builtins.int = ...,
+        labyrinthRead: Global___UserDataIndexStatusResponse.LabyrinthRead.ValueType = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["backfillPausedAt", b"backfillPausedAt", "chatsAtOldest", b"chatsAtOldest", "chatsBackfilling", b"chatsBackfilling", "chatsComplete", b"chatsComplete", "chatsNewerUnread", b"chatsNewerUnread", "chatsNotStarted", b"chatsNotStarted", "chatsOlderUnread", b"chatsOlderUnread", "chatsStopped", b"chatsStopped", "chatsTotal", b"chatsTotal", "chatsWithGap", b"chatsWithGap", "inIndexingList", b"inIndexingList", "indexExists", b"indexExists", "indexStartedMS", b"indexStartedMS", "labyrinthRead", b"labyrinthRead", "messagesIndexed", b"messagesIndexed", "newestMessageMS", b"newestMessageMS", "nextPassAtMS", b"nextPassAtMS", "nowMS", b"nowMS", "oldestMessageMS", b"oldestMessageMS", "status", b"status"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___UserDataIndexStatusResponse: _TypeAlias = UserDataIndexStatusResponse  # noqa: Y015
 
 @_typing.final
 class TEEMessage(_message.Message):
@@ -1051,10 +1281,12 @@ class TEELabyrinthReadBundle(_message.Message):
     EPOCHS_FIELD_NUMBER: _builtins.int
     ORFCLIENTKEY_FIELD_NUMBER: _builtins.int
     WACANONICALUSERFBID_FIELD_NUMBER: _builtins.int
+    INITIALEPOCHROOTKEY_FIELD_NUMBER: _builtins.int
     graphqlAccessToken: _builtins.bytes
     backupDeviceID: _builtins.int
     orfClientKey: _builtins.bytes
     waCanonicalUserFbid: _builtins.int
+    initialEpochRootKey: _builtins.bytes
     @_builtins.property
     def threadKeys(self) -> _containers.RepeatedCompositeFieldContainer[Global___TEELabyrinthThreadKeys]: ...
     @_builtins.property
@@ -1068,10 +1300,11 @@ class TEELabyrinthReadBundle(_message.Message):
         epochs: _abc.Iterable[Global___EpochRoot] | None = ...,
         orfClientKey: _builtins.bytes = ...,
         waCanonicalUserFbid: _builtins.int = ...,
+        initialEpochRootKey: _builtins.bytes = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["backupDeviceID", b"backupDeviceID", "epochs", b"epochs", "graphqlAccessToken", b"graphqlAccessToken", "orfClientKey", b"orfClientKey", "threadKeys", b"threadKeys", "waCanonicalUserFbid", b"waCanonicalUserFbid"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["backupDeviceID", b"backupDeviceID", "epochs", b"epochs", "graphqlAccessToken", b"graphqlAccessToken", "initialEpochRootKey", b"initialEpochRootKey", "orfClientKey", b"orfClientKey", "threadKeys", b"threadKeys", "waCanonicalUserFbid", b"waCanonicalUserFbid"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -1225,6 +1458,8 @@ class UserDataAccessProvisioningRequest(_message.Message):
     USERROOTKEY_FIELD_NUMBER: _builtins.int
     IDENTITYTOKEN_FIELD_NUMBER: _builtins.int
     AGENTSTATEROOTENROLLMENT_FIELD_NUMBER: _builtins.int
+    INDEXSTATUS_FIELD_NUMBER: _builtins.int
+    DELETION_FIELD_NUMBER: _builtins.int
     userJID: _builtins.str
     userRootKey: _builtins.bytes
     @_builtins.property
@@ -1233,6 +1468,10 @@ class UserDataAccessProvisioningRequest(_message.Message):
     def identityToken(self) -> Global___IdentityToken: ...
     @_builtins.property
     def agentStateRootEnrollment(self) -> Global___AgentStateRootProvisioningRequest: ...
+    @_builtins.property
+    def indexStatus(self) -> Global___UserDataIndexStatusRequest: ...
+    @_builtins.property
+    def deletion(self) -> Global___UserDataDeletionRequest: ...
     def __init__(
         self,
         *,
@@ -1241,10 +1480,12 @@ class UserDataAccessProvisioningRequest(_message.Message):
         userRootKey: _builtins.bytes = ...,
         identityToken: Global___IdentityToken | None = ...,
         agentStateRootEnrollment: Global___AgentStateRootProvisioningRequest | None = ...,
+        indexStatus: Global___UserDataIndexStatusRequest | None = ...,
+        deletion: Global___UserDataDeletionRequest | None = ...,
     ) -> None: ...
-    _HasFieldArgType: _TypeAlias = _typing.Literal["agentStateRootEnrollment", b"agentStateRootEnrollment", "identityToken", b"identityToken", "labyrinthReadBundle", b"labyrinthReadBundle"]  # noqa: Y015
+    _HasFieldArgType: _TypeAlias = _typing.Literal["agentStateRootEnrollment", b"agentStateRootEnrollment", "deletion", b"deletion", "identityToken", b"identityToken", "indexStatus", b"indexStatus", "labyrinthReadBundle", b"labyrinthReadBundle"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["agentStateRootEnrollment", b"agentStateRootEnrollment", "identityToken", b"identityToken", "labyrinthReadBundle", b"labyrinthReadBundle", "userJID", b"userJID", "userRootKey", b"userRootKey"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["agentStateRootEnrollment", b"agentStateRootEnrollment", "deletion", b"deletion", "identityToken", b"identityToken", "indexStatus", b"indexStatus", "labyrinthReadBundle", b"labyrinthReadBundle", "userJID", b"userJID", "userRootKey", b"userRootKey"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -1274,6 +1515,21 @@ class AgentStateRootProvisioningRequest(_message.Message):
 Global___AgentStateRootProvisioningRequest: _TypeAlias = AgentStateRootProvisioningRequest  # noqa: Y015
 
 @_typing.final
+class UserDataDeletionRequest(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    def __init__(
+        self,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___UserDataDeletionRequest: _TypeAlias = UserDataDeletionRequest  # noqa: Y015
+
+@_typing.final
 class MetadataSnapshotRequest(_message.Message):
     DESCRIPTOR: _descriptor.Descriptor
 
@@ -1294,6 +1550,31 @@ class MetadataSnapshotRequest(_message.Message):
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
 Global___MetadataSnapshotRequest: _TypeAlias = MetadataSnapshotRequest  # noqa: Y015
+
+@_typing.final
+class UserDataIndexStatusRequest(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    USERJID_FIELD_NUMBER: _builtins.int
+    GRAPHQLACCESSTOKEN_FIELD_NUMBER: _builtins.int
+    BACKUPDEVICEID_FIELD_NUMBER: _builtins.int
+    userJID: _builtins.str
+    graphqlAccessToken: _builtins.bytes
+    backupDeviceID: _builtins.int
+    def __init__(
+        self,
+        *,
+        userJID: _builtins.str = ...,
+        graphqlAccessToken: _builtins.bytes = ...,
+        backupDeviceID: _builtins.int = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["backupDeviceID", b"backupDeviceID", "graphqlAccessToken", b"graphqlAccessToken", "userJID", b"userJID"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___UserDataIndexStatusRequest: _TypeAlias = UserDataIndexStatusRequest  # noqa: Y015
 
 @_typing.final
 class TEERequest(_message.Message):
@@ -3788,7 +4069,9 @@ class TEEFetchPrekeyBundleRequest(_message.Message):
 
     IDENTITYTOKEN_FIELD_NUMBER: _builtins.int
     IDENTIFIER_FIELD_NUMBER: _builtins.int
+    PQSUPPORT_FIELD_NUMBER: _builtins.int
     identifier: _builtins.str
+    pqSupport: _builtins.bool
     @_builtins.property
     def identityToken(self) -> Global___IdentityToken: ...
     def __init__(
@@ -3796,10 +4079,11 @@ class TEEFetchPrekeyBundleRequest(_message.Message):
         *,
         identityToken: Global___IdentityToken | None = ...,
         identifier: _builtins.str = ...,
+        pqSupport: _builtins.bool = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal["identityToken", b"identityToken"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["identifier", b"identifier", "identityToken", b"identityToken"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["identifier", b"identifier", "identityToken", b"identityToken", "pqSupport", b"pqSupport"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -3817,6 +4101,9 @@ class TEEFetchPrekeyBundleResponse(_message.Message):
     DEVICEID_FIELD_NUMBER: _builtins.int
     IDENTIFIER_FIELD_NUMBER: _builtins.int
     STATUS_FIELD_NUMBER: _builtins.int
+    KYBERPREKEYPUBLIC_FIELD_NUMBER: _builtins.int
+    KYBERPREKEYSIGNATURE_FIELD_NUMBER: _builtins.int
+    KYBERPREKEYID_FIELD_NUMBER: _builtins.int
     identityKey: _builtins.bytes
     signedPrekeyPublic: _builtins.bytes
     signedPrekeySignature: _builtins.bytes
@@ -3825,6 +4112,9 @@ class TEEFetchPrekeyBundleResponse(_message.Message):
     deviceID: _builtins.int
     identifier: _builtins.str
     status: Global___TEEResponseStatus.ValueType
+    kyberPrekeyPublic: _builtins.bytes
+    kyberPrekeySignature: _builtins.bytes
+    kyberPrekeyID: _builtins.int
     def __init__(
         self,
         *,
@@ -3836,10 +4126,13 @@ class TEEFetchPrekeyBundleResponse(_message.Message):
         deviceID: _builtins.int = ...,
         identifier: _builtins.str = ...,
         status: Global___TEEResponseStatus.ValueType = ...,
+        kyberPrekeyPublic: _builtins.bytes = ...,
+        kyberPrekeySignature: _builtins.bytes = ...,
+        kyberPrekeyID: _builtins.int = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _Never  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["deviceID", b"deviceID", "identifier", b"identifier", "identityKey", b"identityKey", "registrationID", b"registrationID", "signedPrekeyID", b"signedPrekeyID", "signedPrekeyPublic", b"signedPrekeyPublic", "signedPrekeySignature", b"signedPrekeySignature", "status", b"status"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["deviceID", b"deviceID", "identifier", b"identifier", "identityKey", b"identityKey", "kyberPrekeyID", b"kyberPrekeyID", "kyberPrekeyPublic", b"kyberPrekeyPublic", "kyberPrekeySignature", b"kyberPrekeySignature", "registrationID", b"registrationID", "signedPrekeyID", b"signedPrekeyID", "signedPrekeyPublic", b"signedPrekeyPublic", "signedPrekeySignature", b"signedPrekeySignature", "status", b"status"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 

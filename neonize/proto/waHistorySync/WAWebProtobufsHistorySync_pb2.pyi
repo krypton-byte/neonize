@@ -125,6 +125,7 @@ class HistorySync(_message.Message):
     OMITTEDCONVERSATIONMETADATA_FIELD_NUMBER: _builtins.int
     OMITTEDCONVERSATIONMETADATASNAPSHOTID_FIELD_NUMBER: _builtins.int
     SPIEKEY_FIELD_NUMBER: _builtins.int
+    CHATMODEFUTUREPROOFSTATES_FIELD_NUMBER: _builtins.int
     syncType: Global___HistorySync.HistorySyncType.ValueType
     chunkOrder: _builtins.int
     progress: _builtins.int
@@ -161,6 +162,8 @@ class HistorySync(_message.Message):
     def favoriteStickers(self) -> _containers.RepeatedCompositeFieldContainer[Global___StickerMetadata]: ...
     @_builtins.property
     def omittedConversationMetadata(self) -> Global___OmittedConversationMetadata: ...
+    @_builtins.property
+    def chatModeFutureProofStates(self) -> _containers.RepeatedCompositeFieldContainer[Global___ChatModeFutureProofState]: ...
     def __init__(
         self,
         *,
@@ -188,10 +191,11 @@ class HistorySync(_message.Message):
         omittedConversationMetadata: Global___OmittedConversationMetadata | None = ...,
         omittedConversationMetadataSnapshotID: _builtins.str | None = ...,
         spieKey: _builtins.bytes | None = ...,
+        chatModeFutureProofStates: _abc.Iterable[Global___ChatModeFutureProofState] | None = ...,
     ) -> None: ...
     _HasFieldArgType: _TypeAlias = _typing.Literal["aiWaitListState", b"aiWaitListState", "chunkOrder", b"chunkOrder", "companionMetaNonce", b"companionMetaNonce", "globalSettings", b"globalSettings", "inlineContactsProvided", b"inlineContactsProvided", "nctSalt", b"nctSalt", "omittedConversationMetadata", b"omittedConversationMetadata", "omittedConversationMetadataSnapshotID", b"omittedConversationMetadataSnapshotID", "progress", b"progress", "shareableChatIdentifierEncryptionKey", b"shareableChatIdentifierEncryptionKey", "spieKey", b"spieKey", "syncType", b"syncType", "threadDsTimeframeOffset", b"threadDsTimeframeOffset", "threadIDUserSecret", b"threadIDUserSecret"]  # noqa: Y015
     def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-    _ClearFieldArgType: _TypeAlias = _typing.Literal["accounts", b"accounts", "aiWaitListState", b"aiWaitListState", "callLogRecords", b"callLogRecords", "chunkOrder", b"chunkOrder", "companionMetaNonce", b"companionMetaNonce", "conversations", b"conversations", "favoriteStickers", b"favoriteStickers", "globalSettings", b"globalSettings", "inlineContacts", b"inlineContacts", "inlineContactsProvided", b"inlineContactsProvided", "nctSalt", b"nctSalt", "omittedConversationMetadata", b"omittedConversationMetadata", "omittedConversationMetadataSnapshotID", b"omittedConversationMetadataSnapshotID", "pastParticipants", b"pastParticipants", "phoneNumberToLidMappings", b"phoneNumberToLidMappings", "progress", b"progress", "pushnames", b"pushnames", "recentStickers", b"recentStickers", "shareableChatIdentifierEncryptionKey", b"shareableChatIdentifierEncryptionKey", "spieKey", b"spieKey", "statusV3Messages", b"statusV3Messages", "syncType", b"syncType", "threadDsTimeframeOffset", b"threadDsTimeframeOffset", "threadIDUserSecret", b"threadIDUserSecret"]  # noqa: Y015
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["accounts", b"accounts", "aiWaitListState", b"aiWaitListState", "callLogRecords", b"callLogRecords", "chatModeFutureProofStates", b"chatModeFutureProofStates", "chunkOrder", b"chunkOrder", "companionMetaNonce", b"companionMetaNonce", "conversations", b"conversations", "favoriteStickers", b"favoriteStickers", "globalSettings", b"globalSettings", "inlineContacts", b"inlineContacts", "inlineContactsProvided", b"inlineContactsProvided", "nctSalt", b"nctSalt", "omittedConversationMetadata", b"omittedConversationMetadata", "omittedConversationMetadataSnapshotID", b"omittedConversationMetadataSnapshotID", "pastParticipants", b"pastParticipants", "phoneNumberToLidMappings", b"phoneNumberToLidMappings", "progress", b"progress", "pushnames", b"pushnames", "recentStickers", b"recentStickers", "shareableChatIdentifierEncryptionKey", b"shareableChatIdentifierEncryptionKey", "spieKey", b"spieKey", "statusV3Messages", b"statusV3Messages", "syncType", b"syncType", "threadDsTimeframeOffset", b"threadDsTimeframeOffset", "threadIDUserSecret", b"threadIDUserSecret"]  # noqa: Y015
     def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
@@ -638,6 +642,54 @@ class PastParticipant(_message.Message):
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
 Global___PastParticipant: _TypeAlias = PastParticipant  # noqa: Y015
+
+@_typing.final
+class ChatModeFutureProofState(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    CHATID_FIELD_NUMBER: _builtins.int
+    RECORDS_FIELD_NUMBER: _builtins.int
+    chatID: _builtins.str
+    @_builtins.property
+    def records(self) -> _containers.RepeatedCompositeFieldContainer[Global___ChatModeFutureProofRecord]: ...
+    def __init__(
+        self,
+        *,
+        chatID: _builtins.str | None = ...,
+        records: _abc.Iterable[Global___ChatModeFutureProofRecord] | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["chatID", b"chatID"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["chatID", b"chatID", "records", b"records"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___ChatModeFutureProofState: _TypeAlias = ChatModeFutureProofState  # noqa: Y015
+
+@_typing.final
+class ChatModeFutureProofRecord(_message.Message):
+    DESCRIPTOR: _descriptor.Descriptor
+
+    FPVERSION_FIELD_NUMBER: _builtins.int
+    FPTYPE_FIELD_NUMBER: _builtins.int
+    FPBLOB_FIELD_NUMBER: _builtins.int
+    fpVersion: _builtins.int
+    fpType: _builtins.int
+    fpBlob: _builtins.bytes
+    def __init__(
+        self,
+        *,
+        fpVersion: _builtins.int | None = ...,
+        fpType: _builtins.int | None = ...,
+        fpBlob: _builtins.bytes | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["fpBlob", b"fpBlob", "fpType", b"fpType", "fpVersion", b"fpVersion"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["fpBlob", b"fpBlob", "fpType", b"fpType", "fpVersion", b"fpVersion"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___ChatModeFutureProofRecord: _TypeAlias = ChatModeFutureProofRecord  # noqa: Y015
 
 @_typing.final
 class OmittedConversationMetadata(_message.Message):

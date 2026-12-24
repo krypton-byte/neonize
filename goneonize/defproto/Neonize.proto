@@ -1292,3 +1292,19 @@ message PairPasskeyError { // 76
 message PairCodeRefresh { // 77
     required bool ForceManualRefresh = 1;
 }
+message ScheduledMessagePost { // 78
+    required JID ChatJID = 1;
+    required string RevealKeyID = 2;
+    required string Status = 3;
+    required int64 Timestamp = 4;
+    required string OpName = 5;
+}
+message ScheduledMessageReveal { // 79
+    required JID ChatJID = 1;
+    required JID SenderJID = 2;
+    required string RevealKeyID = 3;
+    required bytes RevealKey = 4;
+    required int64 ScheduledTimestamp = 5;
+    required int64 Timestamp = 6;
+    required string OpName = 7;
+}

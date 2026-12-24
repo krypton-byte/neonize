@@ -5926,3 +5926,78 @@ class PairCodeRefresh(_message.Message):
     def WhichOneof(self, oneof_group: _Never) -> None: ...
 
 Global___PairCodeRefresh: _TypeAlias = PairCodeRefresh  # noqa: Y015
+
+@_typing.final
+class ScheduledMessagePost(_message.Message):
+    """78"""
+
+    DESCRIPTOR: _descriptor.Descriptor
+
+    CHATJID_FIELD_NUMBER: _builtins.int
+    REVEALKEYID_FIELD_NUMBER: _builtins.int
+    STATUS_FIELD_NUMBER: _builtins.int
+    TIMESTAMP_FIELD_NUMBER: _builtins.int
+    OPNAME_FIELD_NUMBER: _builtins.int
+    RevealKeyID: _builtins.str
+    Status: _builtins.str
+    Timestamp: _builtins.int
+    OpName: _builtins.str
+    @_builtins.property
+    def ChatJID(self) -> Global___JID: ...
+    def __init__(
+        self,
+        *,
+        ChatJID: Global___JID | None = ...,
+        RevealKeyID: _builtins.str | None = ...,
+        Status: _builtins.str | None = ...,
+        Timestamp: _builtins.int | None = ...,
+        OpName: _builtins.str | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["ChatJID", b"ChatJID", "OpName", b"OpName", "RevealKeyID", b"RevealKeyID", "Status", b"Status", "Timestamp", b"Timestamp"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["ChatJID", b"ChatJID", "OpName", b"OpName", "RevealKeyID", b"RevealKeyID", "Status", b"Status", "Timestamp", b"Timestamp"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___ScheduledMessagePost: _TypeAlias = ScheduledMessagePost  # noqa: Y015
+
+@_typing.final
+class ScheduledMessageReveal(_message.Message):
+    """79"""
+
+    DESCRIPTOR: _descriptor.Descriptor
+
+    CHATJID_FIELD_NUMBER: _builtins.int
+    SENDERJID_FIELD_NUMBER: _builtins.int
+    REVEALKEYID_FIELD_NUMBER: _builtins.int
+    REVEALKEY_FIELD_NUMBER: _builtins.int
+    SCHEDULEDTIMESTAMP_FIELD_NUMBER: _builtins.int
+    TIMESTAMP_FIELD_NUMBER: _builtins.int
+    OPNAME_FIELD_NUMBER: _builtins.int
+    RevealKeyID: _builtins.str
+    RevealKey: _builtins.bytes
+    ScheduledTimestamp: _builtins.int
+    Timestamp: _builtins.int
+    OpName: _builtins.str
+    @_builtins.property
+    def ChatJID(self) -> Global___JID: ...
+    @_builtins.property
+    def SenderJID(self) -> Global___JID: ...
+    def __init__(
+        self,
+        *,
+        ChatJID: Global___JID | None = ...,
+        SenderJID: Global___JID | None = ...,
+        RevealKeyID: _builtins.str | None = ...,
+        RevealKey: _builtins.bytes | None = ...,
+        ScheduledTimestamp: _builtins.int | None = ...,
+        Timestamp: _builtins.int | None = ...,
+        OpName: _builtins.str | None = ...,
+    ) -> None: ...
+    _HasFieldArgType: _TypeAlias = _typing.Literal["ChatJID", b"ChatJID", "OpName", b"OpName", "RevealKey", b"RevealKey", "RevealKeyID", b"RevealKeyID", "ScheduledTimestamp", b"ScheduledTimestamp", "SenderJID", b"SenderJID", "Timestamp", b"Timestamp"]  # noqa: Y015
+    def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
+    _ClearFieldArgType: _TypeAlias = _typing.Literal["ChatJID", b"ChatJID", "OpName", b"OpName", "RevealKey", b"RevealKey", "RevealKeyID", b"RevealKeyID", "ScheduledTimestamp", b"ScheduledTimestamp", "SenderJID", b"SenderJID", "Timestamp", b"Timestamp"]  # noqa: Y015
+    def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
+    def WhichOneof(self, oneof_group: _Never) -> None: ...
+
+Global___ScheduledMessageReveal: _TypeAlias = ScheduledMessageReveal  # noqa: Y015

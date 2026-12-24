@@ -8,6 +8,7 @@ from google.protobuf import descriptor as _descriptor
 from google.protobuf import message as _message
 from google.protobuf.internal import containers as _containers
 from google.protobuf.internal import enum_type_wrapper as _enum_type_wrapper
+from waCert import WAWebProtobufsCert_pb2 as _WAWebProtobufsCert_pb2
 import builtins as _builtins
 import sys
 import typing as _typing
@@ -127,6 +128,7 @@ class HandshakeMessage(_message.Message):
         SIMULATEXXKEMFS_FIELD_NUMBER: _builtins.int
         PQMODE_FIELD_NUMBER: _builtins.int
         EXTENDEDEPHEMERAL_FIELD_NUMBER: _builtins.int
+        SERVERAUTHPROFILE_FIELD_NUMBER: _builtins.int
         ephemeral: _builtins.bytes
         static: _builtins.bytes
         payload: _builtins.bytes
@@ -137,6 +139,7 @@ class HandshakeMessage(_message.Message):
         simulateXxkemFs: _builtins.bool
         pqMode: Global___HandshakeMessage.HandshakePqMode.ValueType
         extendedEphemeral: _builtins.bytes
+        serverAuthProfile: _WAWebProtobufsCert_pb2.CertChain.NoiseCertificate.Details.CertificateProfile.ValueType
         def __init__(
             self,
             *,
@@ -150,10 +153,11 @@ class HandshakeMessage(_message.Message):
             simulateXxkemFs: _builtins.bool | None = ...,
             pqMode: Global___HandshakeMessage.HandshakePqMode.ValueType | None = ...,
             extendedEphemeral: _builtins.bytes | None = ...,
+            serverAuthProfile: _WAWebProtobufsCert_pb2.CertChain.NoiseCertificate.Details.CertificateProfile.ValueType | None = ...,
         ) -> None: ...
-        _HasFieldArgType: _TypeAlias = _typing.Literal["ephemeral", b"ephemeral", "extendedCiphertext", b"extendedCiphertext", "extendedEphemeral", b"extendedEphemeral", "paddedBytes", b"paddedBytes", "payload", b"payload", "pqMode", b"pqMode", "sendServerHelloPaddedBytes", b"sendServerHelloPaddedBytes", "simulateXxkemFs", b"simulateXxkemFs", "static", b"static", "useExtended", b"useExtended"]  # noqa: Y015
+        _HasFieldArgType: _TypeAlias = _typing.Literal["ephemeral", b"ephemeral", "extendedCiphertext", b"extendedCiphertext", "extendedEphemeral", b"extendedEphemeral", "paddedBytes", b"paddedBytes", "payload", b"payload", "pqMode", b"pqMode", "sendServerHelloPaddedBytes", b"sendServerHelloPaddedBytes", "serverAuthProfile", b"serverAuthProfile", "simulateXxkemFs", b"simulateXxkemFs", "static", b"static", "useExtended", b"useExtended"]  # noqa: Y015
         def HasField(self, field_name: _HasFieldArgType) -> _builtins.bool: ...
-        _ClearFieldArgType: _TypeAlias = _typing.Literal["ephemeral", b"ephemeral", "extendedCiphertext", b"extendedCiphertext", "extendedEphemeral", b"extendedEphemeral", "paddedBytes", b"paddedBytes", "payload", b"payload", "pqMode", b"pqMode", "sendServerHelloPaddedBytes", b"sendServerHelloPaddedBytes", "simulateXxkemFs", b"simulateXxkemFs", "static", b"static", "useExtended", b"useExtended"]  # noqa: Y015
+        _ClearFieldArgType: _TypeAlias = _typing.Literal["ephemeral", b"ephemeral", "extendedCiphertext", b"extendedCiphertext", "extendedEphemeral", b"extendedEphemeral", "paddedBytes", b"paddedBytes", "payload", b"payload", "pqMode", b"pqMode", "sendServerHelloPaddedBytes", b"sendServerHelloPaddedBytes", "serverAuthProfile", b"serverAuthProfile", "simulateXxkemFs", b"simulateXxkemFs", "static", b"static", "useExtended", b"useExtended"]  # noqa: Y015
         def ClearField(self, field_name: _ClearFieldArgType) -> None: ...
         def WhichOneof(self, oneof_group: _Never) -> None: ...
 

@@ -1659,6 +1659,30 @@ func Neonize(db *C.char, id *C.char, JIDByte *C.uchar, JIDSize C.int, newDevice 
 				}
 				eventChan <- MessageEvent{eventType: 77, message: &ev}
 			}
+		case *events.ScheduledMessagePost:
+			if subscribers[78] {
+				ev := defproto.ScheduledMessagePost{
+					ChatJID:     utils.EncodeJidProto(v.ChatJID),
+					RevealKeyID: proto.String(v.RevealKeyID),
+					Status:      proto.String(v.Status),
+					Timestamp:   proto.Int64(v.Mex.Timestamp.Unix()),
+					OpName:      proto.String(v.Mex.OpName),
+				}
+				eventChan <- MessageEvent{eventType: 78, message: &ev}
+			}
+		case *events.ScheduledMessageReveal:
+			if subscribers[79] {
+				ev := defproto.ScheduledMessageReveal{
+					ChatJID:            utils.EncodeJidProto(v.ChatJID),
+					SenderJID:          utils.EncodeJidProto(v.SenderJID),
+					RevealKeyID:        proto.String(v.RevealKeyID),
+					RevealKey:          v.RevealKey,
+					ScheduledTimestamp: proto.Int64(v.ScheduledTimestamp.Unix()),
+					Timestamp:          proto.Int64(v.Mex.Timestamp.Unix()),
+					OpName:             proto.String(v.Mex.OpName),
+				}
+				eventChan <- MessageEvent{eventType: 79, message: &ev}
+			}
 		}
 
 		// C.free(unsafe.Pointer(CData))

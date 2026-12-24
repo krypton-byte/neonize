@@ -6,7 +6,7 @@ require (
 	github.com/lib/pq v1.12.3
 	github.com/mattn/go-sqlite3 v1.14.55
 	go.mau.fi/util v0.12.0
-	go.mau.fi/whatsmeow v0.0.0-20261221143223-c25a93527915
+	go.mau.fi/whatsmeow v0.0.0-20261222190848-64f7de68a738
 	google.golang.org/protobuf v1.36.12
 )
 

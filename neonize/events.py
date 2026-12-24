@@ -77,6 +77,8 @@ from .proto.Neonize_pb2 import PushNameSetting as PushNameSettingEv
 from .proto.Neonize_pb2 import QRScannedWithoutMultidevice as QRScannedWithoutMultideviceEv
 from .proto.Neonize_pb2 import Receipt as ReceiptEv
 from .proto.Neonize_pb2 import RotateADVSecret as RotateADVSecretEv
+from .proto.Neonize_pb2 import ScheduledMessagePost as ScheduledMessagePostEv
+from .proto.Neonize_pb2 import ScheduledMessageReveal as ScheduledMessageRevealEv
 from .proto.Neonize_pb2 import StreamError as StreamErrorEv
 from .proto.Neonize_pb2 import StreamReplaced as StreamReplacedEv
 from .proto.Neonize_pb2 import TemporaryBan as TemporaryBanEv
@@ -166,6 +168,8 @@ EVENT_TO_INT: dict[type[Message], int] = {
     PairPasskeyConfirmationEv: 75,
     PairPasskeyErrorEv: 76,
     PairCodeRefreshEv: 77,
+    ScheduledMessagePostEv: 78,
+    ScheduledMessageRevealEv: 79,
 }
 INT_TO_EVENT: dict[int, type[Message]] = {code: ev for ev, code in EVENT_TO_INT.items()}
 
