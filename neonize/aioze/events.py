@@ -80,6 +80,7 @@ from ..proto.Neonize_pb2 import StreamError as StreamErrorEv
 from ..proto.Neonize_pb2 import StreamReplaced as StreamReplacedEv
 from ..proto.Neonize_pb2 import TemporaryBan as TemporaryBanEv
 from ..proto.Neonize_pb2 import UnarchiveChatsSetting as UnarchiveChatsSettingEv
+from ..proto.Neonize_pb2 import UndecryptableMessage as UndecryptableMessageEv
 from ..proto.Neonize_pb2 import UnknownCallEvent as UnknownCallEventEv
 from ..proto.Neonize_pb2 import UserAbout as UserAboutEv
 from ..proto.Neonize_pb2 import UserStatusMute as UserStatusMuteEv
@@ -172,6 +173,7 @@ __all__ = [
     "StreamReplacedEv",
     "TemporaryBanEv",
     "UnarchiveChatsSettingEv",
+    "UndecryptableMessageEv",
     "UnknownCallEventEv",
     "UserAboutEv",
     "UserStatusMuteEv",
