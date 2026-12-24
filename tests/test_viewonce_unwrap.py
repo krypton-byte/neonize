@@ -35,3 +35,17 @@ def test_unwrap_document_with_caption():
 
     assert isinstance(get_message_type(wrapped), DocumentMessage)
     assert extract_text(wrapped) == "doc cap"
+
+
+def test_unwrap_additional_whatsmeow_wrappers():
+    for wrapper_field in (
+        "spoilerMessage",
+        "botForwardedMessage",
+        "groupMentionedMessage",
+        "audioStickerMessage",
+    ):
+        inner = Message(imageMessage=ImageMessage(caption=f"via {wrapper_field}"))
+        wrapped = Message(**{wrapper_field: FutureProofMessage(message=inner)})
+
+        assert isinstance(get_message_type(wrapped), ImageMessage)
+        assert extract_text(wrapped) == f"via {wrapper_field}"
