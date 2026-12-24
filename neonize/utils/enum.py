@@ -42,7 +42,10 @@ class MediaTypeToMMS(Enum):
 
     @classmethod
     def from_mime(cls, mime: str):
-        type_ = mime.split("/")[0]
+        base_mime = mime.split(";", 1)[0].strip().lower()
+        if base_mime == "application/ogg":
+            return cls.MediaAudio
+        type_ = base_mime.split("/")[0]
         return {
             "audio": cls.MediaAudio,
             "video": cls.MediaVideo,
@@ -89,7 +92,10 @@ class MediaType(Enum):
         :rtype: MediaType
         """
         magic_func = magic.from_file if isinstance(fn_or_bytes, str) else magic.from_buffer
-        mime = magic_func(fn_or_bytes, mime=True).split("/")[0]
+        full_mime = magic_func(fn_or_bytes, mime=True).split(";", 1)[0].strip().lower()
+        if full_mime == "application/ogg":
+            return cls.MediaAudio
+        mime = full_mime.split("/")[0]
         match mime:
             case "image":
                 return cls.MediaImage

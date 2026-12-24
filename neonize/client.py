@@ -226,7 +226,7 @@ from .utils.enum import (
     ReceiptType,
     VoteType,
 )
-from .utils.ffmpeg import FFmpeg
+from .utils.ffmpeg import FFmpeg, is_ogg_opus, safe_duration_seconds
 from .utils.iofile import get_bytes_from_name_or_url, prepare_zip_file_content
 from .utils.jid import Jid2String, JIDToNonAD, build_jid, jid_is_lid
 from .utils.sticker import add_exif_to_sticker, convert_to_sticker, convert_to_webp
@@ -1983,12 +1983,22 @@ class NewClient:
         :return: The audio message built from the given parameters
         :rtype: Message
         """
-        io = BytesIO(get_bytes_from_name_or_url(file))
-        io.seek(0)
-        buff = io.read()
-        upload = self.upload(buff)
-        with FFmpeg(io.getvalue()) as ffmpeg:
-            duration = int(ffmpeg.extract_info().format.duration)
+        buff = get_bytes_from_name_or_url(file)
+        waveform = b""
+        with FFmpeg(buff) as ffmpeg:
+            info = ffmpeg.extract_info()
+            duration = safe_duration_seconds(info)
+            if ptt:
+                if not is_ogg_opus(info):
+                    buff = ffmpeg.to_opus()
+                try:
+                    waveform = ffmpeg.extract_waveform()
+                except Exception:
+                    waveform = b""
+                mimetype = "audio/ogg; codecs=opus"
+            else:
+                mimetype = magic.from_buffer(buff[:4096], mime=True)
+        upload = self.upload(buff, MediaType.MediaAudio)
         message = Message(
             audioMessage=AudioMessage(
                 URL=upload.url,
@@ -1998,8 +2008,9 @@ class NewClient:
                 fileLength=upload.FileLength,
                 fileSHA256=upload.FileSHA256,
                 mediaKey=upload.MediaKey,
-                mimetype=magic.from_buffer(buff[:4096], mime=True),
+                mimetype=mimetype,
                 PTT=ptt,
+                **({"waveform": waveform} if waveform else {}),
             )
         )
         if quoted:

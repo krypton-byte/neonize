@@ -1,9 +1,11 @@
+import array
 import asyncio
 import json
 import logging
 import os
 import shutil
 import subprocess
+import sys
 import tempfile
 import uuid
 from dataclasses import dataclass
@@ -229,6 +231,91 @@ def _read_and_remove(path: str) -> bytes:
             os.remove(path)
         except FileNotFoundError:
             pass
+
+
+def _opus_cmd(src: str, dst: str) -> list[str]:
+    return [
+        "ffmpeg",
+        "-y",
+        "-i",
+        src,
+        "-vn",
+        "-c:a",
+        "libopus",
+        "-ar",
+        "48000",
+        "-ac",
+        "1",
+        "-b:a",
+        "32k",
+        "-f",
+        "ogg",
+        dst,
+    ]
+
+
+def _waveform_cmd(src: str) -> list[str]:
+    return [
+        "ffmpeg",
+        "-i",
+        src,
+        "-vn",
+        "-ac",
+        "1",
+        "-ar",
+        "8000",
+        "-f",
+        "s16le",
+        "pipe:1",
+    ]
+
+
+def is_ogg_opus(info: FFProbeInfo) -> bool:
+    """Return True if the probed media uses an OGG container with an Opus audio stream."""
+    fmt_names = (info.format.format_name or "").lower().split(",")
+    if "ogg" not in fmt_names:
+        return False
+    return any(
+        s.codec_type == "audio" and (s.codec_name or "").lower() == "opus" for s in info.streams
+    )
+
+
+def safe_duration_seconds(info: FFProbeInfo) -> int:
+    """Safely extract integer duration in seconds from FFProbeInfo, defaulting to 0."""
+    duration = getattr(info.format, "duration", None)
+    if duration is None:
+        return 0
+    try:
+        val = float(duration)
+    except (TypeError, ValueError):
+        return 0
+    return max(0, int(round(val)))
+
+
+def _compute_waveform(pcm_s16le: bytes, bars: int = 64) -> bytes:
+    """Compute a 64-byte WhatsApp-style audio waveform (values 0..100) from s16le PCM."""
+    if len(pcm_s16le) < 2 or bars <= 0:
+        return b""
+    samples = array.array("h")
+    usable = len(pcm_s16le) - (len(pcm_s16le) % 2)
+    samples.frombytes(pcm_s16le[:usable])
+    if sys.byteorder != "little":
+        samples.byteswap()
+    n = len(samples)
+    if n == 0:
+        return b""
+    raw_bars: list[float] = []
+    for i in range(bars):
+        start = (i * n) // bars
+        end = ((i + 1) * n) // bars
+        if end <= start:
+            end = min(n, start + 1)
+        chunk = samples[start:end]
+        raw_bars.append(sum(abs(x) for x in chunk) / len(chunk))
+    peak = max(raw_bars)
+    if peak <= 0:
+        return bytes(bars)
+    return bytes(min(100, int(round((val / peak) * 100))) for val in raw_bars)
 
 
 class AFFmpeg:
@@ -469,6 +556,22 @@ class AFFmpeg:
             ]
         )
         return await asyncio.to_thread(_read_and_remove, temp)
+
+    async def to_opus(self) -> bytes:
+        """Convert audio to OGG Opus (48kHz mono) suitable for WhatsApp voice notes (PTT)."""
+        temp = os.path.join(tempfile.gettempdir(), f"{uuid.uuid4()}.ogg")
+        try:
+            await self.call(_opus_cmd(self.filepath, temp))
+            return await asyncio.to_thread(_read_and_remove, temp)
+        except BaseException:
+            if os.path.exists(temp):
+                os.remove(temp)
+            raise
+
+    async def extract_waveform(self, bars: int = 64) -> bytes:
+        """Extract a 64-byte normalized amplitude waveform for WhatsApp voice notes."""
+        pcm = await self.call(_waveform_cmd(self.filepath))
+        return _compute_waveform(pcm, bars=bars)
 
     async def extract_thumbnail(
         self,
@@ -810,6 +913,22 @@ class FFmpeg:
             ]
         )
         return _read_and_remove(temp)
+
+    def to_opus(self) -> bytes:
+        """Convert audio to OGG Opus (48kHz mono) suitable for WhatsApp voice notes (PTT)."""
+        temp = os.path.join(tempfile.gettempdir(), f"{uuid.uuid4()}.ogg")
+        try:
+            self.call(_opus_cmd(self.filepath, temp))
+            return _read_and_remove(temp)
+        except BaseException:
+            if os.path.exists(temp):
+                os.remove(temp)
+            raise
+
+    def extract_waveform(self, bars: int = 64) -> bytes:
+        """Extract a 64-byte normalized amplitude waveform for WhatsApp voice notes."""
+        pcm = self.call(_waveform_cmd(self.filepath))
+        return _compute_waveform(pcm, bars=bars)
 
     def extract_thumbnail(
         self,
