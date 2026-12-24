@@ -1812,7 +1812,11 @@ func DownloadAny(id *C.char, messageProto *C.uchar, size C.int) *C.struct_BytesR
 		return_.Error = proto.String(err.Error())
 		return ProtoReturnV3(&return_)
 	}
-	data_buff, err := client.DownloadAny(context.Background(), &message)
+	targetMsg := events.UnwrapMessage(&message)
+	if targetMsg == nil {
+		targetMsg = &message
+	}
+	data_buff, err := client.DownloadAny(context.Background(), targetMsg)
 	if err != nil {
 		return_.Error = proto.String(err.Error())
 		return ProtoReturnV3(&return_)
@@ -1833,18 +1837,22 @@ func DownloadAnyToFile(id *C.char, messageProto *C.uchar, size C.int, filePath *
 	if err := proto.Unmarshal(getByteByAddr(messageProto, size), &message); err != nil {
 		return C.CString(err.Error())
 	}
+	targetMsg := events.UnwrapMessage(&message)
+	if targetMsg == nil {
+		targetMsg = &message
+	}
 	var downloadable whatsmeow.DownloadableMessage
 	switch {
-	case message.ImageMessage != nil:
-		downloadable = message.ImageMessage
-	case message.VideoMessage != nil:
-		downloadable = message.VideoMessage
-	case message.AudioMessage != nil:
-		downloadable = message.AudioMessage
-	case message.DocumentMessage != nil:
-		downloadable = message.DocumentMessage
-	case message.StickerMessage != nil:
-		downloadable = message.StickerMessage
+	case targetMsg.ImageMessage != nil:
+		downloadable = targetMsg.ImageMessage
+	case targetMsg.VideoMessage != nil:
+		downloadable = targetMsg.VideoMessage
+	case targetMsg.AudioMessage != nil:
+		downloadable = targetMsg.AudioMessage
+	case targetMsg.DocumentMessage != nil:
+		downloadable = targetMsg.DocumentMessage
+	case targetMsg.StickerMessage != nil:
+		downloadable = targetMsg.StickerMessage
 	}
 	outPath := C.GoString(filePath)
 	if downloadable != nil {
