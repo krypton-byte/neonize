@@ -21,7 +21,7 @@ from .ffmpeg import FFmpeg
 from .iofile import get_bytes_from_name_or_url
 from .jid import Jid2String, JIDToNonAD, build_jid
 from .log import log, log_whatsmeow
-from .message import extract_text, get_message_type
+from .message import extract_text, get_message_type, unwrap_message
 from .sticker import add_exif
 from .thumbnail import save_file_to_temp_directory
 
@@ -95,5 +95,6 @@ __all__ = (
     "log",
     "log_whatsmeow",
     "save_file_to_temp_directory",
+    "unwrap_message",
     "validate_link",
 )

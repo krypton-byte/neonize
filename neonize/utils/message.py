@@ -9,6 +9,37 @@ from ..proto.waE2E.WAWebProtobufsE2E_pb2 import (
 )
 from ..types import MediaMessageType, MessageWithContextInfo, TextMessageType
 
+_WRAPPER_FIELDS = (
+    "deviceSentMessage",
+    "botInvokeMessage",
+    "ephemeralMessage",
+    "viewOnceMessage",
+    "viewOnceMessageV2",
+    "viewOnceMessageV2Extension",
+    "documentWithCaptionMessage",
+    "editedMessage",
+    "lottieStickerMessage",
+    "groupStatusMessage",
+    "groupStatusMessageV2",
+)
+
+
+def unwrap_message(message: Message) -> Message:
+    """Unwrap nested FutureProof/ViewOnce/Ephemeral wrapper messages into the inner Message."""
+    current = message
+    for _ in range(16):
+        unwrapped = None
+        for field_name in _WRAPPER_FIELDS:
+            if current.HasField(field_name):
+                wrapper = getattr(current, field_name)
+                if wrapper.HasField("message"):
+                    unwrapped = wrapper.message
+                    break
+        if unwrapped is None:
+            break
+        current = unwrapped
+    return current
+
 
 def get_message_type(message: Message) -> MediaMessageType | TextMessageType:
     """
@@ -20,6 +51,7 @@ def get_message_type(message: Message) -> MediaMessageType | TextMessageType:
     :return: The type of the message.
     :rtype: MediaMessageType | TextMessageType
     """
+    message = unwrap_message(message)
     fallback = None
     for field_name, v in message.ListFields():
         if field_name.name.endswith(("Message", "MessageV2", "MessageV3")):
@@ -59,6 +91,7 @@ def extract_text(message: Message) -> str:
     :return: The extracted text, or an empty string if no text field is present.
     :rtype: str
     """
+    message = unwrap_message(message)
     if message.imageMessage.ListFields():
         imageMessage: ImageMessage = message.imageMessage
         return imageMessage.caption
