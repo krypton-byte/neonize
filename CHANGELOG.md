@@ -127,6 +127,52 @@ All notable changes to this project are documented in this file.
 
 <!-- version list -->
 
+## v0.14.0 (2026-12-24)
+
+### Bug Fixes
+
+- **audio**: Upload as MediaAudio and convert non-Opus PTT to OGG Opus with waveform
+  ([`dd8a6af`](https://github.com/krypton-byte/neonize/commit/dd8a6af74cfd717cfe534aff297ba1622591a44a))
+
+- **ci**: Use PAT in release-version to satisfy master ruleset
+  ([`bad7a5b`](https://github.com/krypton-byte/neonize/commit/bad7a5b5e6ce29d3a6a79407d1d44e56a217c92e))
+
+- **events**: Export UndecryptableMessageEv in aioze.events and add view_once tracing
+  ([`6060fbd`](https://github.com/krypton-byte/neonize/commit/6060fbd2ee9cfe769c54a3c98042bdafeeaa97c2))
+
+- **media**: Unwrap ViewOnce/Ephemeral messages in DownloadAny and message helpers
+  ([`1fbcedb`](https://github.com/krypton-byte/neonize/commit/1fbcedbcf52c95a734a7b2cef09d04496c819246))
+
+- **utils**: Match whatsmeow UnwrapRaw wrapper fields in unwrap_message
+  ([`7dc8410`](https://github.com/krypton-byte/neonize/commit/7dc8410cc1a703641b7165e4a3620f47e2a6b0ba))
+
+### Chores
+
+- **security**: Drop soupsieve 2.10 via >=3.11.5 and add ClusterFuzzLite Go fuzzing
+  ([`8047607`](https://github.com/krypton-byte/neonize/commit/8047607d38f5953cdec7561f0ab969a041febab6))
+
+- **security**: Harden supply chain, pin actions, add CodeQL/Scorecard, and upgrade vulnerable deps
+  ([`4891f2d`](https://github.com/krypton-byte/neonize/commit/4891f2df851f57cc8dc5da58d836749b68bf0b01))
+
+- **security**: Require python >=3.11, add release provenance, and add Go fuzz tests
+  ([`73c4de6`](https://github.com/krypton-byte/neonize/commit/73c4de6e5022dc66174b33329a40eb38ba22c651))
+
+### Continuous Integration
+
+- **fuzz**: Fetch go-118-fuzz-build/testing in ClusterFuzzLite build.sh
+  ([`1c5e380`](https://github.com/krypton-byte/neonize/commit/1c5e3807b2162066721518e492e4cc8432f1e835))
+
+### Documentation
+
+- **examples**: Add reject_call and read_viewonce async examples
+  ([`bdc1c85`](https://github.com/krypton-byte/neonize/commit/bdc1c853efe0b58282b55392524606bf83d92cca))
+
+### Features
+
+- **events**: Sync whatsmeow 64f7de6, protos, and ScheduledMessage events
+  ([`966b341`](https://github.com/krypton-byte/neonize/commit/966b3411f3de63e531adfcf576115f7d66b44d03))
+
+
 ## v0.13.0 (2026-12-21)
 
 ### Continuous Integration
