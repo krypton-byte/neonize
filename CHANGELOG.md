@@ -127,6 +127,19 @@ All notable changes to this project are documented in this file.
 
 <!-- version list -->
 
+## v0.15.0 (2026-12-25)
+
+### Code Style
+
+- Format tools/repack.py with ruff
+  ([`0e74554`](https://github.com/krypton-byte/neonize/commit/0e7455464b87b4445b5aedee41f981ea1a21f080))
+
+### Features
+
+- **build**: Add PEP 738 android_28 wheel tags and wheel build
+  ([`14c2e6e`](https://github.com/krypton-byte/neonize/commit/14c2e6e64277aa8f410ebdd96c08db4e54145b2b))
+
+
 ## v0.14.0 (2026-12-24)
 
 ### Bug Fixes
