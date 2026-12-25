@@ -140,7 +140,9 @@ def repack(_os: OS, arch: ARCH) -> None:
     wheel_name = f"{fname}-py3-none-any.whl"
     source_wheel = dist_dir / wheel_name
     if not source_wheel.exists():
-        raise FileNotFoundError(f"General wheel not found: {source_wheel}. Hint: run 'uv build --wheel'")
+        raise FileNotFoundError(
+            f"General wheel not found: {source_wheel}. Hint: run 'uv build --wheel'"
+        )
 
     tag = compute_wheel_tag(_os, arch)
     subprocess.run(["wheel", "unpack", str(source_wheel)], cwd=dist_dir, check=True)
