@@ -2235,9 +2235,17 @@
 <h1 id="installation">Installation<a class="headerlink" href="#installation" title="Permanent link">&para;</a></h1>
 <h2 id="requirements">Requirements<a class="headerlink" href="#requirements" title="Permanent link">&para;</a></h2>
 <ul>
-<li>Python 3.10 or newer</li>
+<li>Python 3.11.5 or newer</li>
+<li>On Linux: <strong><code>glibc &gt;= 2.28</code></strong> (<code>manylinux_2_28</code>: Debian 10+, Ubuntu 20.04+, RHEL/Rocky/Alma 8+, Fedora, Arch)</li>
 <li>FFmpeg (required for media conversion: stickers, audio, video, thumbnails)</li>
 </ul>
+<div class="admonition warning">
+<p class="admonition-title">Alpine Linux / musl is not supported</p>
+<p>Go shared libraries compiled with <code>-buildmode=c-shared</code> emit <code>STATIC_TLS</code>
+relocations, which <code>musl</code>'s dynamic linker forbids in <code>dlopen()</code> (<code>ctypes.CDLL</code>).
+For Docker deployments, use a <code>glibc</code>-based image such as
+<code>python:3.12-slim-bookworm</code> or <code>python:3.12-slim-bullseye</code> instead of <code>alpine</code>.</p>
+</div>
 <h2 id="install-from-pypi">Install from PyPI<a class="headerlink" href="#install-from-pypi" title="Permanent link">&para;</a></h2>
 <div class="tabbed-set tabbed-alternate" data-tabs="1:2"><input checked="checked" id="pip" name="__tabbed_1" type="radio" /><input id="uv" name="__tabbed_1" type="radio" /><div class="tabbed-labels"><label for="pip">pip</label><label for="uv">uv</label></div>
 <div class="tabbed-content">

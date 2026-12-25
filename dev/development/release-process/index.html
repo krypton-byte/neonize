@@ -2285,9 +2285,12 @@
    <code>neonize/__init__.py</code>, <code>neonize/download.py</code>, <code>goneonize/version.go</code>,
    updates <code>CHANGELOG.md</code>, tags and creates the GitHub Release.</li>
 <li><strong>changes</strong> — diffs <code>goneonize/**</code> against the previous release.</li>
-<li><strong>build</strong> — compiles shared libraries for Android, Windows (zig cc),
-   Linux and macOS; if <code>goneonize/</code> did not change it downloads the
-   previous binaries instead of rebuilding (saves minutes per platform).</li>
+<li><strong>build</strong> — compiles shared libraries for Android (<code>bionic</code> API 28),
+   Windows &amp; Linux <code>glibc 2.28</code> (<code>manylinux_2_28</code> via <code>zig cc</code> in the <code>cross</code>
+   job), and macOS (<code>clang</code>); verifies <code>GLIBC &lt;= 2.28</code> symbols with <code>objdump</code>
+   and runs Docker smoke tests on Debian Bullseye &amp; Bookworm. If <code>goneonize/</code>
+   did not change it downloads the previous binaries instead of rebuilding
+   (saves minutes per platform).</li>
 <li><strong>publish</strong> — uploads every wheel to the GitHub Release and publishes
    once to PyPI.</li>
 </ol>
