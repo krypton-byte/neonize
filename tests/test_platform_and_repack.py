@@ -98,6 +98,25 @@ class TestRepackWheelTags(unittest.TestCase):
             "py3-none-macosx_12_0_arm64",
         )
 
+    def test_compute_wheel_tag_android(self):
+        self.assertEqual(OS.auto("android"), OS.ANDROID)
+        self.assertEqual(
+            compute_wheel_tag(OS.ANDROID, ARCH.auto(OS.ANDROID, "arm64")),
+            "py3-none-android_28_arm64_v8a",
+        )
+        self.assertEqual(
+            compute_wheel_tag(OS.ANDROID, ARCH.auto(OS.ANDROID, "arm")),
+            "py3-none-android_28_armeabi_v7a",
+        )
+        self.assertEqual(
+            compute_wheel_tag(OS.ANDROID, ARCH.auto(OS.ANDROID, "amd64")),
+            "py3-none-android_28_x86_64",
+        )
+        self.assertEqual(
+            compute_wheel_tag(OS.ANDROID, ARCH.auto(OS.ANDROID, "386")),
+            "py3-none-android_28_x86",
+        )
+
 
 if __name__ == "__main__":
     unittest.main()

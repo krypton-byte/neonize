@@ -211,6 +211,17 @@ jobs:
           export GOOS=android GOARCH=386
           uv run task build goneonize
           mv neonize/*.so LIBS/
+      - name: Build wheels
+        run: |
+          for arch in arm64 arm amd64 386; do
+            cp "LIBS/neonize-android-$arch.so" neonize/
+            export GOOS=android GOARCH="$arch"
+            unset CC CXX NEONIZE_LIBC
+            uv build --wheel
+            uv run task repack
+            rm -f neonize/neonize-*
+            mv dist/*.whl LIBS/
+          done
       - name: Upload Artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:

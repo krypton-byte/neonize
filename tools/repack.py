@@ -60,12 +60,15 @@ class OS(Enum):
     LINUX = "manylinux_2_28"
     MUSL_LINUX = "musllinux_1_2"
     WINDOWS = "win"
+    ANDROID = "android_28"
 
     @classmethod
     def auto(cls, os_name: str | None = None, libc_override: str = "") -> "OS":
         resolved_os = (os_name or os.environ.get("GOOS") or platform.system()).lower()
         if resolved_os == "windows":
             return cls.WINDOWS
+        if resolved_os == "android":
+            return cls.ANDROID
         if resolved_os == "linux":
             if libc_override == "musl":
                 return cls.MUSL_LINUX
@@ -95,11 +98,24 @@ class ARCH(Enum):
     ARM64 = "arm64"
     RISCV64 = "riscv64"
     PPC64LE = "ppc64le"
+    ANDROID_ARM64 = "arm64_v8a"
+    ANDROID_ARM = "armeabi_v7a"
 
     @classmethod
     def auto(cls, target_os: OS, arch_name: str | None = None) -> "ARCH":
         resolved_arch = (arch_name or os.environ.get("GOARCH") or platform.machine()).lower()
         resolved_arch = {"aarch64": "arm64", "x86_64": "amd64"}.get(resolved_arch, resolved_arch)
+
+        if target_os == OS.ANDROID:
+            android_map = {
+                "arm64": cls.ANDROID_ARM64,
+                "arm": cls.ANDROID_ARM,
+                "amd64": cls.X86_64,
+                "386": cls.X86,
+            }
+            if resolved_arch in android_map:
+                return android_map[resolved_arch]
+            raise OSError(f"Unsupported Android architecture: {resolved_arch}")
 
         if resolved_arch == "arm64":
             if target_os in (OS.MAC, OS.WINDOWS):
