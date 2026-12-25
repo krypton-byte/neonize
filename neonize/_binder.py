@@ -4,11 +4,11 @@ import logging
 import os
 from dataclasses import dataclass
 from pathlib import Path
-from platform import system
+from platform import machine, system
 from typing import Any
 
 from .download import __GONEONIZE_VERSION__, download
-from .utils.platform import generated_name
+from .utils.platform import detect_linux_libc, generated_name
 
 _log = logging.getLogger(__name__)
 
@@ -22,7 +22,18 @@ func_callback_bytes = ctypes.CFUNCTYPE(
 func_callback_bytes2 = ctypes.CFUNCTYPE(None, ctypes.c_void_p, ctypes.c_int)  # callback_bytes
 
 
+def _ensure_supported_linux_libc() -> None:
+    if system() == "Linux" and detect_linux_libc() == "musl":
+        raise OSError(
+            f"Unsupported Linux libc 'musl' (os={system()}, arch={machine()}): "
+            "musl libc does not support dlopen() on Go -buildmode=c-shared libraries "
+            "(STATIC_TLS). Use a glibc-based Linux distribution or container image "
+            "(e.g. python:3.12-slim-bookworm or ubuntu)."
+        )
+
+
 def load_goneonize():
+    _ensure_supported_linux_libc()
     last_error: Exception | None = None
     binary_name = generated_name()
     binary_path = Path(__file__).parent / binary_name
@@ -40,13 +51,29 @@ def load_goneonize():
             _log.debug("loaded goneonize %s (attempt %d)", loaded_version, attempt)
             return gocode
         except OSError as exc:
+            is_linux = system() == "Linux"
+            libc_name = detect_linux_libc() if is_linux else ""
+            libc_info = f", libc={libc_name}" if is_linux else ""
             _log.warning(
-                "attempt %d/3: failed to load %s: %s",
+                "attempt %d/3: failed to load %s (os=%s, arch=%s%s): %s",
                 attempt,
                 binary_name,
+                system(),
+                machine(),
+                libc_info,
                 exc,
             )
-            raise
+            hint = (
+                "musl libc does not support dlopen() on Go -buildmode=c-shared libraries "
+                "(STATIC_TLS); use a glibc-based Linux image (e.g. debian-slim or ubuntu)."
+                if libc_name == "musl"
+                else "If this is a libc compatibility issue, build from source with "
+                "'CGO_ENABLED=1 uv run task build goneonize'."
+            )
+            raise OSError(
+                f"Failed to load native library '{binary_name}' "
+                f"(os={system()}, arch={machine()}{libc_info}): {exc}. {hint}"
+            ) from exc
         except Exception as exc:
             last_error = exc
             _log.info(
@@ -129,6 +156,7 @@ class ProxySettings:
 
 
 if not os.environ.get("SPHINX"):
+    _ensure_supported_linux_libc()
     if not (Path(__file__).parent / generated_name()).exists():
         download()
     file_ext = "dll" if system() == "Windows" else "so"

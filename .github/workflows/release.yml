@@ -11,7 +11,7 @@ name: Release
 #   2. changes         : detects whether goneonize/** changed since the previous
 #                        release tag. If not, prebuilt shared libraries are
 #                        downloaded from that release instead of being rebuilt.
-#   3. android/zig/linux/darwin : build shared libraries (only when goneonize
+#   3. android/cross/darwin : build shared libraries (only when goneonize
 #                        changed) and platform wheels for every target.
 #   4. publish         : uploads all artifacts to the GitHub Release created in
 #                        step 1 and publishes the package to PyPI (single job).
@@ -211,17 +211,32 @@ jobs:
           export GOOS=android GOARCH=386
           uv run task build goneonize
           mv neonize/*.so LIBS/
+      - name: Build wheels
+        run: |
+          for arch in arm64 arm amd64 386; do
+            cp "LIBS/neonize-android-$arch.so" neonize/
+            export GOOS=android GOARCH="$arch"
+            unset CC CXX NEONIZE_LIBC
+            uv build --wheel
+            uv run task repack
+            rm -f neonize/neonize-*
+            mv dist/*.whl LIBS/
+          done
       - name: Upload Artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: Android
           path: LIBS/*
 
-  zig:
-    # Windows (amd64/arm64/386) + Linux 386 wheels via zig cc cross toolchain
+  cross:
+    # Unified cross-compilation via zig cc:
+    # - Windows (amd64/arm64/386)
+    # - Linux glibc 2.28 / manylinux_2_28 (amd64/arm64/386/s390x + riscv64 .so)
+    # Note: musl is omitted because Go -buildmode=c-shared emits STATIC_TLS
+    # relocations which musl's dynamic linker forbids in dlopen().
     needs: [release-version, changes]
     if: needs.release-version.outputs.release == 'true'
-    runs-on: ubuntu-22.04
+    runs-on: ubuntu-24.04
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
         with:
@@ -238,146 +253,109 @@ jobs:
           repo-token: ${{ secrets.PAT }}
       - name: Install protoc-gen-go
         run: go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.12
-      - name: install deps
+      - name: Install Python dependencies
         run: uv sync --dev
       - name: Shared library targets
         id: targets
-        run: echo 'libs=windows-amd64.dll windows-arm64.dll windows-386.dll linux-386.so' >> "$GITHUB_OUTPUT"
+        run: |
+          echo 'wheel_libs=windows-amd64.dll windows-arm64.dll windows-386.dll linux-amd64.so linux-arm64.so linux-386.so linux-s390x.so' >> "$GITHUB_OUTPUT"
+          echo 'extra_libs=linux-riscv64.so' >> "$GITHUB_OUTPUT"
       - name: Download prebuilt libraries (goneonize unchanged)
         if: needs.changes.outputs.goneonize != 'true'
         run: |
-          mkdir LIBS
+          mkdir -p LIBS
           BASE="https://github.com/${{ github.repository }}/releases/download/${{ needs.release-version.outputs.previous_tag }}"
-          for f in ${{ steps.targets.outputs.libs }}; do
+          for f in ${{ steps.targets.outputs.wheel_libs }} ${{ steps.targets.outputs.extra_libs }}; do
             curl -fsSL -o "LIBS/neonize-$f" "$BASE/neonize-$f"
           done
       - name: Build shared libraries (goneonize changed)
         if: needs.changes.outputs.goneonize == 'true'
         run: |
-          mkdir LIBS
+          mkdir -p LIBS
           export CGO_ENABLED=1
-
-          # Windows amd64
-          export GOOS=windows GOARCH=amd64 CC="zig cc -target x86_64-windows"
           uv run task build proto
-          uv run task build goneonize
-          mv neonize/*.dll LIBS/
 
-          # Windows arm64
-          export GOOS=windows GOARCH=arm64 CC="zig cc -target aarch64-windows"
-          uv run task build goneonize
-          mv neonize/*.dll LIBS/
+          build_target() {
+            local goos="$1" goarch="$2" cc_target="$3" libc="${4:-}"
+            export GOOS="$goos" GOARCH="$goarch"
+            export CC="zig cc -target $cc_target"
+            export CXX="zig c++ -target $cc_target"
+            if [ -n "$libc" ]; then
+              export NEONIZE_LIBC="$libc"
+            else
+              unset NEONIZE_LIBC
+            fi
+            uv run task build goneonize
+            mv neonize/neonize-* LIBS/
+          }
 
-          # Windows 386
-          export GOOS=windows GOARCH=386 CC="zig cc -target x86-windows"
-          uv run task build goneonize
-          mv neonize/*.dll LIBS/
+          # Windows
+          build_target windows amd64 x86_64-windows
+          build_target windows arm64 aarch64-windows
+          build_target windows 386   x86-windows
 
-          # Linux 386
-          export GOOS=linux GOARCH=386 CC="zig cc -target x86-linux"
-          uv run task build goneonize
-          mv neonize/*.so LIBS/
-      - name: Build wheels
-        run: |
-          for t in ${{ steps.targets.outputs.libs }}; do
-            os="${t%%-*}"; lib="${t#*-}"
-            cp "LIBS/neonize-$t" neonize/
-            export GOOS="$os" GOARCH="${lib%.*}"
-            unset CC CXX
-            uv build --wheel
-            uv run task repack
-            rm -f neonize/neonize-*
-            mv dist/*.whl LIBS/
-          done
-      - name: Upload Artifact
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
-        with:
-          name: Zig
-          path: LIBS/*
-
-  linux:
-    needs: [release-version, changes]
-    if: needs.release-version.outputs.release == 'true'
-    runs-on: ubuntu-22.04
-    steps:
-      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
-        with:
-          ref: ${{ needs.release-version.outputs.tag }}
-      - uses: actions/setup-go@d8cbb8045d7f43706b9177cceb36c1f91a6644d5 # v7
-        with:
-          go-version: '^1.25'
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
-      - name: Install Protoc
-        uses: arduino/setup-protoc@c65c819552d16ad3c9b72d9dfd5ba5237b9c906b # v3
-        with:
-          version: "36.0"
-          repo-token: ${{ secrets.PAT }}
-      - name: Install protoc-gen-go
-        run: go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.12
-      - name: install deps
-        run: uv sync --dev
-      - name: Installing Dev Package
-        run: sudo apt update && sudo apt install wget gcc-aarch64-linux-gnu gcc-s390x-linux-gnu gcc-riscv64-linux-gnu -y
-      - name: Shared library targets
-        id: targets
-        run: echo 'libs=linux-amd64.so linux-arm64.so linux-s390x.so' >> "$GITHUB_OUTPUT"
-      - name: Download prebuilt libraries (goneonize unchanged)
-        if: needs.changes.outputs.goneonize != 'true'
-        run: |
-          mkdir LIBS
-          BASE="https://github.com/${{ github.repository }}/releases/download/${{ needs.release-version.outputs.previous_tag }}"
-          for f in ${{ steps.targets.outputs.libs }}; do
-            curl -fsSL -o "LIBS/neonize-$f" "$BASE/neonize-$f"
-          done
-          curl -fsSL -o "LIBS/neonize-linux-riscv64.so" "$BASE/neonize-linux-riscv64.so"
-      - name: Build shared libraries (goneonize changed)
+          # Linux glibc (pinned to glibc 2.28 for manylinux_2_28 compatibility)
+          build_target linux amd64   x86_64-linux-gnu.2.28  glibc
+          build_target linux arm64   aarch64-linux-gnu.2.28 glibc
+          build_target linux 386     x86-linux-gnu.2.28     glibc
+          build_target linux s390x   s390x-linux-gnu.2.28   glibc
+          build_target linux riscv64 riscv64-linux-gnu.2.27 glibc
+      - name: Verify ELF GLIBC symbol versions (<= 2.28)
         if: needs.changes.outputs.goneonize == 'true'
         run: |
-          mkdir LIBS
-          export CGO_ENABLED=1
+          python3 - <<'EOF'
+          import pathlib, re, subprocess, sys
 
-          # AMD64 / x86_64 (native)
-          unset GOOS GOARCH CC CXX
-          uv run task build proto
-          uv run task build goneonize
-          mv neonize/*.so LIBS/
-
-          # ARM64 / AARCH64
-          export GOOS=linux GOARCH=arm64
-          export CC=$(which aarch64-linux-gnu-gcc)
-          export CXX=$(which aarch64-linux-gnu-cpp)
-          uv run task build goneonize
-          mv neonize/*.so LIBS/
-
-          # RISCV64 (shared library only, no wheel)
-          export GOOS=linux GOARCH=riscv64
-          export CC=$(which riscv64-linux-gnu-gcc)
-          export CXX=$(which riscv64-linux-gnu-cpp)
-          uv run task build goneonize
-          mv neonize/*.so LIBS/
-
-          # S390X
-          export GOOS=linux GOARCH=s390x
-          export CC=$(which s390x-linux-gnu-gcc)
-          export CXX=$(which s390x-linux-gnu-cpp)
-          uv run task build goneonize
-          mv neonize/*.so LIBS/
+          max_allowed = (2, 28)
+          failed = False
+          for so in sorted(pathlib.Path("LIBS").glob("neonize-linux-*.so")):
+              if "musl" in so.name:
+                  continue
+              out = subprocess.check_output(["readelf", "-V", str(so)], text=True)
+              versions = set(re.findall(r"GLIBC_([0-9]+(?:\.[0-9]+)+)", out))
+              parsed = sorted(tuple(map(int, v.split("."))) for v in versions)
+              highest = parsed[-1] if parsed else (0, 0)
+              print(f"{so.name}: max GLIBC = {'.'.join(map(str, highest))}")
+              if highest[:2] > max_allowed:
+                  print(f"ERROR: {so.name} requires GLIBC_{'.'.join(map(str, highest))} > 2.28", file=sys.stderr)
+                  failed = True
+          if failed:
+              sys.exit(1)
+          EOF
       - name: Build wheels
         run: |
-          for t in ${{ steps.targets.outputs.libs }}; do
-            arch="${t##*-}"
+          for t in ${{ steps.targets.outputs.wheel_libs }}; do
             cp "LIBS/neonize-$t" neonize/
-            export GOOS=linux GOARCH="${arch%.*}"
-            unset CC CXX
+            unset CC CXX NEONIZE_LIBC
+            if [[ "$t" == linux-musl-* ]]; then
+              export GOOS="linux"
+              export NEONIZE_LIBC="musl"
+              arch="${t#linux-musl-}"
+            else
+              export GOOS="${t%%-*}"
+              if [ "$GOOS" = "linux" ]; then
+                export NEONIZE_LIBC="glibc"
+              fi
+              arch="${t#*-}"
+            fi
+            export GOARCH="${arch%.*}"
             uv build --wheel
             uv run task repack
             rm -f neonize/neonize-*
             mv dist/*.whl LIBS/
           done
+      - name: Smoke test Linux wheels in Debian Bullseye (glibc 2.31) and Bookworm (glibc 2.36)
+        run: |
+          DEBIAN_WHL=$(ls LIBS/neonize-*-py3-none-manylinux_2_28_x86_64.whl)
+
+          for img in python:3.12-slim-bullseye python:3.12-slim-bookworm; do
+            docker run --rm -v "$PWD/LIBS:/wheels:ro" "$img" \
+              sh -c "apt-get update -qq && apt-get install -y -qq --no-install-recommends libmagic1 >/dev/null && pip install -q --no-cache-dir /wheels/$(basename "$DEBIAN_WHL") && python -c 'import neonize; from neonize._binder import gocode; print(\"$img ok:\", gocode.GetVersion().decode())'"
+          done
       - name: Upload Artifact
         uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
-          name: Linux
+          name: Cross
           path: LIBS/*
 
   darwin:
@@ -449,7 +427,7 @@ jobs:
           path: LIBS/*
 
   publish:
-    needs: [release-version, changes, android, zig, linux, darwin]
+    needs: [release-version, changes, android, cross, darwin]
     if: needs.release-version.outputs.release == 'true'
     runs-on: ubuntu-latest
     permissions:

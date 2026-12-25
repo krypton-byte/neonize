@@ -1,5 +1,6 @@
 import argparse
 import glob
+import importlib.util
 import os
 import platform
 import shlex
@@ -8,6 +9,22 @@ import subprocess
 from pathlib import Path
 
 from .version import Version
+
+
+def _load_platform_module():
+    # Load neonize/utils/platform.py directly without importing neonize/__init__.py,
+    # because __init__ triggers _binder.py before the .so has been built.
+    platform_path = Path(__file__).parent.parent / "neonize" / "utils" / "platform.py"
+    spec = importlib.util.spec_from_file_location("_neonize_platform", platform_path)
+    assert spec and spec.loader
+    module = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(module)
+    return module
+
+
+_platform_mod = _load_platform_module()
+arch_normalizer = _platform_mod.arch_normalizer
+generated_name = _platform_mod.generated_name
 
 cwd = (Path(__file__).parent.parent / "goneonize/").__str__()
 # shell = [
@@ -24,28 +41,6 @@ shell = [
     ],
     # "protoc --go_out=. --go-grpc_out=. -I . Neonize.proto def.proto",
 ]
-
-
-def arch_normalizer(arch_: str) -> str:
-    arch: dict[str, str] = {
-        "aarch64": "arm64",
-        "x86_64": "amd64",
-    }
-    return arch.get(arch_, arch_)
-
-
-def generated_name(os_name="", arch_name=""):
-    os_name = os_name or platform.system().lower()
-    arch_name = arch_normalizer(arch_name or platform.machine().lower())
-    if os_name == "windows":
-        ext = "dll"
-    elif os_name == "linux":
-        ext = "so"
-    elif os_name == "darwin":
-        ext = "dylib"
-    else:
-        ext = "so"
-    return f"neonize-{os_name}-{arch_name}.{ext}"
 
 
 def __build():

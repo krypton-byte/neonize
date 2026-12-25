@@ -5,74 +5,85 @@ import subprocess
 from enum import Enum
 from pathlib import Path
 
+from .version import Version
+
 WORKDIR = Path(__file__).parent.parent
-fname = "-".join(
-    [
-        "neonize",
-        os.popen("uv run task version neonize --pypi-format").read().strip(),
-    ]
-)
-wheel_name = fname + "-py3-none-any.whl"
-os_name = os.environ.get("GOOS") or platform.system().lower()
-arch_name = os.environ.get("GOARCH") or platform.machine().lower()
-arch_name = {
-    "aarch64": "arm64",
-    "x86_64": "amd64",
-}.get(arch_name, arch_name)
 
 
-def check_libc():
-    # Coba cek dengan ldd --version
+def _resolve_target() -> tuple[str, str, str]:
+    os_name = (os.environ.get("GOOS") or platform.system()).lower()
+    arch_name = (os.environ.get("GOARCH") or platform.machine()).lower()
+    arch_name = {
+        "aarch64": "arm64",
+        "x86_64": "amd64",
+    }.get(arch_name, arch_name)
+    libc_override = os.environ.get("NEONIZE_LIBC", "").strip().lower()
+    return os_name, arch_name, libc_override
+
+
+def check_libc() -> str:
+    override = os.environ.get("NEONIZE_LIBC", "").strip().lower()
+    if override == "musl":
+        return "musl libc"
+    if override == "glibc":
+        return "glibc"
+
+    # Check with ldd --version
     try:
         result = subprocess.run(["ldd", "--version"], capture_output=True, text=True)
-        output = result.stdout.lower() + result.stderr.lower()
+        output = (result.stdout + result.stderr).lower()
         if "musl" in output:
             return "musl libc"
-        elif "glibc" in output or "gnu libc" in output:
+        if "glibc" in output or "gnu libc" in output:
             return "glibc"
     except Exception:
         pass
 
-    # Coba cek file libc.so.6 di /lib atau /lib64
-    libc_paths = ["/lib/libc.so.6", "/lib64/libc.so.6"]
-    for path in libc_paths:
+    # Check libc.so.6 in /lib or /lib64
+    for path in ("/lib/libc.so.6", "/lib64/libc.so.6"):
         if os.path.isfile(path):
             try:
                 result = subprocess.run([path], capture_output=True, text=True)
-                output = result.stdout.lower() + result.stderr.lower()
+                output = (result.stdout + result.stderr).lower()
                 if "musl" in output:
                     return "musl libc"
-                elif "glibc" in output or "gnu libc" in output:
+                if "glibc" in output or "gnu libc" in output:
                     return "glibc"
             except Exception:
                 pass
 
-    # Jika belum ketahuan
     return "Unknown libc type"
 
 
 class OS(Enum):
     MAC = "macosx"
-    LINUX = "manylinux2014"
+    LINUX = "manylinux_2_28"
     MUSL_LINUX = "musllinux_1_2"
     WINDOWS = "win"
+    ANDROID = "android_28"
 
-    # ANDROID = "android"
     @classmethod
-    def auto(cls):
-        if os_name == "windows":
+    def auto(cls, os_name: str | None = None, libc_override: str = "") -> "OS":
+        resolved_os = (os_name or os.environ.get("GOOS") or platform.system()).lower()
+        if resolved_os == "windows":
             return cls.WINDOWS
-        elif os_name == "linux":
+        if resolved_os == "android":
+            return cls.ANDROID
+        if resolved_os == "linux":
+            if libc_override == "musl":
+                return cls.MUSL_LINUX
+            if libc_override == "glibc":
+                return cls.LINUX
             libc = check_libc()
             if libc == "musl libc":
                 return cls.MUSL_LINUX
-            elif libc == "glibc":
+            if libc == "glibc":
                 return cls.LINUX
             raise OSError("Unsupported libc type: " + libc)
-        elif os_name == "darwin":
+        if resolved_os == "darwin":
             return cls.MAC
         raise OSError(
-            "The binary for your operating system is not yet available. Please check back later. If you need immediate assistance, you can also contact the author of the library for support."
+            "The binary for your operating system is not yet available. Please check back later."
         )
 
 
@@ -87,56 +98,86 @@ class ARCH(Enum):
     ARM64 = "arm64"
     RISCV64 = "riscv64"
     PPC64LE = "ppc64le"
+    ANDROID_ARM64 = "arm64_v8a"
+    ANDROID_ARM = "armeabi_v7a"
 
     @classmethod
-    def auto(cls, os: OS):
-        if arch_name == "arm64":
-            if os in [OS.MAC, OS.WINDOWS]:
+    def auto(cls, target_os: OS, arch_name: str | None = None) -> "ARCH":
+        resolved_arch = (arch_name or os.environ.get("GOARCH") or platform.machine()).lower()
+        resolved_arch = {"aarch64": "arm64", "x86_64": "amd64"}.get(resolved_arch, resolved_arch)
+
+        if target_os == OS.ANDROID:
+            android_map = {
+                "arm64": cls.ANDROID_ARM64,
+                "arm": cls.ANDROID_ARM,
+                "amd64": cls.X86_64,
+                "386": cls.X86,
+            }
+            if resolved_arch in android_map:
+                return android_map[resolved_arch]
+            raise OSError(f"Unsupported Android architecture: {resolved_arch}")
+
+        if resolved_arch == "arm64":
+            if target_os in (OS.MAC, OS.WINDOWS):
                 return cls.ARM64
             return cls.AARCH64
-        elif arch_name == "amd64":
-            if os == OS.WINDOWS:
+        if resolved_arch == "amd64":
+            if target_os == OS.WINDOWS:
                 return cls.AMD64
             return cls.X86_64
-        elif arch_name == "386":
-            if os == OS.WINDOWS:
+        if resolved_arch == "386":
+            if target_os == OS.WINDOWS:
                 return cls.X86
             return cls.I386
-        elif arch_name == "arm":
+        if resolved_arch == "arm":
             return cls.ARM
-        elif arch_name == "s390x":
+        if resolved_arch == "s390x":
             return cls.S390X
-        elif arch_name == "ppc64le":
+        if resolved_arch == "ppc64le":
             return cls.PPC64LE
-        raise OSError("Unsupported architecture")
+        if resolved_arch == "riscv64":
+            return cls.RISCV64
+        raise OSError(f"Unsupported architecture: {resolved_arch}")
 
 
-def repack(_os: OS, arch: ARCH):
-    try:
-        subprocess.call(["wheel", "unpack", WORKDIR / "dist" / wheel_name], cwd=WORKDIR / "dist")
-        wheel_path = WORKDIR / "dist" / fname / (fname + ".dist-info") / "WHEEL"
-        wheel = open(wheel_path, "r").read()
-        arch_value = arch.value
-        if _os == OS.MAC:
-            arch_value = f"12_0_{arch_value}"
-        with open(wheel_path, "w") as file:
-            if _os == OS.WINDOWS and arch == ARCH.X86:
-                file.write(wheel.replace("py3-none-any", "py310-none-win32"))
-                print(wheel.replace("py3-none-any", "py310-none-win32"))
-            else:
-                file.write(wheel.replace("py3-none-any", f"py310-none-{_os.value}_{arch_value}"))
-                print(wheel.replace("py3-none-any", f"py310-none-{_os.value}_{arch_value}"))
-        subprocess.call(["wheel", "pack", WORKDIR / "dist" / fname], cwd=WORKDIR / "dist")
-        os.remove(WORKDIR / "dist" / wheel_name)
-        # uv build --wheel produces no sdist tarball; only remove it when present.
-        tarball = WORKDIR / "dist" / (fname + ".tar.gz")
-        if tarball.exists():
-            os.remove(tarball)
-        shutil.rmtree(WORKDIR / "dist" / fname)
-    except FileNotFoundError:
-        print("general wheel file not found\nhint: uv build")
+def compute_wheel_tag(target_os: OS, target_arch: ARCH) -> str:
+    """Compute the PEP 425 wheel tag for the given target OS and architecture."""
+    if target_os == OS.WINDOWS and target_arch == ARCH.X86:
+        return "py3-none-win32"
+    arch_value = target_arch.value
+    if target_os == OS.MAC:
+        arch_value = f"12_0_{arch_value}"
+    return f"py3-none-{target_os.value}_{arch_value}"
+
+
+def repack(_os: OS, arch: ARCH) -> None:
+    dist_dir = WORKDIR / "dist"
+    fname = f"neonize-{Version().version_pypi_standard}"
+    wheel_name = f"{fname}-py3-none-any.whl"
+    source_wheel = dist_dir / wheel_name
+    if not source_wheel.exists():
+        raise FileNotFoundError(
+            f"General wheel not found: {source_wheel}. Hint: run 'uv build --wheel'"
+        )
+
+    tag = compute_wheel_tag(_os, arch)
+    subprocess.run(["wheel", "unpack", str(source_wheel)], cwd=dist_dir, check=True)
+    wheel_file = dist_dir / fname / f"{fname}.dist-info" / "WHEEL"
+    content = wheel_file.read_text()
+    updated = content.replace("py3-none-any", tag)
+    wheel_file.write_text(updated)
+    print(f"Repacking wheel with tag: {tag}")
+
+    subprocess.run(["wheel", "pack", str(dist_dir / fname)], cwd=dist_dir, check=True)
+    source_wheel.unlink()
+    tarball = dist_dir / f"{fname}.tar.gz"
+    if tarball.exists():
+        tarball.unlink()
+    shutil.rmtree(dist_dir / fname)
 
 
 if __name__ == "__main__":
-    _os = OS.auto()
-    repack(_os, ARCH.auto(_os.auto()))
+    os_name, arch_name, libc_override = _resolve_target()
+    target_os = OS.auto(os_name=os_name, libc_override=libc_override)
+    target_arch = ARCH.auto(target_os, arch_name=arch_name)
+    repack(target_os, target_arch)
