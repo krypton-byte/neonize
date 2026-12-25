@@ -1,7 +1,10 @@
+import glob
 import os
 import platform
 import shutil
+import subprocess
 import sys
+from typing import Literal
 
 
 def arch_normalizer(arch_: str) -> str:
@@ -18,6 +21,37 @@ def arch_normalizer(arch_: str) -> str:
         "x86_64": "amd64",
     }
     return arch.get(arch_, arch_)
+
+
+def detect_linux_libc() -> Literal["glibc", "musl"]:
+    """Detects whether the Linux host uses glibc or musl libc.
+
+    Respects the ``NEONIZE_LIBC`` environment variable (``"glibc"`` or
+    ``"musl"``) when set, which allows deterministic cross-builds in CI.
+
+    :return: ``"musl"`` or ``"glibc"``.
+    :rtype: Literal["glibc", "musl"]
+    """
+    override = os.environ.get("NEONIZE_LIBC", "").strip().lower()
+    if override in ("glibc", "musl"):
+        return override  # type: ignore[return-value]
+
+    libc_name, _ = platform.libc_ver()
+    if libc_name.lower() == "glibc":
+        return "glibc"
+
+    if glob.glob("/lib/ld-musl-*.so*") or glob.glob("/lib64/ld-musl-*.so*"):
+        return "musl"
+
+    try:
+        result = subprocess.run(["ldd", "--version"], capture_output=True, text=True, timeout=5)
+        output = (result.stdout + result.stderr).lower()
+        if "musl" in output:
+            return "musl"
+    except Exception:
+        pass
+
+    return "glibc"
 
 
 def generated_name(os_name="", arch_name=""):

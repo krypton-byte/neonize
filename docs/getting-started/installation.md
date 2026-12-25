@@ -2,8 +2,15 @@
 
 ## Requirements
 
-- Python 3.10 or newer
+- Python 3.11.5 or newer
+- On Linux: **`glibc >= 2.28`** (`manylinux_2_28`: Debian 10+, Ubuntu 20.04+, RHEL/Rocky/Alma 8+, Fedora, Arch)
 - FFmpeg (required for media conversion: stickers, audio, video, thumbnails)
+
+!!! warning "Alpine Linux / musl is not supported"
+    Go shared libraries compiled with `-buildmode=c-shared` emit `STATIC_TLS`
+    relocations, which `musl`'s dynamic linker forbids in `dlopen()` (`ctypes.CDLL`).
+    For Docker deployments, use a `glibc`-based image such as
+    `python:3.12-slim-bookworm` or `python:3.12-slim-bullseye` instead of `alpine`.
 
 ## Install from PyPI
 

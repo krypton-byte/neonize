@@ -37,9 +37,12 @@ Version 0.x stays in 0.x (no automatic jump to 1.0.0).
    `neonize/__init__.py`, `neonize/download.py`, `goneonize/version.go`,
    updates `CHANGELOG.md`, tags and creates the GitHub Release.
 2. **changes** — diffs `goneonize/**` against the previous release.
-3. **build** — compiles shared libraries for Android, Windows (zig cc),
-   Linux and macOS; if `goneonize/` did not change it downloads the
-   previous binaries instead of rebuilding (saves minutes per platform).
+3. **build** — compiles shared libraries for Android (`bionic` API 28),
+   Windows & Linux `glibc 2.28` (`manylinux_2_28` via `zig cc` in the `cross`
+   job), and macOS (`clang`); verifies `GLIBC <= 2.28` symbols with `objdump`
+   and runs Docker smoke tests on Debian Bullseye & Bookworm. If `goneonize/`
+   did not change it downloads the previous binaries instead of rebuilding
+   (saves minutes per platform).
 4. **publish** — uploads every wheel to the GitHub Release and publishes
    once to PyPI.
 
