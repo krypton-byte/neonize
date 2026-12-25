@@ -290,6 +290,7 @@ jobs:
           build_target linux s390x   s390x-linux-gnu.2.28   glibc
           build_target linux riscv64 riscv64-linux-gnu.2.27 glibc
       - name: Verify ELF GLIBC symbol versions (<= 2.28)
+        if: needs.changes.outputs.goneonize == 'true'
         run: |
           python3 - <<'EOF'
           import pathlib, re, subprocess, sys
@@ -299,7 +300,7 @@ jobs:
           for so in sorted(pathlib.Path("LIBS").glob("neonize-linux-*.so")):
               if "musl" in so.name:
                   continue
-              out = subprocess.check_output(["objdump", "-T", str(so)], text=True)
+              out = subprocess.check_output(["readelf", "-V", str(so)], text=True)
               versions = set(re.findall(r"GLIBC_([0-9]+(?:\.[0-9]+)+)", out))
               parsed = sorted(tuple(map(int, v.split("."))) for v in versions)
               highest = parsed[-1] if parsed else (0, 0)
