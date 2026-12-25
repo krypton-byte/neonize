@@ -57,7 +57,7 @@ jobs:
           version: "36.0"
           repo-token: ${{ secrets.PAT }}
       - run: go install google.golang.org/protobuf/cmd/protoc-gen-go@v1.36.12
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Regenerate protos and verify no drift
         run: |
           uv sync --dev
@@ -73,7 +73,7 @@ jobs:
         with:
           go-version-file: goneonize/go.mod
           cache-dependency-path: goneonize/go.sum
-      - uses: astral-sh/setup-uv@68559e99cc807c1eb7e9238fd43a15bba460eec2 # v10.3.3
+      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
       - name: Install dependencies
         run: uv sync --dev
       - name: Run tests
