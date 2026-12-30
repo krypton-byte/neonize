@@ -29,11 +29,12 @@ from PIL import Image, ImageFilter
 from requests.exceptions import HTTPError
 
 from .._binder import (
+    LOG_CALLBACK,
     ProxySettings,
     func_callback_bytes,
-    func_callback_bytes2,
     func_string,
     gocode,
+    persistent_callback,
 )
 from ..builder import build_edit, build_revoke
 from ..exc import (
@@ -227,7 +228,7 @@ from ..utils.iofile import (
     prepare_zip_file_content,
 )
 from ..utils.jid import Jid2String, JIDToNonAD, build_jid, jid_is_lid
-from ..utils.log import log, log_whatsmeow
+from ..utils.log import log
 from ..utils.sticker import aio_add_exif_to_sticker, aio_convert_to_sticker, aio_convert_to_webp
 from . import events as _events_module
 from .events import Event, EventsManager
@@ -1119,7 +1120,9 @@ class NewAClient:
             raise SendMessageError(result.Error)
         return result.Message
 
-    async def build_revoke(self, chat: JID, sender: JID, message_id: str) -> Message:
+    async def build_revoke(
+        self, chat: JID, sender: JID, message_id: str, with_go: bool = False
+    ) -> Message:
         """Builds a message to revoke a previous message.
 
         :param chat: The JID (Jabber Identifier) of the chat where the message should be revoked.
@@ -1131,8 +1134,93 @@ class NewAClient:
         :return: The constructed Message object for revoking the specified message.
         :rtype: Message
         """
+        if with_go:
+            chat_buf = chat.SerializeToString()
+            sender_buf = sender.SerializeToString()
+            protobytes = await self.__client.BuildRevoke(
+                self.uuid,
+                chat_buf,
+                len(chat_buf),
+                sender_buf,
+                len(sender_buf),
+                message_id.encode(),
+            )
+            return Message.FromString(protobytes)
         me = await self.get_me()
         return build_revoke(chat, sender, message_id, me.JID, me.LID)
+
+    async def send_peer_message(self, message: Message) -> SendResponse:
+        """Send an already-built protocol message to your own devices.
+
+        Peer messages carry the ``PeerDataOperationRequest`` family — on-demand
+        history, full history sync over a time window, placeholder resends,
+        chunk retries. whatsmeow ships a builder for only one of them, so this
+        takes a constructed message and lets the caller choose the operation.
+
+        :param message: The protocol message to send.
+        :type message: Message
+        :raises SendMessageError: If the message could not be sent.
+        :return: Send response for the outgoing peer message.
+        :rtype: SendResponse
+        """
+        buf = message.SerializeToString()
+        protobytes = await self.__client.SendPeerMessage(self.uuid, buf, len(buf))
+        model = SendMessageReturnFunction.FromString(protobytes)
+        if model.Error:
+            raise SendMessageError(model.Error)
+        return model.SendResponse
+
+    async def request_history_sync(
+        self,
+        chat: JID,
+        message_id: str,
+        from_me: bool,
+        timestamp: int,
+        count: int = 50,
+    ) -> SendResponse:
+        """Ask the primary device (the phone) for older messages in a chat.
+
+        WhatsApp keeps no server-side archive for a linked device, so history
+        older than what this client already holds can only be obtained by
+        asking the phone for it. The request is anchored on a message you
+        already have: the phone answers with up to ``count`` messages
+        immediately preceding it.
+
+        The answer does **not** come back from this call. It arrives
+        asynchronously as a :class:`HistorySyncEv` whose ``Data.syncType`` is
+        ``ON_DEMAND``; page further back by re-anchoring on the oldest message
+        you hold and calling this again.
+
+        The phone must be online to answer.
+
+        :param chat: The chat to fetch history for.
+        :type chat: JID
+        :param message_id: ID of the oldest message currently held (the anchor).
+        :type message_id: str
+        :param from_me: Whether that anchor message was sent by this account.
+        :type from_me: bool
+        :param timestamp: Unix timestamp (seconds) of the anchor message.
+        :type timestamp: int
+        :param count: How many messages to ask for, defaults to 50.
+        :type count: int, optional
+        :raises SendMessageError: If the request could not be sent.
+        :return: Send response for the outgoing peer message.
+        :rtype: SendResponse
+        """
+        chat_buf = chat.SerializeToString()
+        protobytes = await self.__client.RequestHistorySync(
+            self.uuid,
+            chat_buf,
+            len(chat_buf),
+            message_id.encode(),
+            1 if from_me else 0,
+            int(timestamp),
+            count,
+        )
+        model = SendMessageReturnFunction.FromString(protobytes)
+        if model.Error:
+            raise SendMessageError(model.Error)
+        return model.SendResponse
 
     async def build_sticker_message(
         self,
@@ -1612,13 +1700,14 @@ class NewAClient:
             try:
                 thumbnail = await ffmpeg.extract_thumbnail()
             except Exception:
+                _log_.debug("thumbnail extraction failed, using placeholder", exc_info=True)
                 thumbnail = await get_bytes_from_name_or_url_async(
                     "https://upload.wikimedia.org/wikipedia/commons/d/d1/Image_not_available.png"
                 )
             try:
                 is_avc = any(s.is_avc for s in info.streams)
             except Exception:
-                pass
+                _log_.debug("codec detection failed", exc_info=True)
             if is_avc:
                 buff = await ffmpeg.to_mp4_copy()
         if spoiler:
@@ -2014,6 +2103,7 @@ class NewAClient:
                 try:
                     waveform = await ffmpeg.extract_waveform()
                 except Exception:
+                    _log_.debug("waveform extraction failed", exc_info=True)
                     waveform = b""
                 mimetype = "audio/ogg; codecs=opus"
             else:
@@ -4220,10 +4310,10 @@ class NewAClient:
             proxy_ref = ctypes.byref(c_settings)
 
         subscriber_buf = (ctypes.c_char * len(self.event.list_func)).from_buffer(d)
-        qr_cb = func_string(self.__onQr)
-        login_cb = func_string(self.__onLoginStatus)
-        event_cb = func_callback_bytes(self.event.execute)
-        log_cb = func_callback_bytes2(log_whatsmeow)
+        qr_cb = persistent_callback(func_string, self.__onQr)
+        login_cb = persistent_callback(func_string, self.__onLoginStatus)
+        event_cb = persistent_callback(func_callback_bytes, self.event.execute)
+        log_cb = LOG_CALLBACK
 
         self._connect_refs = (
             qr_cb,
@@ -4299,7 +4389,7 @@ class ClientFactory:
         :return: A list of Device-like objects representing all associated devices.
         :rtype: List[neonize_proto.Device]
         """
-        cb_ref = func_callback_bytes2(log_whatsmeow)
+        cb_ref = LOG_CALLBACK
         c_string = gocode.GetAllDevices(db.encode(), cb_ref).decode()
         if not c_string:
             return []

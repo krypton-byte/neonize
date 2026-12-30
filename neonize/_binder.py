@@ -2,12 +2,14 @@ import ctypes
 import ctypes.util
 import logging
 import os
+import weakref
 from dataclasses import dataclass
 from pathlib import Path
 from platform import machine, system
 from typing import Any
 
 from .download import __GONEONIZE_VERSION__, download
+from .utils.log import log_whatsmeow
 from .utils.platform import detect_linux_libc, generated_name
 
 _log = logging.getLogger(__name__)
@@ -20,6 +22,30 @@ func_callback_bytes = ctypes.CFUNCTYPE(
 )  # callback_bytes
 
 func_callback_bytes2 = ctypes.CFUNCTYPE(None, ctypes.c_void_p, ctypes.c_int)  # callback_bytes
+
+# ponytail: thunks handed to Go are never freed -- Go goroutines may still call
+# them after Neonize() returns or the client is GC'd (#202). Each thunk holds
+# only a weak ref to its target, so the client itself is still collected; the
+# leak is one small thunk per connect.
+_LIVE_CALLBACKS: list[Any] = []
+
+
+def persistent_callback(cfunctype: Any, method: Any) -> Any:
+    """Wrap a bound method in a ctypes thunk that outlives its owner."""
+    ref = weakref.WeakMethod(method)
+
+    def call(*args):
+        target = ref()
+        if target is not None:
+            target(*args)
+
+    thunk = cfunctype(call)
+    _LIVE_CALLBACKS.append(thunk)
+    return thunk
+
+
+# Module-level, so Go's stored logger callback can never dangle (#202).
+LOG_CALLBACK = func_callback_bytes2(log_whatsmeow)
 
 
 def _ensure_supported_linux_libc() -> None:

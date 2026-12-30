@@ -27,11 +27,12 @@ from linkpreview import link_preview
 from PIL import Image, ImageFilter
 
 from ._binder import (
+    LOG_CALLBACK,
     ProxySettings,
     func_callback_bytes,
-    func_callback_bytes2,
     func_string,
     gocode,
+    persistent_callback,
 )
 from .builder import build_edit, build_revoke
 from .events import Event, EventsManager
@@ -199,7 +200,6 @@ from .utils import (
     gen_vcard,
     get_message_type,
     log,
-    log_whatsmeow,
     validate_link,
 )
 from .utils.calc import (
@@ -1586,13 +1586,14 @@ class NewClient:
             try:
                 thumbnail = ffmpeg.extract_thumbnail()
             except Exception:
+                _log_.debug("thumbnail extraction failed, using placeholder", exc_info=True)
                 thumbnail = get_bytes_from_name_or_url(
                     "https://upload.wikimedia.org/wikipedia/commons/d/d1/Image_not_available.png"
                 )
             try:
                 is_avc = any(s.is_avc for s in info.streams)
             except Exception:
-                pass
+                _log_.debug("codec detection failed", exc_info=True)
             if is_avc:
                 buff = ffmpeg.to_mp4_copy()
         if spoiler:
@@ -1994,6 +1995,7 @@ class NewClient:
                 try:
                     waveform = ffmpeg.extract_waveform()
                 except Exception:
+                    _log_.debug("waveform extraction failed", exc_info=True)
                     waveform = b""
                 mimetype = "audio/ogg; codecs=opus"
             else:
@@ -4130,10 +4132,10 @@ class NewClient:
         # if they were mere temporaries they could be garbage-collected mid-call.
         subscriber_buf = (ctypes.c_char * len(self.event.list_func)).from_buffer(d)
         self._connect_refs = (
-            func_string(self.__onQr),
-            func_string(self.__onLoginStatus),
-            func_callback_bytes(self.event.execute),
-            func_callback_bytes2(log_whatsmeow),
+            persistent_callback(func_string, self.__onQr),
+            persistent_callback(func_string, self.__onLoginStatus),
+            persistent_callback(func_callback_bytes, self.event.execute),
+            LOG_CALLBACK,
             subscriber_buf,
             d,
         )
@@ -4234,7 +4236,7 @@ class ClientFactory:
         :return: A list of Device-like objects representing all associated devices.
         :rtype: List[neonize_proto.Device]
         """
-        cb_ref = func_callback_bytes2(log_whatsmeow)
+        cb_ref = LOG_CALLBACK
         c_string = gocode.GetAllDevices(db.encode(), cb_ref).decode()
         if not c_string:
             return []
