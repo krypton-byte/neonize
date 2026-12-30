@@ -92,3 +92,16 @@ def test_cgo_nil_client_does_not_crash(tmp_path):
     raw = gocode.GetUserInfo(fake_uuid, jid_bytes, len(jid_bytes))
     res = GetUserInfoReturnFunction.FromString(raw)
     assert "client not found" in res.Error
+
+
+def test_sidecar_output_pinned():
+    """Guards the AES-CBC/PKCS7 sidecar after pycryptodome -> cryptography swap."""
+    import hashlib
+
+    from neonize.utils.calc import get_sidecar_from_upload
+
+    expected = {0: "2bbc72d4f7b1dd96", 17: "1a98e4542f6fc379", 200000: "7775073a810fb325"}
+    for n, digest in expected.items():
+        data = (bytes(range(256)) * (n // 256 + 1))[:n]
+        out = get_sidecar_from_upload(data, b"k" * 32)
+        assert hashlib.sha256(out).hexdigest()[:16] == digest

@@ -79,7 +79,7 @@ def log_whatsmeow(binary: int, size: int):
     except queue.Full:
         pass
     except Exception:
-        pass
+        _log_.debug("failed to enqueue whatsmeow log", exc_info=True)
 
 
 def shutdown_log_worker():

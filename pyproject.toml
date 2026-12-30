@@ -11,7 +11,6 @@ dependencies = [
     "phonenumbers>=8.13.52",
     "pillow>=13.0.0",
     "protobuf>=6.32.1",
-    "pycryptodome>=3.20.0",
     "python-magic>=0.4.27 ; sys_platform != 'win32'",
     "python-magic-bin>=0.4.14 ; sys_platform == 'win32'",
     "requests>=2.32.3",
@@ -24,6 +23,7 @@ HomePage = "https://github.com/krypton-byte/neonize"
 dev = [
     "python-semantic-release>=10.6",
     "mypy-protobuf>=3.6.0",
+    "pytest>=8.0",
     "taskipy>=1.14.1",
     "types-requests>=2.32.0.20241016",
     "wheel>=0.45.1",

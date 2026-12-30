@@ -1,4 +1,5 @@
 import asyncio
+import logging
 
 from httpx import ConnectTimeout, HTTPStatusError
 from linkpreview import Link, LinkPreview
@@ -18,6 +19,7 @@ def fallback_grab_link(url: str):
         )
         return grabber.get_content(url, headers={"user-agent": "imessagebot", "accept": "*/*"})
     except Exception:
+        logging.getLogger(__name__).debug("fallback link grab failed: %s", url, exc_info=True)
         return None, url
 
 

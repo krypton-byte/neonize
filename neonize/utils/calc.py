@@ -3,9 +3,8 @@ import hmac
 import math
 from io import BytesIO
 
-from Crypto.Cipher import AES
-from Crypto.Util.Padding import pad
-from cryptography.hazmat.primitives import hashes
+from cryptography.hazmat.primitives import hashes, padding
+from cryptography.hazmat.primitives.ciphers import Cipher, algorithms, modes
 from cryptography.hazmat.primitives.kdf.hkdf import HKDF
 from PIL import Image
 
@@ -37,8 +36,10 @@ def get_media_keys(media_key: bytes, app_info: bytes):
 def get_sidecar_from_upload(plaintext: bytes, media_key: bytes, media_type: str = "video") -> bytes:
     iv, cipher_key, mac_key, _ = get_media_keys(media_key, MEDIA_KEY_INFO[media_type])
 
-    cipher = AES.new(cipher_key, AES.MODE_CBC, iv)
-    ciphertext = cipher.encrypt(pad(plaintext, 16))
+    padder = padding.PKCS7(128).padder()
+    padded = padder.update(plaintext) + padder.finalize()
+    encryptor = Cipher(algorithms.AES(cipher_key), modes.CBC(iv)).encryptor()
+    ciphertext = encryptor.update(padded) + encryptor.finalize()
     mac = hmac.new(mac_key, iv + ciphertext, hashlib.sha256).digest()[:10]
 
     return generate_streaming_sidecar(ciphertext + mac, iv, mac_key)
