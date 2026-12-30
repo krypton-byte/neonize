@@ -125,7 +125,7 @@ class TestWeakMethodEvents:
 
         code = EVENT_TO_INT[ConnectedEv]
         assert code in em.list_func
-        assert isinstance(em.list_func[code], weakref.WeakMethod)
+        assert isinstance(em.list_func[code][0], weakref.WeakMethod)
 
     def test_weakmethod_allows_gc(self):
         class DummyFactory:
@@ -144,14 +144,14 @@ class TestWeakMethodEvents:
 
         em(ConnectedEv)(listener.on_event)
         code = EVENT_TO_INT[ConnectedEv]
-        handler = em.list_func[code]
+        handler = em.list_func[code][0]
 
         listener_ref = weakref.ref(listener)
         del listener, handler
         gc.collect()
 
         assert listener_ref() is None, "Listener was not GC'd despite WeakMethod"
-        assert em.list_func[code]() is None
+        assert em.list_func[code][0]() is None
 
     def test_plain_function_stored_directly(self):
         class DummyFactory:
@@ -169,8 +169,8 @@ class TestWeakMethodEvents:
         em(ConnectedEv)(my_handler)
         code = EVENT_TO_INT[ConnectedEv]
         # Plain functions should NOT be wrapped in WeakMethod
-        assert not isinstance(em.list_func[code], weakref.WeakMethod)
-        assert em.list_func[code] is my_handler
+        assert not isinstance(em.list_func[code][0], weakref.WeakMethod)
+        assert em.list_func[code][0] is my_handler
 
 
 class TestFinalizer:
@@ -227,3 +227,23 @@ if __name__ == "__main__":
                     getattr(obj, method_name)()
                     print("OK")
     print("\nALL TESTS PASSED!")
+
+
+def test_multiple_handlers_same_event():
+    """#159: registering two handlers for one event must run both."""
+    from neonize.events import EVENT_TO_INT, Event, StreamReplacedEv
+
+    class FakeClient:
+        pass
+
+    ev = Event(FakeClient())
+    calls = []
+    a = ev(StreamReplacedEv)(lambda c, m: calls.append("a"))
+    ev(StreamReplacedEv)(lambda c, m: calls.append("b"))
+    assert callable(a)  # decorator returns the function
+    payload = StreamReplacedEv().SerializeToString()
+    import ctypes
+
+    buf = ctypes.create_string_buffer(payload, len(payload) or 1)
+    ev.execute(0, ctypes.addressof(buf), len(payload), EVENT_TO_INT[StreamReplacedEv])
+    assert calls == ["a", "b"]
