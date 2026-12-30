@@ -75,6 +75,12 @@ def build_proto():
             wf.write(file.read())
     for sh in shell:
         subprocess.call(shlex.split(sh), cwd=cwd + "/defproto")
+    # Ship the .proto sources next to the generated *_pb2 for readable field docs (#249).
+    proto_out = Path(cwd).parent / "neonize" / "proto"
+    for src in Path(cwd, "defproto").glob("**/*.proto"):
+        dst = proto_out / src.relative_to(Path(cwd, "defproto"))
+        dst.parent.mkdir(parents=True, exist_ok=True)
+        shutil.copyfile(src, dst)
 
     # if (Path(cwd) / "defproto").exists():
     #     shutil.rmtree(f"{cwd}/defproto")
